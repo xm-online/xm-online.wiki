@@ -1,1 +1,1 @@
-Welcome to the xm-online wiki!
+[How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
