@@ -10,15 +10,6 @@ To create a new dashboard:
     "isPublic": false
 }
 ```
-Example creating **Home ** dashboard for tenant *nemondo*
-```json
-{
-  "isPublic": false,
-  "name": "Home",
-  "owner": "nemondo",
-  "typeKey": "general"
-}
-```
 
 ### Changing dashboard layout
 To change a new dashboard layout:
@@ -62,7 +53,9 @@ Layout object example:
 ```
 ### Widgets configuration
 #### Widget Stats
-<img src="/uploads/f17b9b43f002bcd725286d8d500c5d62/widget-stats.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
+
 * selector key - `xm-widget-stats`
 * `stats` tag contains array with configuration for each statistic block
   * `name` - name of statistic block
@@ -91,7 +84,9 @@ Request example:
 ```
 
 #### Widget General map
-<img src="/uploads/0210922771b7998ad80556a4105e1f66/widget-general-map.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-general-map.png" width="800">
+
 * selector key - `xm-widget-general-map`
 * `groups` - each groups will be present as button switcher with own visualization on the map
   * `name` - name of group of markers
@@ -123,7 +118,9 @@ Request example:
 }
 ```
 #### Widget Weather
-<img src="/uploads/c0f5e88b6790086a2f084f964c609ada/widget-weather.png" width="400">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-weather.png" width="400">
+
 * selector key - `xm-widget-weather`
 * `city` - city name geocoding
 
@@ -143,7 +140,9 @@ Request example:
 ```
 
 #### Widget Clock
-<img src="/uploads/d88d92833c3be2bcdc99bcc362b52801/widget-clock.png" width="400">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-clock.png" width="400">
+
 * selector key - `xm-widget-clock`
 
 Request example:
@@ -158,7 +157,9 @@ Request example:
 }
 ```
 #### Widget Markdown
-<img src="/uploads/b8506ed0a43c5a5e7e18ef9f66adf918/widget-markdawn.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-markdawn.png" width="800">
+
 * selector key - `xm-widget-md`
 * `content` - markdown content
 * `isEditable` - to provide possibility edit `content`
@@ -180,8 +181,9 @@ Request example:
 ```
 
 #### Widget Active calls
-<img src="/uploads/69292d403dd2c01b6e3ef255db137153/widget-active-calls-ringing.png" width="800">
-<img src="/uploads/3c729068de52eb711284991f06603241/widget-active-calls-up.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-active-calls-ringing.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-active-calls-up.png" width="800">
 
 The widget uses Asterisk ARI interface and gets channels via credentials `asterisk/asterisk`.
 More about ARI API: [List all active channels in Asterisk.](https://wiki.asterisk.org/wiki/display/AST/Asterisk+13+Channels+REST+API#Asterisk13ChannelsRESTAPI-list)
@@ -201,7 +203,8 @@ Request example:
 ```
 
 #### Widget Tasks
-<img src="/uploads/f4900a62e5f00301cb2db96ba9409a01/widget-tasks.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-tasks.png" width="800">
 
 * selector key - `xm-widget-tasks`
 * `rootTypeKey` - root type key for tasks visualization. XM Entity specification example:
@@ -274,7 +277,8 @@ Request example:
 ```
 
 #### Widget Lots
-<img src="/uploads/5503d5092e8153c21ac0989b308def47/widget-lots.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-lots.png" width="800">
 
 * selector key - `xm-widget-lots`
 
@@ -291,7 +295,8 @@ Request example:
 ```
 
 #### Widget Entities list
-<img src="/uploads/85dbd6267a0b2967717cf910fb04014a/widget-entities.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entities.png" width="800">
 
 * selector key - `xm-widget-entities-list`
 * trans - transliteration key, for example, "gateApp.xmEntity.name". If you don't specify transliteration key, system will use `title`
