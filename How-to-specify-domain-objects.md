@@ -3,7 +3,7 @@
 ## Main concept
 Domain Objects is the main feature of the XM⌃online 2 that allows users to configure different Business Entities from any Domain area without development. This was made possible by an Entity Specification `yaml` file.
 
-![entity-specification](/uploads/beb30d670e1ae4d3c6d09c9553a29d23/entity-specification.png)
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-entity-specification-model.png">
 
 ## Specification elements
 ### Root element and types
@@ -31,19 +31,19 @@ types:
 * `name` - see at [Names](#names)
 * `isApp` - tag used to identify that this entity type will be shown as Application in the menu:
 
-<img src="/uploads/77b21b620b2015608c854bebf10b19b1/menu-applications.png" width="144">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-menu-applications.png" width="145">
 
 * `isAbstract ` tag used to identify that this entity type will not have real Domain Objects.
 * `fastSearch` - see at [Fast Search](#fast-search)
 * `icon` - name of Google material system icon [https://material.io/icons/](https://material.io/icons/).
 * `dataSpec` and `dataForm` tags - used for the entity data specification and visualization. `form-playground` page can be used in Administration panel for experiments and testing of the available functionality.
 
-<img src="/uploads/93a5d83fa69aaca7e1a1a9bc5f0d3ca1/form-playground.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-form-playground.png" width="800">
 
 ### Fast Search
 Fast Search functionality used to speed up entities selection on the application page:
 
-<img src="/uploads/e576bb00946e8439396486506eb7879c/fast-search.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-fast-search.png" width="800">
 
 Example:
 ```yaml
@@ -69,7 +69,7 @@ Localized name via map structure. Example:
 ### Functions
 Functions block with a list of available extensions on the Entity detail block.
 
-<img src="/uploads/32ac49aafe799b68a1750d1bc08d75c2/functions.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-functions.png" width="800">
 
 Example:
 ```yaml
@@ -123,7 +123,7 @@ Example:
 ### Attachments
 Attachments block with a list of available attached content on the Entity detail block.
 
-<img src="/uploads/c650d1e54b5dc487e390c35a2ec3d1fe/attachments.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-attachments.png" width="800">
 
 Example:
 ```yaml
@@ -146,7 +146,7 @@ Example:
 ### Calendars
 Calendars block on the Entity detail block.
 
-<img src="/uploads/11fd00d7a37d19060a63d7fac88cfe2e/calendars.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-calendars.png" width="800">
 
 Example:
 ```yaml
@@ -161,7 +161,7 @@ Example:
 ### Links
 Links block to the Entity detail block.
 
-<img src="/uploads/292039f34abb3cecb21635f33fb4023d/links.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-links.png" width="800">
 
 Example:
 ```yaml
@@ -193,11 +193,11 @@ Example:
 * `builderType` - could be:
   * `SEARCH` - search with entity selection popup will be shown.
 
-<img src="/uploads/0bd6d6e30d177048da1f37ddcae706a0/links-search.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-links-search.png" width="800">
 
   * `NEW` - then Add new entity popup will be shown.
 
-<img src="/uploads/8393ff0317073b202faad7e946828a70/links-new.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-links-new.png" width="800">
 
 * `icon` - name of Google material system icon [https://material.io/icons/](https://material.io/icons/).
 * `typeKey` - reference to the root type of other entities. It is the same for hierarchy implementation.
@@ -206,7 +206,7 @@ Example:
 ### Locations
 Locations block on the Entity detail block.
 
-<img src="/uploads/1bc2cf731a00582f3643ff9f8084a35d/locations.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-locations.png" width="800">
 
 Example:
 ```yaml
@@ -223,7 +223,7 @@ Example:
 ### Ratings
 Ratings block on the Entity detail block in the entity main information.
 
-<img src="/uploads/78e95b13370f1f8b4a89968d7fc07b9b/ratings.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ratings.png" width="800">
 
 Example:
 ```yaml
@@ -245,7 +245,7 @@ Example:
 ### States
 Entity state and next states block on the Entity detail block in Functions.
 
-<img src="/uploads/b108ecb900348e6f4997126962acff39/states.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-states.png" width="800">
 
 Example:
 ```yaml
@@ -321,7 +321,7 @@ Example:
 ### Tags
 Tags block of the Entity detail section in the entity main information.
 
-<img src="/uploads/ef63f8ceed8ec8063d5a026b2ef1e3f9/tags.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-tags.png" width="800">
 
 Example:
 ```yaml
@@ -336,7 +336,7 @@ Example:
 ### Comments
 Comments block on the Entity detail block.
 
-<img src="/uploads/1e7e2b9ceaa6ee842bec80ec2d50b8e3/comments.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-comments.png" width="800">
 
 Example:
 ```yaml
