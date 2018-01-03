@@ -276,24 +276,6 @@ Request example:
 }
 ```
 
-#### Widget Lots
-
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-lots.png" width="800">
-
-* selector key - `xm-widget-lots`
-
-Request example:
-```json
-{
-  "selector": "xm-widget-lots",
-  "name": "Lots",
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
-}
-```
-
 #### Widget Entities list
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entities.png" width="800">
@@ -347,3 +329,33 @@ Request example:
   }
 }
 ```
+
+#### Widget Available offerings
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-available-offerings.png" width="800">
+
+* selector key - `xm-widget-available-offerings`
+
+#### Widget Lots
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-lots.png" width="800">
+
+* selector key - `xm-widget-lots`
+
+Request example:
+```json
+{
+  "selector": "xm-widget-lots",
+  "name": "Lots",
+  "isPublic": false,
+  "dashboard": {
+    "id": 951
+  }
+}
+```
+
+#### Widget Chartist line
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="480">
+
+* selector key - `xm-widget-chartist-line`
