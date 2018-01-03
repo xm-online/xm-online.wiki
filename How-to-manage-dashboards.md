@@ -284,7 +284,7 @@ Request example:
 * `config` - tag contains array with configuration parameters
   * `entities` - tag contains array with configuration for each entity 
     * `typeKey` - entity key from [Entity Specification](how-to-specify-domain-objects)
-    * `name` - localized name via map structure. For example: `{ "en": "In use", "ru": "В использовании" }`
+    * `name` - Entity localized name via map structure. For example: `{ "en": "Cars", "ru": "Машины" }`
     * `fastSearch` - Fast Search functionality used to speed up entities selection on the widget page
       * `name` - name of searchable section
       * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses
