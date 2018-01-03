@@ -418,36 +418,37 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-chartist-line",
-  "name": "Blood Donation Statistic",
-  "config": {
-            "size": 8,
-            "series": [
-                {
-                    "name": "Donation",
-                    "query": "typeKey:'BLOOD-DONATION'",
-                    "sort": "data.donationDate,desc",
-                    "labelSelector": "data.donationDate",
-                    "seriesSelector": "data.dailyDonation"
-                }
-            ],
-            "options": {
-                "axisY": {
-                    "showGrid": true,
-                    "offset": 40
-                },
-                "axisX": {
-                    "showGrid": false
-                },
-                "low": 0,
-                "high": 100,
-                "showPoint": true,
-                "height": "310px"
-            },
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-chartist-line",
+   "name":"Donation Statistic",
+   "config":{  
+      "size":8,
+      "series":[  
+         {  
+            "name":"Donation",
+            "query":"typeKey:'DONATION'",
+            "sort":"data.donationDate,desc",
+            "labelSelector":"data.donationDate",
+            "seriesSelector":"data.dailyDonation"
+         }
+      ],
+      "options":{  
+         "axisY":{  
+            "showGrid":true,
+            "offset":40
+         },
+         "axisX":{  
+            "showGrid":false
+         },
+         "low":0,
+         "high":100,
+         "showPoint":true,
+         "height":"310px"
+      }
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
