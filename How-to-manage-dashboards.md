@@ -376,21 +376,45 @@ Request example:
 
 * selector key - `xm-widget-chartist-line`
 * `name` - name of chart list
-* `config` -  tag contains array with configuration parameters
-  * `size` - count of points by X and Y coordinates
-  * `series` - tag contains array with configuration for each chart line block
-     * `name` - name of chart line block
-     * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses.
-     * `sort` - is used to sort the data by field in ascending or descending order
-     * `labelSelector` -  chart range by field (Y coordinate) , syntax based on Range selector
-     * `seriesSelector` - chart range by field (X coordinate) , syntax based on Range selector
-  * `options` - tag contains array with configuration params specified for ValueAxis extensions
-     * `axisY` - Returns Y coordinate of the axis. Can contain some parameters, such as showGrid, offset
-     * `axisX` - Returns X coordinate of the axis. Can contain some parameters, such as showGrid, offset
-     * `low` - Minimum value of the axis Y
-     * `high` -  Maximum value of the axis Y
-     * `showPoint` - This property is shown points on chart line. Boolean type
-     * `height` - CSS height property
+* `size` - count of points by X coordinates
+* `series` - tag contains array with configuration for each chart line block (Limitation: it implemented only for one series)
+  * `name` - name of chart line block
+  * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses.
+  * `sort` - is used to sort the data by field in ascending or descending order
+  * `labelSelector` -  data selector for the labels - X coordinates labels
+  * `seriesSelector` - data selector for the values - Y values
+* `options` - tag contains array with configuration params specified for Chartist Line chart
+  * `axisX` - options for X-Axis
+    * `offset` - the offset of the labels to the chart area
+    * `position` - the position where labels are placed. Can be set to `start` or `end` where `start` is equivalent to left or top on the vertical axis and `end` is equivalent to right or bottom on the horizontal axis.
+    * `labelOffset` - allows correcting label positioning on this axis by positive or negative x and y offset. `{ x: -20, y: 0 }`
+    * `showLabel` - if labels should be shown or not
+    * `showGrid` - if the axis grid should be drawn or not
+    * `labelInterpolationFnc` - interpolation function that allows you to intercept the value from the axis label
+    * `type` - set the axis type to be used to project values on this axis. If not defined, Chartist.StepAxis will be used for the X-Axis, where the ticks option will be set to the labels in the data and the stretch option will be set to the global fullWidth option. This type can be changed to any axis constructor available (e.g. Chartist.FixedScaleAxis), where all axis options should be present here.
+  * `axisY` - options for Y-Axis
+    * `offset` - the offset of the labels to the chart area
+    * `position` - the position where labels are placed. Can be set to `start` or `end` where `start` is equivalent to left or top on the vertical axis and `end` is equivalent to right or bottom on the horizontal axis.
+    * `labelOffset` - allows correcting label positioning on this axis by positive or negative x and y offset. `{ x: 0, y: 0 }
+    * `showLabel` - if labels should be shown or not
+    * `showGrid` - if the axis grid should be drawn or not
+    * `labelInterpolationFnc` - interpolation function that allows you to intercept the value from the axis label
+    * `type` - set the axis type to be used to project values on this axis. If not defined, Chartist.AutoScaleAxis will be used for the Y-Axis, where the high and low options will be set to the global high and low options. This type can be changed to any axis constructor available (e.g. Chartist.FixedScaleAxis), where all axis options should be present here.
+    * `scaleMinSpace` - this value specifies the minimum height in pixel of the scale steps
+    * `onlyInteger` - use only integer values (whole numbers) for the scale steps
+  * `width` - specify a fixed width for the chart as a string (i.e. '100px' or '50%')
+  * `height` - specify a fixed height for the chart as a string (i.e. '100px' or '50%')
+  * `showLine` - if the line should be drawn or not
+  * `showPoint` - if dots should be drawn or not
+  * `showArea` - if the line chart should draw an area
+  * `areaBase` - the base for the area chart that will be used to close the area shape (is normally 0)
+  * `lineSmooth` - specify if the lines should be smoothed. This value can be true or false where true will result in smoothing using the default smoothing interpolation function Chartist.Interpolation.cardinal and false results in Chartist.Interpolation.none. You can also choose other smoothing / interpolation functions available in the Chartist.Interpolation module, or write your own interpolation function. Check the examples for a brief description.
+  * `low` - overriding the natural low of the chart allows you to zoom in or limit the charts lowest displayed value
+  * `high` - overriding the natural high of the chart allows you to zoom in or limit the charts highest displayed value
+  * `chartPadding` - Padding of the chart drawing area to the container element and labels as a number or padding object `{top: 5, right: 5, bottom: 5, left: 5}`
+  * `fullWidth` - when set to true, the last grid line on the x-axis is not drawn and the chart elements will expand to the full available width of the chart. For the last label to be drawn correctly you might need to add chart padding or offset the last label with a draw event handler.
+  * `reverseData` - if true the whole data is reversed including labels, the series order as well as the whole series data arrays.
+  * `classNames` - override the class names that get used to generate the SVG structure of the chart object `{ chart: 'ct-chart-line', label: 'ct-label', labelGroup: 'ct-labels', series: 'ct-series', line: 'ct-line', point: 'ct-point', area: 'ct-area', grid: 'ct-grid', gridGroup: 'ct-grids', vertical: 'ct-vertical', horizontal: 'ct-horizontal', start: 'ct-start', end: 'ct-end' }`
 
 Request example:
 ```json
