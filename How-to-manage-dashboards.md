@@ -71,9 +71,9 @@ Request example:
   "config": {     
   	"stats": [
   	   { "name": "Active accounts", "color": "blue", "icon": "account_circle", "query": "typeKey:ACCOUNT* AND stateKey:ACTIVE" },
-        { "name": "Cars in move", "color": "orange", "icon": "directions_car", "query": "typeKey:RESOURCE.CAR AND data.isMoving:true" },
-        { "name": "Cars in service", "color": "red", "icon": "warning", "query": "typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'" },
-        { "name": "Charging stations", "color": "green", "icon": "ev_station", "query": "typeKey:'RESOURCE.CHARGING-POINT'" }
+           { "name": "Cars in move", "color": "orange", "icon": "directions_car", "query": "typeKey:RESOURCE.CAR AND data.isMoving:true" },
+           { "name": "Cars in service", "color": "red", "icon": "warning", "query": "typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'" },
+           { "name": "Charging stations", "color": "green", "icon": "ev_station", "query": "typeKey:'RESOURCE.CHARGING-POINT'" }
         ]
   },
   "isPublic": false,
