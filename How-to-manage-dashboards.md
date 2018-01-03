@@ -404,6 +404,10 @@ Request example:
                 "high": 100,
                 "showPoint": true,
                 "height": "310px"
-            }
+            },
+  "isPublic": false,
+  "dashboard": {
+    "id": 951
+  }
 }
 ```
