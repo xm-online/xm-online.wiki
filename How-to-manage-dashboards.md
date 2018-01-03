@@ -42,13 +42,13 @@ Layout object example:
 `POST http://localhost:4200/dashboard/api/widgets`
 ```json
 {
-  "selector": "<widget key>",
-  "name": "<widget name>",
-  "config": "<configuration>",
-  "isPublic": false,
-  "dashboard": {
-    "id": <dashboard id>
-  }
+    "selector": "<widget key>",
+    "name": "<widget name>",
+    "config": "<configuration>",
+    "isPublic": false,
+    "dashboard": {
+        "id": <dashboard id>
+    }
 }
 ```
 ### Widgets configuration
