@@ -375,8 +375,8 @@ Request example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="440">
 
 * selector key - `xm-widget-chartist-line`
-* name - name of chart list
-* config -  tag contains array with configuration parameters
+* `name` - name of chart list
+* `config` -  tag contains array with configuration parameters
   * `size` - count of points by X and Y coordinates
   * `series` - tag contains array with configuration for each chart line block
      * `name` - name of chart line block
