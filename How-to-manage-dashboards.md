@@ -286,7 +286,7 @@ Request example:
   * `name` - entity localized name via map structure. For example: `{ "en": "Cars", "ru": "Машины" }`
   * `fastSearch` - Fast Search functionality used to speed up entities selection on the widget page
     * `name` - name of searchable section
-    * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses
+    * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
   * `showFields` - tag contains array with displayed fields
     * `name` - name of general entity or `dataSpec` parameters. For example: `name`, `description`, `data.vin`, etc.
     * `title` - field title, not localized via map structure
