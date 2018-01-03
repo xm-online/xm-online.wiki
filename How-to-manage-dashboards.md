@@ -77,9 +77,9 @@ Request example:
 }
 ```
 
-#### Widget Sign-in/Sign-out
+#### Widget Sign-in/Sign-up
 
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-sign-in-out.png" width="400">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-sign-in-up.png" width="400">
 
 * selector key - `xm-widget-sign-in-up`
 
@@ -87,7 +87,7 @@ Request example:
 ```json
 {  
   "selector":"xm-widget-sign-in-up",
-  "name":"Sign-in/Sign-out",
+  "name":"Sign-in/Sign-up",
   "isPublic":false,
   "dashboard":{  
     "id":951
