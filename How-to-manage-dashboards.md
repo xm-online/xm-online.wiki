@@ -16,24 +16,24 @@ To change a new dashboard layout:
 `PUT http://localhost:4200/dashboard/api/dashboards/` with JSON in the body.
 ```json
 {
-    "id": 951,
-    "name": "Main",
-    "owner": "89a08ed4-5e7a-4f00-b6db-73c8ee9a0d5f",
-    "layout": {
-	  "layout": [ <layout> ]
-    },
-    "isPublic": false
+  "id":951,
+  "name":"Main",
+  "owner":"89a08ed4-5e7a-4f00-b6db-73c8ee9a0d5f",
+  "layout":{
+    "layout": [ <layout> ]
+  },
+  "isPublic":false
 }
 ```
 Layout object example:
 ```json
 {
-    "class": "row",
-    "content": [ { "widget": 1001 } ]
+  "class":"row",
+  "content":[ { "widget":1001 } ]
 },
 {
-    "class": "row",
-    "content": [ { "class": "col-sm-6", "widget": 1002 }, { "class": "col-sm-6", "widget": 1003 } ]
+  "class":"row",
+  "content":[ { "class":"col-sm-6", "widget":1002 }, { "class":"col-sm-6", "widget":1003 } ]
 }
 ```
 
@@ -42,13 +42,13 @@ Layout object example:
 `POST http://localhost:4200/dashboard/api/widgets`
 ```json
 {
-    "selector": "<widget key>",
-    "name": "<widget name>",
-    "config": "<configuration>",
-    "isPublic": false,
-    "dashboard": {
-        "id": <dashboard id>
-    }
+  "selector":"<widget key>",
+  "name":"<widget name>",
+  "config":"<configuration>",
+  "isPublic":false,
+  "dashboard":{
+    "id": <dashboard id>
+  }
 }
 ```
 ### Widgets configuration
@@ -66,40 +66,40 @@ Layout object example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-stats",
-   "name":"Statistic",
-   "config":{  
-      "stats":[  
-         {  
-            "name":"Active accounts",
-            "color":"blue",
-            "icon":"account_circle",
-            "query":"typeKey:ACCOUNT* AND stateKey:ACTIVE"
-         },
-         {  
-            "name":"Cars in move",
-            "color":"orange",
-            "icon":"directions_car",
-            "query":"typeKey:RESOURCE.CAR AND data.isMoving:true"
-         },
-         {  
-            "name":"Cars in service",
-            "color":"red",
-            "icon":"warning",
-            "query":"typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'"
-         },
-         {  
-            "name":"Charging stations",
-            "color":"green",
-            "icon":"ev_station",
-            "query":"typeKey:'RESOURCE.CHARGING-POINT'"
-         }
-      ]
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-stats",
+  "name":"Statistic",
+  "config":{  
+    "stats":[  
+      {  
+        "name":"Active accounts",
+        "color":"blue",
+        "icon":"account_circle",
+        "query":"typeKey:ACCOUNT* AND stateKey:ACTIVE"
+      },
+      {  
+        "name":"Cars in move",
+        "color":"orange",
+        "icon":"directions_car",
+        "query":"typeKey:RESOURCE.CAR AND data.isMoving:true"
+      },
+      {  
+        "name":"Cars in service",
+        "color":"red",
+        "icon":"warning",
+        "query":"typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'"
+      },
+      {  
+        "name":"Charging stations",
+        "color":"green",
+        "icon":"ev_station",
+        "query":"typeKey:'RESOURCE.CHARGING-POINT'"
+      }
+    ]
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 
@@ -116,26 +116,26 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-general-map",
-   "name":"Available cars",
-   "config":{  
-      "groups":[  
-         {  
-            "name":"In use",
-            "color":"#4CAF50",
-            "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-         },
-         {  
-            "name":"Available",
-            "color":"#CDDC39",
-            "query":"stateKey:AVAILABLE AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-         }
-      ]
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-general-map",
+  "name":"Available cars",
+  "config":{  
+    "groups":[  
+      {  
+        "name":"In use",
+        "color":"#4CAF50",
+        "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+      },
+      {  
+        "name":"Available",
+        "color":"#CDDC39",
+        "query":"stateKey:AVAILABLE AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+      }
+    ]
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 #### Widget Weather
@@ -148,15 +148,15 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-weather",
-   "name":"Weather",
-   "config":{  
-      "city":"Kiev, Ukraine"
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-weather",
+  "name":"Weather",
+  "config":{  
+    "city":"Kiev, Ukraine"
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 
@@ -169,12 +169,12 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-clock",
-   "name":"Local time",
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-clock",
+  "name":"Local time",
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 #### Widget Markdown
@@ -187,16 +187,16 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-md",
-  "name": "Some rich text",
-  "config": {     
-  	"content": "# Header",
-  	"isEditable": true
-  	},
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
+{  
+  "selector":"xm-widget-md",
+  "name":"Some rich text",
+  "config":{  
+    "content":"# Header",
+    "isEditable":true
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
   }
 }
 ```
@@ -213,12 +213,12 @@ More about ARI API: [List all active channels in Asterisk.](https://wiki.asteris
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-active-calls",
-  "name": "Active calls",
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
+{  
+  "selector":"xm-widget-active-calls",
+  "name":"Active calls",
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
   }
 }
 ```
@@ -284,15 +284,15 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-tasks",
-  "name": "Tasks",
-    "config": {     
-  	"rootTypeKey": "TASK"
-  	},
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
+{  
+  "selector":"xm-widget-tasks",
+  "name":"Tasks",
+  "config":{  
+    "rootTypeKey":"TASK"
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
   }
 }
 ```
@@ -316,87 +316,87 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-entities-list",
-   "name":"Entities list",
-   "config":{  
-      "entities":[  
-         {  
-            "typeKey":"RESOURCE.CAR",
+  "selector":"xm-widget-entities-list",
+  "name":"Entities list",
+  "config":{  
+    "entities":[  
+      {  
+        "typeKey":"RESOURCE.CAR",
+        "name":{  
+          "en":"Cars",
+          "ru":"Машины"
+        },
+        "fastSearch":[  
+          {  
             "name":{  
-               "en":"Cars",
-               "ru":"Машины"
+              "en":"In use",
+              "ru":"В использовании"
             },
-            "fastSearch":[  
-               {  
-                  "name":{  
-                     "en":"In use",
-                     "ru":"В использовании"
-                  },
-                  "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-               }
-            ],
-            "showFields":[  
-               {  
-                  "name":"name",
-                  "title":"Name",
-                  "trans":""
-               },
-               {  
-                  "name":"data.vin",
-                  "title":"VIN",
-                  "trans":""
-               },
-               {  
-                  "name":"data.registrationNumber",
-                  "title":"Registration number",
-                  "trans":""
-               }
-            ]
-         },
-         {  
-            "typeKey":"LOT.CAR",
+            "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+          }
+        ],
+        "showFields":[  
+          {  
+            "name":"name",
+            "title":"Name",
+            "trans":""
+          },
+          {  
+            "name":"data.vin",
+            "title":"VIN",
+            "trans":""
+          },
+          {  
+            "name":"data.registrationNumber",
+            "title":"Registration number",
+            "trans":""
+          }
+        ]
+      },
+      {  
+        "typeKey":"LOT.CAR",
+        "name":{  
+          "en":"Lots",
+          "ru":"Лоты"
+        },
+        "fastSearch":[  
+          {  
             "name":{  
-               "en":"Lots",
-               "ru":"Лоты"
+              "en":"Bidding",
+              "ru":"В торгах"
             },
-            "fastSearch":[  
-               {  
-                  "name":{  
-                     "en":"Bidding",
-                     "ru":"В торгах"
-                  },
-                  "query":"stateKey:'BIDDING'"
-               }
-            ],
-            "showFields":[  
-               {  
-                  "name":"name",
-                  "title":"Name",
-                  "trans":""
-               },
-               {  
-                  "name":"description",
-                  "title":"Description",
-                  "trans":""
-               },
-               {  
-                  "name":"data.lotCharacteristics.engineType",
-                  "title":"Engine type",
-                  "trans":""
-               },
-               {  
-                  "name":"data.lotPrice",
-                  "title":"Price",
-                  "trans":""
-               }
-            ]
-         }
-      ]
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":1251
-   }
+            "query":"stateKey:'BIDDING'"
+          }
+        ],
+        "showFields":[  
+          {  
+            "name":"name",
+            "title":"Name",
+            "trans":""
+          },
+          {  
+            "name":"description",
+            "title":"Description",
+            "trans":""
+          },
+          {  
+            "name":"data.lotCharacteristics.engineType",
+            "title":"Engine type",
+            "trans":""
+          },
+          {  
+            "name":"data.lotPrice",
+            "title":"Price",
+            "trans":""
+          }
+        ]
+      }
+    ]
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":1251
+  }
 }
 ```
 
@@ -410,15 +410,15 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-available-offerings",
-   "name":"Job profiles",
-   "config":{  
-      "query":"typeKey:JOB-PROFILE AND stateKey:NEW"
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-available-offerings",
+  "name":"Job profiles",
+  "config":{  
+    "query":"typeKey:JOB-PROFILE AND stateKey:NEW"
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 
@@ -431,12 +431,12 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-lots",
-   "name":"Lots",
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+  "selector":"xm-widget-lots",
+  "name":"Lots",
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
 
@@ -489,36 +489,36 @@ Request example:
 Request example:
 ```json
 {  
-   "selector":"xm-widget-chartist-line",
-   "name":"Donation Statistic",
-   "config":{  
-      "size":8,
-      "series":[  
-         {  
-            "name":"Donation",
-            "query":"typeKey:'DONATION'",
-            "sort":"data.donationDate,desc",
-            "labelSelector":"data.donationDate",
-            "seriesSelector":"data.dailyDonation"
-         }
-      ],
-      "options":{  
-         "axisY":{  
-            "showGrid":true,
-            "offset":40
-         },
-         "axisX":{  
-            "showGrid":false
-         },
-         "low":0,
-         "high":100,
-         "showPoint":true,
-         "height":"310px"
+  "selector":"xm-widget-chartist-line",
+  "name":"Donation Statistic",
+  "config":{  
+    "size":8,
+    "series":[  
+      {  
+        "name":"Donation",
+        "query":"typeKey:'DONATION'",
+        "sort":"data.donationDate,desc",
+        "labelSelector":"data.donationDate",
+        "seriesSelector":"data.dailyDonation"
       }
-   },
-   "isPublic":false,
-   "dashboard":{  
-      "id":951
-   }
+    ],
+    "options":{  
+      "axisY":{  
+        "showGrid":true,
+        "offset":40
+      },
+      "axisX":{  
+        "showGrid":false
+      },
+      "low":0,
+      "high":100,
+      "showPoint":true,
+      "height":"310px"
+    }
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
 }
 ```
