@@ -335,7 +335,7 @@ Request example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-available-offerings.png" width="800">
 
 * selector key - `xm-widget-available-offerings`
-
+* `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
 
 Request example:
 ```json
