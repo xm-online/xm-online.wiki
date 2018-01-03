@@ -295,47 +295,80 @@ Request example:
 Request example:
 ```json
 {
-  "selector": "xm-widget-entities-list",
-  "name": "Entities list",
-  "config": {
-    "entities": [
-      {
-        "typeKey": "RESOURCE.CAR",
-        "name": { "en": "Cars", "ru": "Машины" },
-        "fastSearch": [
-          {
-          "name": { "en": "In use", "ru": "В использовании" },
-          "query": "stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-          }
-        ],
-        "showFields": [
-          {"name": "name", "title": "Name", "trans": ""},
-          {"name": "data.vin", "title": "VIN", "trans": ""},
-          {"name":"data.registrationNumber", "title": "Registration number", "trans": ""}
-        ]
-      },
-      {
-        "typeKey": "LOT.CAR",
-        "name": { "en": "Lots", "ru": "Лоты" },
-        "fastSearch": [
-          {
-          "name": { "en": "Bidding", "ru": "В торгах" },
-          "query": "stateKey:'BIDDING'"
-          }
-        ],
-        "showFields": [
-          { "name": "name", "title": "Name", "trans": "" },
-          { "name": "description", "title": "Description", "trans": "" },
-          { "name": "data.lotCharacteristics.engineType", "title": "Engine type", "trans": ""  },
-          { "name":"data.lotPrice", "title": "Price", "trans": ""  }
-        ]
-      }
-    ]
-  },
-  "isPublic": false,
-  "dashboard": {
-    "id": 1251
-  }
+	"selector": "xm-widget-entities-list",
+	"name": "Entities list",
+	"config": {
+		"entities": [{
+				"typeKey": "RESOURCE.CAR",
+				"name": {
+					"en": "Cars",
+					"ru": "Машины"
+				},
+				"fastSearch": [{
+					"name": {
+						"en": "In use",
+						"ru": "В использовании"
+					},
+					"query": "stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+				}],
+				"showFields": [{
+						"name": "name",
+						"title": "Name",
+						"trans": ""
+					},
+					{
+						"name": "data.vin",
+						"title": "VIN",
+						"trans": ""
+					},
+					{
+						"name": "data.registrationNumber",
+						"title": "Registration number",
+						"trans": ""
+					}
+				]
+			},
+			{
+				"typeKey": "LOT.CAR",
+				"name": {
+					"en": "Lots",
+					"ru": "Лоты"
+				},
+				"fastSearch": [{
+					"name": {
+						"en": "Bidding",
+						"ru": "В торгах"
+					},
+					"query": "stateKey:'BIDDING'"
+				}],
+				"showFields": [{
+						"name": "name",
+						"title": "Name",
+						"trans": ""
+					},
+					{
+						"name": "description",
+						"title": "Description",
+						"trans": ""
+					},
+					{
+						"name": "data.lotCharacteristics.engineType",
+						"title": "Engine type",
+						"trans": ""
+					},
+					{
+						"name": "data.lotPrice",
+						"title": "Price",
+						"trans": ""
+					}
+				]
+			}
+		]
+	},
+	"isPublic": false,
+	"dashboard": {
+		"id": 1251
+	}
 }
 ```
 
