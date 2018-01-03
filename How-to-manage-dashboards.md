@@ -65,21 +65,41 @@ Layout object example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-stats",
-  "name": "Statistic",
-  "config": {     
-  	"stats": [
-  	   { "name": "Active accounts", "color": "blue", "icon": "account_circle", "query": "typeKey:ACCOUNT* AND stateKey:ACTIVE" },
-           { "name": "Cars in move", "color": "orange", "icon": "directions_car", "query": "typeKey:RESOURCE.CAR AND data.isMoving:true" },
-           { "name": "Cars in service", "color": "red", "icon": "warning", "query": "typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'" },
-           { "name": "Charging stations", "color": "green", "icon": "ev_station", "query": "typeKey:'RESOURCE.CHARGING-POINT'" }
-        ]
-  },
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-stats",
+   "name":"Statistic",
+   "config":{  
+      "stats":[  
+         {  
+            "name":"Active accounts",
+            "color":"blue",
+            "icon":"account_circle",
+            "query":"typeKey:ACCOUNT* AND stateKey:ACTIVE"
+         },
+         {  
+            "name":"Cars in move",
+            "color":"orange",
+            "icon":"directions_car",
+            "query":"typeKey:RESOURCE.CAR AND data.isMoving:true"
+         },
+         {  
+            "name":"Cars in service",
+            "color":"red",
+            "icon":"warning",
+            "query":"typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'"
+         },
+         {  
+            "name":"Charging stations",
+            "color":"green",
+            "icon":"ev_station",
+            "query":"typeKey:'RESOURCE.CHARGING-POINT'"
+         }
+      ]
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 
@@ -95,26 +115,27 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-general-map",
-  "name": "Available cars",
-  "config": {
-    "groups": [
-      {
-        "name": "In use",
-        "color": "#4CAF50",
-        "query": "stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-      }, {
-        "name": "Available",
-        "color": "#CDDC39",
-        "query": "stateKey:AVAILABLE AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-      }
-    ]
-  },
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-general-map",
+   "name":"Available cars",
+   "config":{  
+      "groups":[  
+         {  
+            "name":"In use",
+            "color":"#4CAF50",
+            "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+         },
+         {  
+            "name":"Available",
+            "color":"#CDDC39",
+            "query":"stateKey:AVAILABLE AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+         }
+      ]
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 #### Widget Weather
@@ -126,16 +147,16 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-weather",
-  "name": "Weather",
-  "config": {     
-  	"city": "Kiev, Ukraine"
-  },
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-weather",
+   "name":"Weather",
+   "config":{  
+      "city":"Kiev, Ukraine"
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 
@@ -147,13 +168,13 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-clock",
-  "name": "Local time",
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-clock",
+   "name":"Local time",
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 #### Widget Markdown
@@ -294,81 +315,88 @@ Request example:
 
 Request example:
 ```json
-{
-	"selector": "xm-widget-entities-list",
-	"name": "Entities list",
-	"config": {
-		"entities": [{
-				"typeKey": "RESOURCE.CAR",
-				"name": {
-					"en": "Cars",
-					"ru": "Машины"
-				},
-				"fastSearch": [{
-					"name": {
-						"en": "In use",
-						"ru": "В использовании"
-					},
-					"query": "stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-				}],
-				"showFields": [{
-						"name": "name",
-						"title": "Name",
-						"trans": ""
-					},
-					{
-						"name": "data.vin",
-						"title": "VIN",
-						"trans": ""
-					},
-					{
-						"name": "data.registrationNumber",
-						"title": "Registration number",
-						"trans": ""
-					}
-				]
-			},
-			{
-				"typeKey": "LOT.CAR",
-				"name": {
-					"en": "Lots",
-					"ru": "Лоты"
-				},
-				"fastSearch": [{
-					"name": {
-						"en": "Bidding",
-						"ru": "В торгах"
-					},
-					"query": "stateKey:'BIDDING'"
-				}],
-				"showFields": [{
-						"name": "name",
-						"title": "Name",
-						"trans": ""
-					},
-					{
-						"name": "description",
-						"title": "Description",
-						"trans": ""
-					},
-					{
-						"name": "data.lotCharacteristics.engineType",
-						"title": "Engine type",
-						"trans": ""
-					},
-					{
-						"name": "data.lotPrice",
-						"title": "Price",
-						"trans": ""
-					}
-				]
-			}
-		]
-	},
-	"isPublic": false,
-	"dashboard": {
-		"id": 1251
-	}
+{  
+   "selector":"xm-widget-entities-list",
+   "name":"Entities list",
+   "config":{  
+      "entities":[  
+         {  
+            "typeKey":"RESOURCE.CAR",
+            "name":{  
+               "en":"Cars",
+               "ru":"Машины"
+            },
+            "fastSearch":[  
+               {  
+                  "name":{  
+                     "en":"In use",
+                     "ru":"В использовании"
+                  },
+                  "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
+               }
+            ],
+            "showFields":[  
+               {  
+                  "name":"name",
+                  "title":"Name",
+                  "trans":""
+               },
+               {  
+                  "name":"data.vin",
+                  "title":"VIN",
+                  "trans":""
+               },
+               {  
+                  "name":"data.registrationNumber",
+                  "title":"Registration number",
+                  "trans":""
+               }
+            ]
+         },
+         {  
+            "typeKey":"LOT.CAR",
+            "name":{  
+               "en":"Lots",
+               "ru":"Лоты"
+            },
+            "fastSearch":[  
+               {  
+                  "name":{  
+                     "en":"Bidding",
+                     "ru":"В торгах"
+                  },
+                  "query":"stateKey:'BIDDING'"
+               }
+            ],
+            "showFields":[  
+               {  
+                  "name":"name",
+                  "title":"Name",
+                  "trans":""
+               },
+               {  
+                  "name":"description",
+                  "title":"Description",
+                  "trans":""
+               },
+               {  
+                  "name":"data.lotCharacteristics.engineType",
+                  "title":"Engine type",
+                  "trans":""
+               },
+               {  
+                  "name":"data.lotPrice",
+                  "title":"Price",
+                  "trans":""
+               }
+            ]
+         }
+      ]
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":1251
+   }
 }
 ```
 
