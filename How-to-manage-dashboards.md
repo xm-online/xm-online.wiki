@@ -369,8 +369,8 @@ Request example:
      * `labelSelector` -  chart range by field (Y coordinate) , syntax based on Range selector
      * `seriesSelector` - chart range by field (X coordinate) , syntax based on Range selector
   * `options` - tag contains array with configuration params specified for ValueAxis extensions
-     * `axisY` - Returns Y coordinate of the axis
-     * `axisX` - Returns X coordinate of the axis
+     * `axisY` - Returns Y coordinate of the axis. Can contain some parameters, such as showGrid, offset
+     * `axisX` - Returns X coordinate of the axis. Can contain some parameters, such as showGrid, offset
      * `low` - Minimum value of the axis Y
      * `high` -  Maximum value of the axis Y
      * `showPoint` - This property is shown points on chart line. Boolean type
