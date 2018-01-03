@@ -336,6 +336,21 @@ Request example:
 
 * selector key - `xm-widget-available-offerings`
 
+
+Request example:
+```json
+{
+   "selector": "xm-widget-available-offerings",
+   "name": "Job profiles",
+   "config": {
+            "query": "typeKey:JOB-PROFILE AND stateKey:NEW"
+        },
+   "isPublic": false,
+   "dashboard": {
+            "id": 951
+        }
+}
+
 #### Widget Lots
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-lots.png" width="800">
