@@ -356,6 +356,6 @@ Request example:
 
 #### Widget Chartist line
 
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="460">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="440">
 
 * selector key - `xm-widget-chartist-line`
