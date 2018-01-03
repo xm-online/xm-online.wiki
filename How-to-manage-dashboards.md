@@ -339,16 +339,16 @@ Request example:
 
 Request example:
 ```json
-{
-   "selector": "xm-widget-available-offerings",
-   "name": "Job profiles",
-   "config": {
-            "query": "typeKey:JOB-PROFILE AND stateKey:NEW"
-        },
-   "isPublic": false,
-   "dashboard": {
-            "id": 951
-        }
+{  
+   "selector":"xm-widget-available-offerings",
+   "name":"Job profiles",
+   "config":{  
+      "query":"typeKey:JOB-PROFILE AND stateKey:NEW"
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 
@@ -360,13 +360,13 @@ Request example:
 
 Request example:
 ```json
-{
-  "selector": "xm-widget-lots",
-  "name": "Lots",
-  "isPublic": false,
-  "dashboard": {
-    "id": 951
-  }
+{  
+   "selector":"xm-widget-lots",
+   "name":"Lots",
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
 }
 ```
 
