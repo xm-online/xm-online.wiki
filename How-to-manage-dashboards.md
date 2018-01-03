@@ -52,6 +52,49 @@ Layout object example:
 }
 ```
 ### Widgets configuration
+#### Widget Welcome
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-welcome.png" width="400">
+
+* selector key - `xm-widget-welcome`
+* `imageSrc` - specifies the URL of an image
+* `title` - title name (`Welcome to the XM^online!` default value)
+* `subtitle` - title name (`This is your homepage` default value)
+
+Request example:
+```json
+{  
+  "selector":"xm-widget-welcome",
+  "name":"Welcome",
+  "config":{
+    "title":"New title",
+    "subtitle":"New sub title"
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
+}
+```
+
+#### Widget Sign-in/Sign-out
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-sign-in-out.png" width="400">
+
+* selector key - `xm-widget-sign-in-up`
+
+Request example:
+```json
+{  
+  "selector":"xm-widget-sign-in-up",
+  "name":"Sign-in/Sign-out",
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
+}
+```
+
 #### Widget Stats
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
