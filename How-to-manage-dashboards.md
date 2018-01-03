@@ -359,3 +359,51 @@ Request example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="440">
 
 * selector key - `xm-widget-chartist-line`
+* name - name of chart list
+* config -  tag contains array with configuration parameters
+  * `size` - count of points by X and Y coordinates
+  * `series` - tag contains array with configuration for each chart line block
+     * `name` - name of chart line block
+     * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses.
+     * `sort` - is used to sort the data by field in ascending or descending order
+     * `labelSelector` -  chart range by field (Y coordinate) , syntax based on Range selector
+     * `seriesSelector` - chart range by field (X coordinate) , syntax based on Range selector
+  * `options` - tag contains array with configuration params specified for ValueAxis extensions
+     * `axisY` - Returns Y coordinate of the axis
+     * `axisX` - Returns X coordinate of the axis
+     * `low` - Minimum value of the axis Y
+     * `high` -  Maximum value of the axis Y
+     * `showPoint` - This property is shown points on chart line. Boolean type
+     * `height` - CSS height property
+
+Request example:
+```json
+{
+  "selector": "xm-widget-chartist-line",
+  "name": "Blood Donation Statistic",
+  "config": {
+            "size": 8,
+            "series": [
+                {
+                    "name": "Donation",
+                    "query": "typeKey:'BLOOD-DONATION'",
+                    "sort": "data.donationDate,desc",
+                    "labelSelector": "data.donationDate",
+                    "seriesSelector": "data.dailyDonation"
+                }
+            ],
+            "options": {
+                "axisY": {
+                    "showGrid": true,
+                    "offset": 40
+                },
+                "axisX": {
+                    "showGrid": false
+                },
+                "low": 0,
+                "high": 100,
+                "showPoint": true,
+                "height": "310px"
+            }
+}
+```
