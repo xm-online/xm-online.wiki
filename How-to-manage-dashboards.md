@@ -281,7 +281,17 @@ Request example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entities.png" width="800">
 
 * selector key - `xm-widget-entities-list`
-* trans - transliteration key, for example, "gateApp.xmEntity.name". If you don't specify transliteration key, system will use `title`
+* `config` - tag contains array with configuration parameters
+  * `entities` - tag contains array with configuration for each entity 
+    * `typeKey` - entity key from [Entity Specification](how-to-specify-domain-objects)
+    * `name` - localized name via map structure. For example: `{ "en": "In use", "ru": "В использовании" }`
+    * `fastSearch` - Fast Search functionality used to speed up entities selection on the widget page
+      * `name` - name of searchable section
+      * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses
+    * `showFields` - tag contains array with displayed fields
+      * `name` - name of general entity or `dataSpec` parameters. For example: `name`, `description`, `data.vin`, etc.
+      * `title` - field title, not localized via map structure
+      * `trans` - transliteration key, for example, "gateApp.xmEntity.name". If you don't specify transliteration key, system will use `title`
 
 Request example:
 ```json
