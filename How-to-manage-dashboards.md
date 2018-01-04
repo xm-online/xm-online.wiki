@@ -82,12 +82,16 @@ Request example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-sign-in-up.png" width="400">
 
 * selector key - `xm-widget-sign-in-up`
+* `signUpEnabled` - to hide registration posibilitites from widget (default value is `true`)
 
 Request example:
 ```json
 {  
   "selector":"xm-widget-sign-in-up",
   "name":"Sign-in/Sign-up",
+  "config":{  
+    "signUpEnabled":false
+  },
   "isPublic":false,
   "dashboard":{  
     "id":951
