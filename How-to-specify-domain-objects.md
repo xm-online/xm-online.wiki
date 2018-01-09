@@ -190,6 +190,7 @@ Example:
 
 * `key` - contains unique link type identification. The convention is the same as for the type `key`.
 * `name` - see at [Names](#names)
+* `backName` - see at [Names](#names) for the back entity link displaying and naming
 * `builderType` - could be:
   * `SEARCH` - search with entity selection popup will be shown.
 
