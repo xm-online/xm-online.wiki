@@ -453,6 +453,11 @@ Request example:
 
 * selector key - `xm-widget-available-offerings`
 * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
+* `functionKey` - alternative option to search available offerings through the LEP function call. It should be used without `query`. LEP function could implement business logic: exclude already ordered offerings, provisioning, charging, etc.
+* `action` - container for the action button configuration
+  * `enabled` - `true` to show action button (default value is `false`)
+  * `name` - action button localized name via map structure
+  * `functionKey` - LEP function name with action logic
 
 Request example:
 ```json
