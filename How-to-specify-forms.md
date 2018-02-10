@@ -48,7 +48,7 @@ Result data example:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-ext-textarea.png" width="400">
 
 * type - `ext-texarea`
-* `height` - textarea height
+* `height` - sets the height of the textarea. The height does not include padding, borders, or margins; it sets the height of the area inside the padding, border, and margin of the textarea.
 
 Form playground example:
 ```json
