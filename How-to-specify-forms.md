@@ -3,7 +3,7 @@
 ## Field types
 ### Current Location
 
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-welcome.png" width="400">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-current-location.png" width="400">
 
 * type - `current-location`
 * `isShowCoordinates` - will hide or show location information: latitude and longitude
