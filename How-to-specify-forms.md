@@ -9,7 +9,7 @@
 * `isShowCoordinates` - will hide or show location information: latitude and longitude
 * `isShowMap` - will hide or show map with marker
 
-Playground example:
+Form playground example:
 ```json
 {  
   "schema": {  
