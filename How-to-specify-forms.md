@@ -43,6 +43,42 @@ Result data example:
 }
 ```
 
+### Extended Textarea
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-ext-textarea.png" width="400">
+
+* type - `ext-texarea`
+* `height` - textarea height
+
+Form playground example:
+```json
+{  
+  "schema":{  
+    "type":"object",
+    "properties":{  
+      "extTextarea":{  
+        "type":"string"
+      }
+    }
+  },
+  "form":[  
+    {  
+      "key":"extTextarea",
+      "title":"",
+      "type":"ext-textarea",
+      "height": "150px"
+    }
+  ]
+}
+```
+
+Result data example:
+```json
+{
+  "extTextarea": "Why do we use it?\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English."
+}
+```
+
 ### Current Location
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-current-location.png" width="400">
