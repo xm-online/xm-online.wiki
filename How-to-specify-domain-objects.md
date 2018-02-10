@@ -76,8 +76,7 @@ Example:
       functions:
           - key: ACCOUNT.REDEEM-VOUCHER
             name: { en: "Redeem Voucher", ru: "Погасить Ваучер" }
-            isShowFormWithoutData: false
-            dataSpec: |
+            inputSpec: |
                       {
                           "type": "object",
                           "properties": {
@@ -101,8 +100,10 @@ Example:
                       }
           - key: ACCOUNT.EXTRACT-LINKEDIN-PROFILE
             name: { en: "Extract LinkedIn profile", ru: "Получить LinkedIn профиль" }
-            isShowFormWithoutData: false
-            contextSpec: |
+            allowedStateKeys:
+                - VERIFIED
+                - ACTIVE
+            inputSpec: |
                          {
                              "type": "object",
                              "title": "functionContext",
@@ -110,15 +111,16 @@ Example:
                                  "linkedInProfileUrl": { "type": "string", "title": "LinkedIn profile URL" },
                              }
                          }
-            dataSpec: |
+            contextDataSpec: |
 ...
 ```
 
 * `key` - contains a unique function type identification. The convention is the same as for the type `key`.
 * `name` - see at [Names](#names)
-* `showFormWithoutData` - to show inout form if data for function not present. Logic is not implemented!
-* `contextSpec` - describes input parameters. Note: it will be renamed soon.
-* `dataSpec` and `dataForm` tags - used for the function data specification and visualization. `form-playground` page can be used in Administration panel for experiments and testing of the available functionality.
+* `actionName` - action button name for the default logic. See at [Names](#names)
+* `allowedStateKeys` - list with allowed state keys. Allowed for all states if not specified. Example:
+* `inputSpec` and `inputForm` tags - used for the function input parameters specification and visualization. `form-playground` page can be used in Administration panel for experiments and testing of the available functionality.
+* `contextDataSpec` and `contextDataForm` tags - used for the function context specification and visualization. `form-playground` page can be used in Administration panel for experiments and testing of the available functionality.
 
 ### Attachments
 Attachments block with a list of available attached content on the Entity detail block.
