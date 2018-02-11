@@ -17,11 +17,11 @@ def freelancerApplications = entityService.findAll(Specifications.where({ Root r
 }))
 
 for (def freelancerApplication: freelancerApplications) {
-	for (def link: freelancerApplication.getTargets()) {
-		jobProfiles = jobProfiles.stream()
-				.filter { profile -> profile.id != link.target.id }
-				.collect();
-	}
+    for (def link: freelancerApplication.getTargets()) {
+        jobProfiles = jobProfiles.stream()
+                .filter { profile -> profile.id != link.target.id }
+                .collect();
+    }
 }
 
 Map<String, Object> map = ["data": jobProfiles];
