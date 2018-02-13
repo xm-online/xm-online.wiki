@@ -24,22 +24,22 @@ Configuration example:
                                       "items":{
                                          "properties":{
                                             "fillColor":{
-                                               "title":"The fillcolor schema",
+                                               "title":"The fill color",
                                                "type":"string"
                                             },
                                             "fillOpacity":{
-                                               "title":"The fillopacity schema",
+                                               "title":"The fill opacity",
                                                "type":"number"
                                             },
                                             "paths":{
                                                "items":{
                                                   "properties":{
                                                      "lat":{
-                                                        "title":"The lat schema",
+                                                        "title":"The lat",
                                                         "type":"number"
                                                      },
                                                      "lng":{
-                                                        "title":"The lng schema",
+                                                        "title":"The lng",
                                                         "type":"number"
                                                      }
                                                   },
@@ -48,15 +48,15 @@ Configuration example:
                                                "type":"array"
                                             },
                                             "strokeColor":{
-                                               "title":"The strokecolor schema",
+                                               "title":"The stroke color",
                                                "type":"string"
                                             },
                                             "strokeOpacity":{
-                                               "title":"The strokeopacity schema",
+                                               "title":"The stroke opacity",
                                                "type":"number"
                                             },
                                             "strokeWeight":{
-                                               "title":"The strokeweight schema",
+                                               "title":"The stroke weight",
                                                "type":"integer"
                                             }
                                          },
