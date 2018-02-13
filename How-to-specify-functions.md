@@ -15,7 +15,7 @@ Configuration example:
 ```yaml
       functions:
           - key: AREA
-            name: { en: "Area", ru: "Area" }
+            name: { en: "Area" }
             contextDataSpec: |
                              {
                                 "type":"object",
