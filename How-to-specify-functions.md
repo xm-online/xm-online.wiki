@@ -3,7 +3,7 @@
 ## Functions types
 ### Area function
 
-Area function based on the Leaflet and provides a possibility to add OSS data.
+Area function based on the Leaflet and provides a possibility to add OpenStreetMap data.
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-function-area-search-region.png" width="800">
 
