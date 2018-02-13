@@ -12,7 +12,7 @@ Area function based on the Leaflet and provides a possibility to add OSS data.
 * type - `AREA`
 
 Configuration example:
-```json
+```yaml
       functions:
           - key: AREA
             name: { en: "Area", ru: "Area" }
