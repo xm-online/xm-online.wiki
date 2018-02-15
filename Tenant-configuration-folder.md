@@ -8,16 +8,19 @@ TENANTNAME
 │  ├──emails
 │  │  └──en
 │  │     ├──activationEmail.ftl
-│  │     ├──passwordResetEmail.ftl
 │  │     ├──creationEmail.ftl
-│  │     └──socialRegistrationValidationEmail.ftl
+│  │     ├──passwordResetEmail.ftl
+│  │     ├──socialRegistrationValidationEmail.ftl
+│  │     └──tfaOtpEmail.ftl
 │  └──uaa.yml
 ├──entity
 │  ├──lep
 │  │  ├──lifecycle
 │  │  │  └──ChangeState$$around.groovy
 │  │  ├──function
-│  │  │  └──FunctionWithXmEntity$$ACCOUNT$EXTRACT_LINKEDIN_PROFILE$$tenant.groovy
+│  │  │  ├──Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy
+│  │  │  └──Function$$ORDER_OFFERING$$tenant.groovy
+│  │  │  └──FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy
 │  │  └──queue
 │  │     └──system
 │  │        ├──AcceptSystemEvent$$ACTIVATE_PROFILE$$around.groovy
