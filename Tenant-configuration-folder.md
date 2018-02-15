@@ -38,10 +38,10 @@ TENANTNAME
 * `uaa` - folder with UAA configuration artifacts.
   * `emails` - folder with emails template. Each language should have own folder with templates.
     * `activationEmail.ftl` - email template with activation link ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl)).
-    * `creationEmail.ftl` - email template with activation confirmation.
-    * `passwordResetEmail.ftl` - email template with password reset link.
-    * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network.
-    * `tfaOtpEmail.ftl` - email template with one time password in 2FA case.
+    * `creationEmail.ftl` - email template with activation confirmation ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl)).
+    * `passwordResetEmail.ftl` - email template with password reset link ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl)).
+    * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl)).
+    * `tfaOtpEmail.ftl` - email template with one time password in 2FA case ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl)).
   * `uaa.yml` - UAA configuration file. It could be edited from the Configuration screen.
 * `entity` - folder with Entity microserivce configuration artifacts.
   * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
