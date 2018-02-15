@@ -1,8 +1,12 @@
+## How to
 * [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
 * [How to specify domain objects](https://github.com/xm-online/xm-online/wiki/How-to-specify-domain-objects)
 * [How to manage dashboards](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards)
 * [How to specify forms](https://github.com/xm-online/xm-online/wiki/How-to-specify-forms)
 
+## Deep configuration
+* [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
 * [LEP snippets](https://github.com/xm-online/xm-online/wiki/LEP-snippets)
 
+## Terms
 * [idOrKey explanation](https://github.com/xm-online/xm-online/wiki/idOrKey-explanation)
