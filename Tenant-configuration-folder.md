@@ -14,7 +14,6 @@ TENANTNAME
 │  │     └──tfaOtpEmail.ftl
 │  └──uaa.yml
 ├──entity
-└── Save$$<TYPE_KEY>$$around.groovy
 │  ├──lep
 │  │  ├──service
 │  │  │  └──link
