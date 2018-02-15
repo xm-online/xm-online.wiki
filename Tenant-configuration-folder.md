@@ -1,7 +1,6 @@
 # Tenant configuration folder
 
-Here is the basic suggested skeleton for your app repo that each of the starter templates conforms to:
-
+Here is the basic structure of the tenant configuration folder:
 ```bash
 TENANTNAME
 ├──uaa
