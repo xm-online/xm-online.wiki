@@ -37,7 +37,7 @@ TENANTNAME
 * `logins.yml` - logins configuration file. It could be edited from the Configuration screen.
 * `uaa` - folder with UAA configuration artifacts.
   * `emails` - folder with emails template. Each language should have own folder with templates.
-    * `activationEmail.ftl` - email template with activation link.
+    * `activationEmail.ftl` - email template with activation link ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl)).
     * `creationEmail.ftl` - email template with activation confirmation.
     * `passwordResetEmail.ftl` - email template with password reset link.
     * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network.
