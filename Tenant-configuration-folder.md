@@ -34,30 +34,30 @@ TENANTNAME
 └──roles.yml
 ```
 
-* logins.yml
-* uaa
-  * emails
-    * activationEmail.ftl
-    * creationEmail.ftl
-    * passwordResetEmail.ftl
-    * socialRegistrationValidationEmail.ftl
-    * tfaOtpEmail.ftl
-* uaa.yml
-* entity
-  * lifecycle
-    * ChangeState$$around.groovy
-  * function
-    * Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy
-    * Function$$ORDER_OFFERING$$tenant.groovy
-    * FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy
-  * queue
-    * system
-      * AcceptSystemEvent$$ACTIVATE_PROFILE$$around.groovy
-      * AcceptSystemEvent$$CREATE_PROFILE$$around.groovy
-  * xmentityspec.yml
-* webapp
-  * settings-public.yml
-* timeline
-  * timeline.yml
-* permissions.yml
-* roles.yml
+* `logins.yml` - logins configuration file. It could be edited from the Configuration screen.
+* `uaa` - folder with UAA configuration artifacts.
+  * emails - folder with emails template. Each language should have own folder with templates.
+    * activationEmail.ftl - email template with activation link.
+    * creationEmail.ftl - email template with activation confirmation.
+    * passwordResetEmail.ftl - email template with password reset link.
+    * socialRegistrationValidationEmail.ftl - email template with activation confirmation from social network.
+    * tfaOtpEmail.ftl - email template with one time password in 2FA case.
+  * `uaa.yml` - UAA configuration file. It could be edited from the Configuration screen.
+* `entity` - folder with Entity microserivce configuration artifacts.
+  * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
+    * `ChangeState$$around.groovy` - script to change XM entity lifecycel change.
+  * `function` - folder with LEP scripts for functions.
+    * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget.
+    * `Function$$ORDER_OFFERING$$tenant.groovy` - script to order offering that could be used in the Available Offering widget.
+    * `FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy` - another script name example.
+  * `queue` - folder with LEP scripts for processing event bus events.
+    * `system` - main folder with LEP scripts for processing event bus events.
+      * `AcceptSystemEvent$$ACTIVATE_PROFILE$$around.groovy` - script to process UAA account activation.
+      * `AcceptSystemEvent$$CREATE_PROFILE$$around.groovy` - script to process UAA account creation.
+  * `xmentityspec.yml` - entities configuration file. It could be edited from the Configuration screen.
+* `webapp` - folder with Webapp configuration artifacts.
+  * `settings-public.yml` - GUI configuration file. It could be edited from the Configuration screen.
+* `timeline` - folder with Timeline microserivce configuration artifacts.
+  * `timeline.yml` - time configuration file. It could be edited from the Configuration screen.
+* `permissions.yml` - permissions configuration file.
+* `roles.yml` - roles configuration file.
