@@ -3,6 +3,7 @@
 Here is the basic suggested skeleton for your app repo that each of the starter templates conforms to:
 
 ```bash
+TENANTNAME
 ├──uaa
 │  ├──logins.yml
 │  ├──emails
