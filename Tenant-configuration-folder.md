@@ -15,6 +15,9 @@ TENANTNAME
 │  └──uaa.yml
 ├──entity
 │  ├──service
+│  │  └──link
+│  │  │  ├── Delete$$around.groovy
+│  │  │  └── Save$$around.groovy
 │  │  └──entity
 │  │  │  ├── Delete$$around.groovy
 │  │  │  ├── Save$$around.groovy
