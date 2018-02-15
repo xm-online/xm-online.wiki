@@ -37,22 +37,30 @@ TENANTNAME
 * `logins.yml` - logins configuration file. It could be edited from the Configuration screen.
 * `uaa` - folder with UAA configuration artifacts.
   * `emails` - folder with emails template. Each language should have own folder with templates.
-    * `activationEmail.ftl` - email template with activation link 
-[example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl)
-[preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl).
-    * `creationEmail.ftl` - email template with activation confirmation
-[example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl)
-[preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl).
-    * `passwordResetEmail.ftl` - email template with password reset link ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl)).
-    * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl)).
-    * `tfaOtpEmail.ftl` - email template with one time password in 2FA case ([example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl) - [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl)).
+    * `activationEmail.ftl` - email template with activation link.
+      * [example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl)
+      * [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/activationEmail.ftl).
+    * `creationEmail.ftl` - email template with activation confirmation.
+      * [example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl)
+      * [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/creationEmail.ftl).
+    * `passwordResetEmail.ftl` - email template with password reset link.
+      * [example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl)
+      * [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/passwordResetEmail.ftl)
+    * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network.
+      * [example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl)
+      * [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/socialRegistrationValidationEmail.ftl)
+    * `tfaOtpEmail.ftl` - email template with one time password in 2FA case.
+      * [example](https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl)
+      * [preview](http://htmlpreview.github.io/?https://github.com/xm-online/xm-online/blob/master/assets/email-templates/tfaOtpEmail.ftl)
   * `uaa.yml` - UAA configuration file. It could be edited from the Configuration screen.
 * `entity` - folder with Entity microserivce configuration artifacts.
   * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
     * `ChangeState$$around.groovy` - script to change XM entity lifecycel change.
   * `function` - folder with LEP scripts for functions.
-    * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget ([example](https://github.com/xm-online/xm-online/wiki/LEP---available-job-profiles)). 
-    * `Function$$ORDER_OFFERING$$tenant.groovy` - script to order offering that could be used in the Available Offering widget ([example](https://github.com/xm-online/xm-online/wiki/LEP---apply-job-profile)).
+    * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget.
+      * [example](https://github.com/xm-online/xm-online/wiki/LEP---available-job-profiles))
+    * `Function$$ORDER_OFFERING$$tenant.groovy` - script to order offering that could be used in the Available Offering widget.
+      * [example](https://github.com/xm-online/xm-online/wiki/LEP---apply-job-profile)
     * `FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy` - another script name example.
   * `queue` - folder with LEP scripts for processing event bus events.
     * `system` - main folder with LEP scripts for processing event bus events.
