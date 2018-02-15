@@ -14,16 +14,18 @@ TENANTNAME
 │  │     └──tfaOtpEmail.ftl
 │  └──uaa.yml
 ├──entity
-│  ├──service
-│  │  └──link
-│  │  │  ├── Delete$$around.groovy
-│  │  │  └── Save$$around.groovy
-│  │  └──entity
-│  │  │  ├── Delete$$around.groovy
-│  │  │  ├── Save$$around.groovy
-│  │  │  ├── FindOne$$around.groovy
-│  │  │  └── Save$$<TYPE_KEY>$$around.groovy
+└── Save$$<TYPE_KEY>$$around.groovy
 │  ├──lep
+│  │  ├──service
+│  │  │  └──link
+│  │  │  │  ├── Delete$$around.groovy
+│  │  │  │  └── Save$$around.groovy
+│  │  │  └──entity
+│  │  │  │  ├── Delete$$around.groovy
+│  │  │  │  ├── Save$$around.groovy
+│  │  │  │  ├── Save$$<TYPE_KEY>$$around.groovy
+│  │  │  │  └── FindOne$$around.groovy
+│  │  │  │  
 │  │  ├──lifecycle
 │  │  │  ├──ChangeState$$around.groovy
 │  │  │  ├──chained
