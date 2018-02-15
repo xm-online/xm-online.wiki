@@ -47,7 +47,7 @@ TENANTNAME
   * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
     * `ChangeState$$around.groovy` - script to change XM entity lifecycel change.
   * `function` - folder with LEP scripts for functions.
-    * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget ([example](https://github.com/xm-online/xm-online/wiki/LEP---apply-job-profile)). 
+    * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget ([example](https://github.com/xm-online/xm-online/wiki/LEP---available-job-profiles)). 
     * `Function$$ORDER_OFFERING$$tenant.groovy` - script to order offering that could be used in the Available Offering widget ([example](https://github.com/xm-online/xm-online/wiki/LEP---apply-job-profile)).
     * `FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy` - another script name example.
   * `queue` - folder with LEP scripts for processing event bus events.
