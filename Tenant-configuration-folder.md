@@ -55,7 +55,10 @@ TENANTNAME
   * `uaa.yml` - UAA configuration file. It could be edited from the Configuration screen.
 * `entity` - folder with Entity microserivce configuration artifacts.
   * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
-    * `ChangeState$$around.groovy` - script to change XM entity lifecycel change.
+    * `ChangeState$$around.groovy` - script to change XM entity lifecycel change. Available formats:
+      * `ChangeState$$<TYPE_KEY>$$<FROM STATE>$$<TARGET STATE>$$around.groovy`
+      * `ChangeState$$<TYPE_KEY>$$<TARGET STATE>$$around.groovy`
+      * `ChangeState$$<TYPE_KEY>$$around.groovy`
   * `function` - folder with LEP scripts for functions.
     * `Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy` - script to get available offerings that could be used in the Available Offering widget.
       * [example](https://github.com/xm-online/xm-online/wiki/LEP---available-job-profiles)
