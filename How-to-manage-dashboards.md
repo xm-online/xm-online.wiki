@@ -224,6 +224,29 @@ Request example:
   }
 }
 ```
+#### Widget News
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-news.png" width="800">
+
+* selector key - `xm-widget-news`
+* `url` - URL to the RRS content
+* `size` - count of news in widget that will be shown
+
+Request example:
+```json
+{  
+  "selector":"xm-widget-news",
+  "name": "Banknote News",
+  "config": {
+    "size": 3,
+    "url": "http://www.banknotenews.com/files/banknotenews.xml"
+  },
+  "isPublic":false,
+  "dashboard":{  
+    "id":951
+  }
+}
+```
 #### Widget Markdown
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-markdawn.png" width="800">
