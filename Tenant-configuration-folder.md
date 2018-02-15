@@ -36,12 +36,12 @@ TENANTNAME
 
 * `logins.yml` - logins configuration file. It could be edited from the Configuration screen.
 * `uaa` - folder with UAA configuration artifacts.
-  * emails - folder with emails template. Each language should have own folder with templates.
-    * activationEmail.ftl - email template with activation link.
-    * creationEmail.ftl - email template with activation confirmation.
-    * passwordResetEmail.ftl - email template with password reset link.
-    * socialRegistrationValidationEmail.ftl - email template with activation confirmation from social network.
-    * tfaOtpEmail.ftl - email template with one time password in 2FA case.
+  * `emails` - folder with emails template. Each language should have own folder with templates.
+    * `activationEmail.ftl` - email template with activation link.
+    * `creationEmail.ftl` - email template with activation confirmation.
+    * `passwordResetEmail.ftl` - email template with password reset link.
+    * `socialRegistrationValidationEmail.ftl` - email template with activation confirmation from social network.
+    * `tfaOtpEmail.ftl` - email template with one time password in 2FA case.
   * `uaa.yml` - UAA configuration file. It could be edited from the Configuration screen.
 * `entity` - folder with Entity microserivce configuration artifacts.
   * `lifecycle` - folder with LEP scripts to extend entity lifecycle logic.
