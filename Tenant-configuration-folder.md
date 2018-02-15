@@ -14,12 +14,18 @@ TENANTNAME
 │  │     └──tfaOtpEmail.ftl
 │  └──uaa.yml
 ├──entity
+│  ├──service
+│  │  └──entity
+│  │  │  ├── Delete$$around.groovy
+│  │  │  ├── Save$$around.groovy
+│  │  │  ├── FindOne$$around.groovy
+│  │  │  └── Save$$<TYPE_KEY>$$around.groovy
 │  ├──lep
 │  │  ├──lifecycle
 │  │  │  ├──ChangeState$$around.groovy
 │  │  │  ├──chained
-│  │  │  │  └── ChangeState$$<TYPE_KEY>$$<FROM STATE>$$<TARGET STATE>$$around.groovy
-│  │  │  │  └── ChangeState$$<TYPE_KEY>$$<TARGET STATE>$$around.groovy
+│  │  │  │  ├── ChangeState$$<TYPE_KEY>$$<FROM STATE>$$<TARGET STATE>$$around.groovy
+│  │  │  │  ├── ChangeState$$<TYPE_KEY>$$<TARGET STATE>$$around.groovy
 │  │  │  │  └── ChangeState$$<TYPE_KEY>$$around.groovy
 │  │  ├──function
 │  │  │  ├──Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy
