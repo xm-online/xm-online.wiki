@@ -16,7 +16,7 @@ TENANTNAME
 ├──entity
 │  ├──lep
 │  │  ├──service
-│  │  │  └──link
+│  │  │  ├──link
 │  │  │  │  ├── Delete$$around.groovy
 │  │  │  │  └── Save$$around.groovy
 │  │  │  └──entity
@@ -27,13 +27,13 @@ TENANTNAME
 │  │  │     
 │  │  ├──lifecycle
 │  │  │  ├──ChangeState$$around.groovy
-│  │  │  ├──chained
+│  │  │  └──chained
 │  │  │     ├── ChangeState$$<TYPE_KEY>$$<FROM STATE>$$<TARGET STATE>$$around.groovy
 │  │  │     ├── ChangeState$$<TYPE_KEY>$$<TARGET STATE>$$around.groovy
 │  │  │     └── ChangeState$$<TYPE_KEY>$$around.groovy
 │  │  ├──function
 │  │  │  ├──Function$$GET_AVAILABLE_OFFERINGS$$tenant.groovy
-│  │  │  └──Function$$ORDER_OFFERING$$tenant.groovy
+│  │  │  ├──Function$$ORDER_OFFERING$$tenant.groovy
 │  │  │  └──FunctionWithXmEntity$$ACCOUNT$SUSPEND$$tenant.groovy
 │  │  └──queue
 │  │     └──system
