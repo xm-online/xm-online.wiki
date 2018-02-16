@@ -86,7 +86,7 @@ TENANTNAME
   * `xmentityspec.yml` - entities configuration file. It could be edited from the Configuration screen.
 * `webapp` - folder with Webapp configuration artifacts.
   * `settings-public.yml` - GUI configuration file. It could be edited from the Configuration screen.
-* `timeline` - folder with Timeline microserivce configuration artifacts.
+* `timeline` - folder with Timeline microservice configuration artifacts.
   * `timeline.yml` - time configuration file. It could be edited from the Configuration screen.
 * `permissions.yml` - permissions configuration file.
 * `roles.yml` - roles configuration file.
