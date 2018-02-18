@@ -378,96 +378,62 @@ Request example:
   * `fastSearch` - Fast Search functionality used to speed up entities selection on the widget page
     * `name` - name of searchable section
     * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
-  * `showFields` - tag contains array with displayed fields
-    * `name` - name of general entity or `dataSpec` parameters. For example: `name`, `description`, `data.vin`, etc.
-    * `title` - field title, not localized via map structure
-    * `trans` - transliteration key, for example, "gateApp.xmEntity.name". If you don't specify transliteration key, system will use `title`
+  * `fields` - tag contains array with displayed fields
+    * `field` - name of general entity or `dataSpec` parameters. For example: `name`, `description`, `data.vin`, etc.
+    * `title` - action button localized name via map structure\
+    * `action` - container for the action button configuration
+      * `name` - action button localized name via map structure
+      * `functionKey` - LEP function name with action logic
 
 Request example:
 ```json
-{  
-  "selector":"xm-widget-entities-list",
-  "name":"Entities list",
-  "config":{  
-    "entities":[  
-      {  
-        "typeKey":"RESOURCE.CAR",
-        "name":{  
-          "en":"Cars",
-          "ru":"Машины"
-        },
-        "fastSearch":[  
-          {  
-            "name":{  
-              "en":"In use",
-              "ru":"В использовании"
+{
+    "id": 1152,
+    "selector": "xm-widget-entities-list",
+    "name": "Entities list",
+    "config": {
+      "entities": [
+        {
+          "typeKey": "APPLICATION",
+          "name": {
+            "en": "My Applications"
+          },
+          "fields": [
+            {
+              "field": "name",
+              "title": {
+                "en": "Name"
+              }
             },
-            "query":"stateKey:'IN-USE' AND locations.typeKey:RESOURCE.CAR.CURRENT-LOCATION AND locations.longitude:* AND locations.latitude:*"
-          }
-        ],
-        "showFields":[  
-          {  
-            "name":"name",
-            "title":"Name",
-            "trans":""
-          },
-          {  
-            "name":"data.vin",
-            "title":"VIN",
-            "trans":""
-          },
-          {  
-            "name":"data.registrationNumber",
-            "title":"Registration number",
-            "trans":""
-          }
-        ]
-      },
-      {  
-        "typeKey":"LOT.CAR",
-        "name":{  
-          "en":"Lots",
-          "ru":"Лоты"
-        },
-        "fastSearch":[  
-          {  
-            "name":{  
-              "en":"Bidding",
-              "ru":"В торгах"
+            {
+              "field": "stateKey",
+              "title": {
+                "en": "State"
+              }
             },
-            "query":"stateKey:'BIDDING'"
-          }
-        ],
-        "showFields":[  
-          {  
-            "name":"name",
-            "title":"Name",
-            "trans":""
-          },
-          {  
-            "name":"description",
-            "title":"Description",
-            "trans":""
-          },
-          {  
-            "name":"data.lotCharacteristics.engineType",
-            "title":"Engine type",
-            "trans":""
-          },
-          {  
-            "name":"data.lotPrice",
-            "title":"Price",
-            "trans":""
-          }
-        ]
-      }
-    ]
-  },
-  "isPublic":false,
-  "dashboard":{  
-    "id":1251
+            {
+              "field": "startDate",
+              "title": {
+                "en": "Created"
+              }
+            },
+            {
+              "action": {
+                "functionKey": "START-TEST",
+                "name": {
+                  "en": "Start test"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "isPublic": false,
+    "dashboard": {
+      "id": 1102
+    }
   }
-}
 ```
 
 #### Widget Available offerings
