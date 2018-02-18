@@ -380,7 +380,7 @@ Request example:
     * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
   * `fields` - tag contains array with displayed fields
     * `field` - name of general entity or `dataSpec` parameters. For example: `name`, `description`, `data.vin`, etc.
-    * `title` - action button localized name via map structure\
+    * `title` - column localized name via map structure
     * `action` - container for the action button configuration
       * `name` - action button localized name via map structure
       * `functionKey` - LEP function name with action logic
