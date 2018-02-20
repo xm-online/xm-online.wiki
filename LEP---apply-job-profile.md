@@ -22,7 +22,7 @@ if (!email) {
 }
 
 // Create new application for the job profile
-def offering = lepContext.inArgs?.functionInput?.entity;
+def offering = lepContext.inArgs?.functionInput?.xmEntity;
 
 def applicationEntity = [
     key: email + '-' + offering.key,
