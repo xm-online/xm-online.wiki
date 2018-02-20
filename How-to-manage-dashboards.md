@@ -374,6 +374,7 @@ Request example:
 * selector key - `xm-widget-entities-list`
 * `entities` - tag contains array with configuration for each entity 
   * `typeKey` - entity key from [Entity Specification](how-to-specify-domain-objects)
+  * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax) without `typeKey` field.
   * `name` - entity localized name via map structure. For example: `{ "en": "Cars", "ru": "Машины" }`
   * `fastSearch` - Fast Search functionality used to speed up entities selection on the widget page
     * `name` - name of searchable section
