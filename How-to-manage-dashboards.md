@@ -10,6 +10,18 @@ To create a new dashboard:
     "isPublic": false
 }
 ```
+### Dashboard slugs
+URL will look like `/dashboard/<dashboard id>` by default. But, it's pussible to define dashboard slug URL in config section.
+```json
+{
+    "name": "<dashboard name>",
+    "owner": "<user key>",
+    "config": {
+        "slug": "<slug name>"
+    },
+    "isPublic": false
+}
+```
 
 ### Changing dashboard layout
 To change a new dashboard layout:
