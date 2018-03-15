@@ -29,6 +29,7 @@ types:
       ...
 ```
 * `name` - see at [Names](#names)
+* `pluralName` - see at [Names](#names). This name will be used in menu and application card.
 * `isApp` - tag used to identify that this entity type will be shown as Application in the menu:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-menu-applications.png" width="145">
