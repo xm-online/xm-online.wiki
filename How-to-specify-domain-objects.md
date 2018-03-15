@@ -48,6 +48,7 @@ Fast Search functionality used to speed up entities selection on the application
 Example:
 ```yaml
       fastSearch:
+          - query: typeKey:ACCOUNT* AND NOT stateKey:RETIRED
           - query: typeKey:ACCOUNT* AND stateKey:NEW
             name: { en: "New", ru: "Новые" }
           - query: typeKey:ACCOUNT* AND stateKey:ACTIVE
@@ -55,7 +56,7 @@ Example:
 ```
 
 * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax).
-* `name` - see at [Names](#names)
+* `name` - see at [Names](#names). Query will be interpreted as 'All', if name will not defined.
 
 ### Names
 Localized name via map structure. Example:
