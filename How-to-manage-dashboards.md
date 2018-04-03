@@ -223,12 +223,12 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-clock.png" width="400">
 
-* selector key - `xm-widget-clock`
+* selector key - `extension-common/xm-widget-clock`
 
 Request example:
 ```json
 {  
-  "selector":"xm-widget-clock",
+  "selector":"extension-common/xm-widget-clock",
   "name":"Local time",
   "isPublic":false,
   "dashboard":{  
