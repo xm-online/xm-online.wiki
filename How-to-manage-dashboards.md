@@ -68,7 +68,7 @@ Layout object example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-welcome.png" width="400">
 
-* selector key - `xm-widget-welcome`
+* selector key - `extension-common/xm-widget-welcome`
 * `imageSrc` - specifies the URL of an image
 * `title` - title name (`Welcome to the XM^online!` default value)
 * `subtitle` - title name (`This is your homepage` default value)
@@ -201,7 +201,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-weather.png" width="400">
 
-* selector key - `xm-widget-weather`
+* selector key - `extension-common/xm-widget-weather`
 * `city` - city name geocoding
 
 Request example:
