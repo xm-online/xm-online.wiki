@@ -76,7 +76,7 @@ Layout object example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-welcome",
+  "selector":"extension-common/xm-widget-welcome",
   "name":"Welcome",
   "config":{
     "title":"New title",
@@ -207,7 +207,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-weather",
+  "selector":"extension-common/xm-widget-weather",
   "name":"Weather",
   "config":{  
     "city":"Kiev, Ukraine"
