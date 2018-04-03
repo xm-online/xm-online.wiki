@@ -240,14 +240,14 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-news.png" width="800">
 
-* selector key - `xm-widget-news`
+* selector key - `extension-common/xm-widget-news`
 * `url` - URL to the RRS content
 * `size` - count of news in widget that will be shown
 
 Request example:
 ```json
 {  
-  "selector":"xm-widget-news",
+  "selector":"extension-common/xm-widget-news",
   "name": "Banknote News",
   "config": {
     "size": 3,
