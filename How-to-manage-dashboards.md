@@ -383,7 +383,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entities.png" width="800">
 
-* selector key - `xm-widget-entities-list`
+* selector key - `extension-common-entity/xm-widget-entities-list`
 * `entities` - tag contains array with configuration for each entity 
   * `typeKey` - entity key from [Entity Specification](how-to-specify-domain-objects)
   * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax) without `typeKey` field.
@@ -402,7 +402,7 @@ Request example:
 ```json
 {
     "id": 1152,
-    "selector": "xm-widget-entities-list",
+    "selector": "extension-common-entity/xm-widget-entities-list",
     "name": "Entities list",
     "config": {
       "entities": [
@@ -453,7 +453,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-available-offerings.png" width="800">
 
-* selector key - `xm-widget-available-offerings`
+* selector key - `extension-common-entity/xm-widget-available-offerings`
 * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
 * `functionKey` - alternative option to search available offerings through the LEP function call. It should be used without `query`. LEP function could implement business logic: exclude already ordered offerings, provisioning, charging, etc.
 * `action` - container for the action button configuration
@@ -464,7 +464,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-available-offerings",
+  "selector":"extension-common-entity/xm-widget-available-offerings",
   "name":"Job profiles",
   "config":{  
     "query":"typeKey:JOB-PROFILE AND stateKey:NEW"
