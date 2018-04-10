@@ -498,7 +498,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="440">
 
-* selector key - `xm-widget-chartist-line`
+* selector key - `extension-common-entity/xm-widget-chartist-line`
 * `name` - name of chart list
 * `size` - count of points by X coordinates
 * `series` - tag contains array with configuration for each chart line block (Limitation: it implemented only for one series)
@@ -543,7 +543,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-chartist-line",
+  "selector":"extension-common-entity/xm-widget-chartist-line",
   "name":"Donation Statistic",
   "config":{  
     "size":8,
