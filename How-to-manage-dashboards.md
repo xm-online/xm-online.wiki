@@ -166,7 +166,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-general-map.png" width="800">
 
-* selector key - `xm-widget-general-map`
+* selector key - `extension-common-entity/xm-widget-general-map`
 * `groups` - each groups will be present as button switcher with own visualization on the map
   * `name` - name of group of markers
   * `color` - hexidecimal color for marker pin on the map
@@ -175,7 +175,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-general-map",
+  "selector":"extension-common-entity/xm-widget-general-map",
   "name":"Available cars",
   "config":{  
     "groups":[  
