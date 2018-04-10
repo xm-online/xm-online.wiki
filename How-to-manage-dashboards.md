@@ -115,7 +115,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
 
-* selector key - `xm-widget-stats`
+* selector key - `extension-common-entity/xm-widget-stats`
 * `stats` tag contains array with configuration for each statistic block
   * `name` - name of statistic block
   * `color` - color of statistic block
@@ -125,7 +125,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-stats",
+  "selector":"extension-common-entity/xm-widget-stats",
   "name":"Statistic",
   "config":{  
     "stats":[  
@@ -309,7 +309,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-tasks.png" width="800">
 
-* selector key - `xm-widget-tasks`
+* selector key - `extension-common-entity/xm-widget-tasks`
 * `rootTypeKey` - root type key for tasks visualization. XM Entity specification example:
 
 ```yaml
@@ -367,7 +367,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"xm-widget-tasks",
+  "selector":"extension-common-entity/xm-widget-tasks",
   "name":"Tasks",
   "config":{  
     "rootTypeKey":"TASK"
