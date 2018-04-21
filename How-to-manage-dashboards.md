@@ -23,6 +23,58 @@ URL will look like `/dashboard/<dashboard id>` by default. But, it's pussible to
 }
 ```
 
+### Dashboard localized name
+
+Dashboard name could be localized in the menu via configuration
+```json
+{
+    "name": "<dashboard name>",
+    "owner": "<user key>",
+    "config": {
+        "name": {
+            "en": "<localized dashboard name>",
+        }
+    },
+    "isPublic": false
+}
+```:
+
+### Dashboard groups
+By default, all dashboards will be shown in Dashboard group. But, there is a possibility to configure dashboards in groups.
+
+Example for the separate group:
+```json
+{
+    "name": "<dashboard name>",
+    "owner": "<user key>",
+    "config": {
+        "menu":{  
+            "group":{  
+                "key": "<GROUP-KEY>",
+                "name":{  
+                    "en": "<group name>"
+                }
+            }
+        }
+    },
+    "isPublic": false
+}
+```
+
+Example without group:
+```json
+{
+    "name": "<dashboard name>",
+    "owner": "<user key>",
+    "config": {
+        "menu":{  
+            "group": { }
+        }
+    },
+    "isPublic": false
+}
+```
+
 ### Changing dashboard layout
 To change a new dashboard layout:
 `PUT http://localhost:4200/dashboard/api/dashboards/` with JSON in the body.
