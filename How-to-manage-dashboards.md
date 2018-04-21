@@ -24,7 +24,6 @@ URL will look like `/dashboard/<dashboard id>` by default. But, it's pussible to
 ```
 
 ### Dashboard localized name
-
 Dashboard name could be localized in the menu via configuration
 ```json
 {
@@ -37,7 +36,7 @@ Dashboard name could be localized in the menu via configuration
     },
     "isPublic": false
 }
-```:
+```
 
 ### Dashboard groups
 By default, all dashboards will be shown in Dashboard group. But, there is a possibility to configure dashboards in groups.
