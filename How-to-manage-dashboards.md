@@ -119,7 +119,7 @@ Layout object example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-welcome.png" width="400">
 
-* selector key - `extension-common/xm-widget-welcome`
+* selector key - `ext-common/xm-widget-welcome`
 * `imageSrc` - specifies the URL of an image
 * `title` - title name (`Welcome to the XM^online!` default value)
 * `subtitle` - title name (`This is your homepage` default value)
@@ -127,7 +127,7 @@ Layout object example:
 Request example:
 ```json
 {  
-  "selector":"extension-common/xm-widget-welcome",
+  "selector":"ext-common/xm-widget-welcome",
   "name":"Welcome",
   "config":{
     "title":"New title",
@@ -166,7 +166,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
 
-* selector key - `extension-common-entity/xm-widget-stats`
+* selector key - `ext-common-entity/xm-widget-stats`
 * `stats` tag contains array with configuration for each statistic block
   * `name` - name of statistic block
   * `color` - color of statistic block
@@ -176,7 +176,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"extension-common-entity/xm-widget-stats",
+  "selector":"ext-common-entity/xm-widget-stats",
   "name":"Statistic",
   "config":{  
     "stats":[  
@@ -217,7 +217,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-general-map.png" width="800">
 
-* selector key - `extension-common-entity/xm-widget-general-map`
+* selector key - `ext-common-entity/xm-widget-general-map`
 * `groups` - each groups will be present as button switcher with own visualization on the map
   * `name` - name of group of markers
   * `color` - hexidecimal color for marker pin on the map
@@ -226,7 +226,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"extension-common-entity/xm-widget-general-map",
+  "selector":"ext-common-entity/xm-widget-general-map",
   "name":"Available cars",
   "config":{  
     "groups":[  
@@ -252,13 +252,13 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-weather.png" width="400">
 
-* selector key - `extension-common/xm-widget-weather`
+* selector key - `ext-common/xm-widget-weather`
 * `city` - city name geocoding
 
 Request example:
 ```json
 {  
-  "selector":"extension-common/xm-widget-weather",
+  "selector":"ext-common/xm-widget-weather",
   "name":"Weather",
   "config":{  
     "city":"Kiev, Ukraine"
@@ -274,12 +274,12 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-clock.png" width="400">
 
-* selector key - `extension-common/xm-widget-clock`
+* selector key - `ext-common/xm-widget-clock`
 
 Request example:
 ```json
 {  
-  "selector":"extension-common/xm-widget-clock",
+  "selector":"ext-common/xm-widget-clock",
   "name":"Local time",
   "isPublic":false,
   "dashboard":{  
@@ -291,14 +291,14 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-news.png" width="800">
 
-* selector key - `extension-common/xm-widget-news`
+* selector key - `ext-common/xm-widget-news`
 * `url` - URL to the RRS content
 * `size` - count of news in widget that will be shown
 
 Request example:
 ```json
 {  
-  "selector":"extension-common/xm-widget-news",
+  "selector":"ext-common/xm-widget-news",
   "name": "Banknote News",
   "config": {
     "size": 3,
@@ -360,7 +360,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-tasks.png" width="800">
 
-* selector key - `extension-common-entity/xm-widget-tasks`
+* selector key - `ext-common-entity/xm-widget-tasks`
 * `rootTypeKey` - root type key for tasks visualization. XM Entity specification example:
 
 ```yaml
@@ -418,7 +418,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"extension-common-entity/xm-widget-tasks",
+  "selector":"ext-common-entity/xm-widget-tasks",
   "name":"Tasks",
   "config":{  
     "rootTypeKey":"TASK"
@@ -434,7 +434,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entities.png" width="800">
 
-* selector key - `extension-common-entity/xm-widget-entities-list`
+* selector key - `ext-common-entity/xm-widget-entities-list`
 * `entities` - tag contains array with configuration for each entity 
   * `typeKey` - entity key from [Entity Specification](how-to-specify-domain-objects)
   * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax) without `typeKey` field.
@@ -453,7 +453,7 @@ Request example:
 ```json
 {
     "id": 1152,
-    "selector": "extension-common-entity/xm-widget-entities-list",
+    "selector": "ext-common-entity/xm-widget-entities-list",
     "name": "Entities list",
     "config": {
       "entities": [
@@ -504,7 +504,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-available-offerings.png" width="800">
 
-* selector key - `extension-common-entity/xm-widget-available-offerings`
+* selector key - `ext-common-entity/xm-widget-available-offerings`
 * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax)
 * `functionKey` - alternative option to search available offerings through the LEP function call. It should be used without `query`. LEP function could implement business logic: exclude already ordered offerings, provisioning, charging, etc.
 * `action` - container for the action button configuration
@@ -515,7 +515,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"extension-common-entity/xm-widget-available-offerings",
+  "selector":"ext-common-entity/xm-widget-available-offerings",
   "name":"Job profiles",
   "config":{  
     "query":"typeKey:JOB-PROFILE AND stateKey:NEW"
@@ -549,7 +549,7 @@ Request example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-chartist-line.png" width="440">
 
-* selector key - `extension-common-entity/xm-widget-chartist-line`
+* selector key - `ext-common-entity/xm-widget-chartist-line`
 * `name` - name of chart list
 * `size` - count of points by X coordinates
 * `series` - tag contains array with configuration for each chart line block (Limitation: it implemented only for one series)
@@ -594,7 +594,7 @@ Request example:
 Request example:
 ```json
 {  
-  "selector":"extension-common-entity/xm-widget-chartist-line",
+  "selector":"ext-common-entity/xm-widget-chartist-line",
   "name":"Donation Statistic",
   "config":{  
     "size":8,
