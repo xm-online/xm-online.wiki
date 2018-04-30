@@ -27,11 +27,3 @@ search:
           - field: description
             title: Description
 ```
-
-The file starts with the `---` and then contains `types` element:
-```yaml
----
-types:
-    - ...
-    - ...
-```
