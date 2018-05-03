@@ -11,3 +11,7 @@
 
 ## Terms
 * [idOrKey explanation](https://github.com/xm-online/xm-online/wiki/idOrKey-explanation)
+
+## API details
+* xm-entity-resource
+  * [GET api/xm-entities-by-ids](https://github.com/xm-online/xm-online/wiki/API-xm-entity-resource-GET--api-xm-entities-by-ids)
