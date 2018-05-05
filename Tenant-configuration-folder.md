@@ -85,7 +85,7 @@ TENANTNAME
       * `AcceptSystemEvent$$ACTIVATE_PROFILE$$around.groovy` - script to process UAA account activation.
       * `AcceptSystemEvent$$CREATE_PROFILE$$around.groovy` - script to process UAA account creation.
   * `search-templates.yml` - search templates configuration to use search server queries by template id and parameters.
-    * [file description](https://github.com/xm-online/xm-online/wiki/LEP---apply-job-profile)
+    * [file description](https://github.com/xm-online/xm-online/wiki/Configuration-file---search-templates.yml)
   * `xmentityspec.yml` - entities configuration file. It could be edited from the Configuration screen.
 * `webapp` - folder with Webapp configuration artifacts.
   * `settings-public.yml` - GUI configuration file. It could be edited from the Configuration screen.
