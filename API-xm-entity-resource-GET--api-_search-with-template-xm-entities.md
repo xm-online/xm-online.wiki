@@ -12,3 +12,9 @@ This API could be used to search XM entities with the hidden elastic search quer
 ```
 curl -X GET --header 'Accept: application/json' --header 'Authorization: Bearer <token>' 'https://host/entity/api/_search-with-template/xm-entities?template=BY_STATE&templateParams%5Bstate%5D=NEW'
 ```
+
+## Examples of permission configuration:
+```yaml
+- privilegeKey: "XMENTITY.SEARCH.TEMPLATE"
+  resourceCondition: "#template == CAR_BY_NAME
+```
