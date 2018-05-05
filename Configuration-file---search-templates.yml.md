@@ -8,8 +8,8 @@ File format:
 ```
 
 Where:
-* <TEMPLATE-KEY> - unique template identifier.
-* <SEARCH QUERY> - search query based on [Query Syntax](how-to-use-query-string-syntax) with parameters placeholders.
+* **TEMPLATE-KEY** - unique template identifier.
+* **SEARCH QUERY** - search query based on [Query Syntax](how-to-use-query-string-syntax) with parameters placeholders.
 
 Example:
 ```yaml
