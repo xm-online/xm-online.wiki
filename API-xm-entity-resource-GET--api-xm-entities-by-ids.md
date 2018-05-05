@@ -2,7 +2,7 @@
 
 ## Objective
 
-This API could be used to minimize request counts to entity microservice to get infomration by list of entities. 
+This API could be used to minimize request counts to entity microservice to get information by a list of entities. 
 
 ## Parameters
 * `ids` - array with ids of entities.
