@@ -3,8 +3,8 @@
 File format:
 ```yaml
 ---
-<TEMPLATE-KEY>:
-    query: <SEARCH QUERY>
+TEMPLATE-KEY:
+    query: SEARCH QUERY
 ```
 
 Where:
