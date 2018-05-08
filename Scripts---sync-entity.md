@@ -1,8 +1,8 @@
 # Scripts - sync entity
 
-Sometimes there is a need to make entity synchronization between the Elasitc Search server and Database. Below script will be usefull in this case .
+Sometimes there is a need to make entity synchronization between the Elastic Search server and Database. Below script will be useful in this case.
 
-`reindex_entity.sh`
+`sync_entity.sh`
 ```bash
 #!/bin/bash
 
@@ -42,5 +42,5 @@ echo "Updated entity: $after"
 ```
 Call example:
 ```
-sh ./reindex_entity.sh <entity_id> <host>
+sh ./sync_entity.sh <entity_id> <host>
 ```
