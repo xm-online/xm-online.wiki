@@ -42,5 +42,5 @@ echo "Updated entity: $after"
 ```
 Call example:
 ```
-sh ./reindex_entity.sh <entity_id> <http host>
+sh ./reindex_entity.sh <entity_id> <host>
 ```
