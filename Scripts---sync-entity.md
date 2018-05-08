@@ -2,7 +2,7 @@
 
 Sometimes there is a need to make entity synchronization between the Elastic Search server and Database. Below script will be useful in this case.
 
-`sync_entity.sh`
+`sync-entity.sh`
 ```bash
 #!/bin/bash
 
@@ -42,5 +42,5 @@ echo "Updated entity: $after"
 ```
 Call example:
 ```
-sh ./sync_entity.sh <entity_id> <host>
+sh ./sync-entity.sh <entity_id> <host>
 ```
