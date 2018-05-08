@@ -74,6 +74,23 @@ Example without group:
 }
 ```
 
+### Conditions
+By default, all dashboards will be shown in the menu. But, there is a possibility to configure conditions when they should or should not be shown. 
+
+`context.get('xmEntityId')` will return `xmEntityId` that choosen from the entity list.
+
+Example for the separate group:
+```json
+{
+    "name": "<dashboard name>",
+    "owner": "<user key>",
+    "config": {
+        "condition": "return context.get('xmEntityId');"
+    },
+    "isPublic": false
+}
+```
+
 ### Changing dashboard layout
 To change a new dashboard layout:
 `PUT http://localhost:4200/dashboard/api/dashboards/` with JSON in the body.
