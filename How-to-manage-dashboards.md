@@ -179,53 +179,47 @@ Request example:
 }
 ```
 
-#### Widget Stats
+#### Widget Entity
 
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-entity.png" width="400">
 
-* selector key - `ext-common-entity/xm-widget-stats`
-* `stats` tag contains array with configuration for each statistic block
-  * `name` - name of statistic block
-  * `color` - color of statistic block
-  * `icon` - icon of statistic block based on [Google Material Icons](https://material.io/icons/)
-  * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses.
+* selector key - `ext-common-entity/xm-widget-entity`
+* `grid` - contains row elements to build a layout
+  * `class` - row classes (example: `row`)
+  * `content` - contains column elements for build a layout
+    * `class` - column classes (example: `col-sm-6 col-sm-offset-3`)
+    * `component` - entity component name. It could be:
+      * `entity-card`
+      * `entity-data-card`
+      * `function-list-card`
+      * `attachment-list`
+      * `location-list-card`
+      * `link-list`
+      * `comment-list`
+      * `calendar-card`
+      * `timeline`
 
 Request example:
 ```json
-{  
-  "selector":"ext-common-entity/xm-widget-stats",
-  "name":"Statistic",
-  "config":{  
-    "stats":[  
-      {  
-        "name":"Active accounts",
-        "color":"blue",
-        "icon":"account_circle",
-        "query":"typeKey:ACCOUNT* AND stateKey:ACTIVE"
-      },
-      {  
-        "name":"Cars in move",
-        "color":"orange",
-        "icon":"directions_car",
-        "query":"typeKey:RESOURCE.CAR AND data.isMoving:true"
-      },
-      {  
-        "name":"Cars in service",
-        "color":"red",
-        "icon":"warning",
-        "query":"typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'"
-      },
-      {  
-        "name":"Charging stations",
-        "color":"green",
-        "icon":"ev_station",
-        "query":"typeKey:'RESOURCE.CHARGING-POINT'"
+{
+  "selector": "ext-common-entity/xm-widget-entity",
+  "name": "Entity details",
+  "isPublic": false,
+  "config": {
+    "grid": [
+      {
+        "class": "row",
+        "content": [
+          {
+            "class": "col-sm-6 col-sm-offset-3",
+            "component": "entity-card"
+          }
+        ]
       }
     ]
   },
-  "isPublic":false,
-  "dashboard":{  
-    "id":951
+  "dashboard": {
+    "id": 951
   }
 }
 ```
