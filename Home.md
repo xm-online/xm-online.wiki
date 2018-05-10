@@ -8,7 +8,7 @@
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
 * [LEP snippets](https://github.com/xm-online/xm-online/wiki/LEP-snippets)
-* Scripts
+* scripts
   * [sync-entity](https://github.com/xm-online/xm-online/wiki/Scripts---sync-entity)
 
 ## Terms
