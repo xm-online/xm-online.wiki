@@ -7,6 +7,7 @@
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
+* [Entity fields with unique values](https://github.com/xm-online/xm-online/wiki/Entity-fields-with-unique-values)
 * [LEP snippets](https://github.com/xm-online/xm-online/wiki/LEP-snippets)
 * scripts
   * [sync-entity](https://github.com/xm-online/xm-online/wiki/Scripts---sync-entity)
