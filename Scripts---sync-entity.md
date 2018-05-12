@@ -1,6 +1,6 @@
 # Scripts - sync entity
 
-Sometimes there is a need to make entity synchronization between the Elastic Search server and Database. Below script will be useful in this case.
+Sometimes, there is a need to make entity synchronization between the Elastic Search server and Database. Below script will be useful in this case.
 
 `sync-entity.sh`
 ```bash
