@@ -11,6 +11,7 @@
 * [LEP snippets](https://github.com/xm-online/xm-online/wiki/LEP-snippets)
 * scripts
   * [sync-entity](https://github.com/xm-online/xm-online/wiki/Scripts---sync-entity)
+  * [find-error-with-success-external-call](https://github.com/xm-online/xm-online/wiki/Scripts---find-error-with-success-external-call)
 
 ## Terms
 * [idOrKey explanation](https://github.com/xm-online/xm-online/wiki/idOrKey-explanation)
