@@ -1,6 +1,7 @@
 ## How to
 * [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
 * [How to specify domain objects](https://github.com/xm-online/xm-online/wiki/How-to-specify-domain-objects)
+* [How to specify functions](https://github.com/xm-online/xm-online/wiki/How-to-specify-functions)
 * [How to manage dashboards](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards)
 * [How to configure a user interface](https://github.com/xm-online/xm-online/wiki/How-to-configure-a-user-interface)
 * [How to specify forms](https://github.com/xm-online/xm-online/wiki/How-to-specify-forms)
