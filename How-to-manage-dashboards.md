@@ -163,6 +163,8 @@ Request example:
 
 * selector key - `xm-widget-sign-in-up`
 * `signUpEnabled` - to hide registration posibilitites from widget (default value is `true`)
+* `privacyAndTermsEnabled` - to hide terms conditions and privacy policy agreemnet in registration (default value is `false`)
+* `privacyAndTerms` - localized list with links to markdown resources (example: `{ "en": "<link>" }`)
 
 Request example:
 ```json
