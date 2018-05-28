@@ -46,7 +46,8 @@ TENANTNAME
 ├──timeline
 │  └──timeline.yml
 ├──permissions.yml
-└──roles.yml
+├──roles.yml
+└──tenant-config.yml
 ```
 
 * `logins.yml` - logins configuration file. It could be edited from the Configuration screen.
@@ -93,3 +94,4 @@ TENANTNAME
   * `timeline.yml` - time configuration file. It could be edited from the Configuration screen.
 * `permissions.yml` - permissions configuration file.
 * `roles.yml` - roles configuration file.
+* `tenant-config.yml` - contains parameters for the tenant configuration and variables that could be use from the LEP.
