@@ -95,3 +95,4 @@ TENANTNAME
 * `permissions.yml` - permissions configuration file.
 * `roles.yml` - roles configuration file.
 * `tenant-config.yml` - contains parameters for the tenant configuration and variables that could be used from the LEP.
+  * [file description](https://github.com/xm-online/xm-online/wiki/Configuration-file---tenant-config.yml)
