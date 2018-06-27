@@ -225,6 +225,64 @@ Request example:
   }
 }
 ```
+#### Widget Stats
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
+
+* selector key - `ext-common-entity/xm-widget-entity`
+* `grid` - contains row elements to build a layout
+  * `class` - row classes (example: `row`)
+  * `content` - contains column elements for build a layout
+    * `class` - column classes (example: `col-sm-6 col-sm-offset-3`)
+    * `component` - entity component name. It could be:
+      * `entity-card`
+
+* selector key - `xm-widget-stats`
+* `stats` - tag contains an array with configuration for each statistic block
+  * `name` - name of statistic block
+  * `color` - color of statistic block
+  * `icon` - icon of statistic block based on Google Material Icons
+  * `query` - search query based on [Query Syntax](how-to-use-query-string-syntax). Total count header of query uses.
+
+Request example:
+```json
+{  
+   "selector":"xm-widget-stats",
+   "name":"Statistic",
+   "config":{  
+      "stats":[  
+         {  
+            "name":"Active accounts",
+            "color":"blue",
+            "icon":"account_circle",
+            "query":"typeKey:ACCOUNT* AND stateKey:ACTIVE"
+         },
+         {  
+            "name":"Cars in move",
+            "color":"orange",
+            "icon":"directions_car",
+            "query":"typeKey:RESOURCE.CAR AND data.isMoving:true"
+         },
+         {  
+            "name":"Cars in service",
+            "color":"red",
+            "icon":"warning",
+            "query":"typeKey:RESOURCE.CAR AND stateKey:'IN-SERVICE'"
+         },
+         {  
+            "name":"Charging stations",
+            "color":"green",
+            "icon":"ev_station",
+            "query":"typeKey:'RESOURCE.CHARGING-POINT'"
+         }
+      ]
+   },
+   "isPublic":false,
+   "dashboard":{  
+      "id":951
+   }
+}
+```
 
 #### Widget General map
 
