@@ -229,6 +229,7 @@ Request example:
 #### Widget Stats
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
+
 * selector key - `xm-widget-stats`
 * `stats` - tag contains an array with configuration for each statistic block
   * `name` - name of statistic block
