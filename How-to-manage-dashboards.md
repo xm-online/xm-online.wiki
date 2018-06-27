@@ -225,18 +225,10 @@ Request example:
   }
 }
 ```
+
 #### Widget Stats
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-widget-stats.png" width="800">
-
-* selector key - `ext-common-entity/xm-widget-entity`
-* `grid` - contains row elements to build a layout
-  * `class` - row classes (example: `row`)
-  * `content` - contains column elements for build a layout
-    * `class` - column classes (example: `col-sm-6 col-sm-offset-3`)
-    * `component` - entity component name. It could be:
-      * `entity-card`
-
 * selector key - `xm-widget-stats`
 * `stats` - tag contains an array with configuration for each statistic block
   * `name` - name of statistic block
