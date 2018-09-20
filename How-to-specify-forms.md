@@ -116,3 +116,62 @@ Result data example:
   "currentLocation": "50.3728383,30.4265232"
 }
 ```
+
+### Multilingual input
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-multilingual-input.png" width="400">
+
+* type - `multilingual-input`
+List of languages based on the UI configuration or all available languages if not configured for the tenant.
+
+Form playground example:
+```json
+{
+   "schema":{
+      "type":"object",
+      "properties":{
+         "name":{
+            "type":"array",
+            "items":{
+               "type":"object",
+               "properties":{
+                  "languageKey":{
+                     "type":"string"
+                  },
+                  "name":{
+                     "type":"string"
+                  }
+               }
+            }
+         }
+      }
+   },
+   "form":[
+      {
+         "key":"name",
+         "title":"",
+         "type":"multilingual-input"
+      }
+   ],
+   "data":{
+      "name":[
+         {
+            "languageKey":"en",
+            "name":"English"
+         }
+      ]
+   }
+}
+```
+
+Result data example:
+```json
+{
+  "name": [
+    {
+      "languageKey": "en",
+      "name": "English"
+    }
+  ]
+}
+```
