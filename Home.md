@@ -14,6 +14,9 @@
   * [sync-entity](https://github.com/xm-online/xm-online/wiki/Scripts---sync-entity)
   * [find-error-with-success-ext-call](https://github.com/xm-online/xm-online/wiki/Scripts---find-error-with-success-external-call)
 
+## Development and Contribution
+* [How to create new XM microservice like project](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project)
+
 ## Terms
 * [idOrKey explanation](https://github.com/xm-online/xm-online/wiki/idOrKey-explanation)
 
