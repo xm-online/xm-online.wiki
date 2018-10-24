@@ -1,0 +1,127 @@
+# How to create new XM microservice like project
+
+## Generate JHipster microservice project
+Note: clone `xm-uaa` project before start from the [https://github.com/xm-online/xm-uaa](https://github.com/xm-online/xm-uaa)
+
+Update JHipster before use:
+```bash
+yarn global upgrade generator-jhipster
+```
+or
+```bash
+npm install -g generator-jhipster
+```
+
+Create microservice folder and go into it:
+```bash
+mkdir tmf-ms-communication && cd tmf-ms-communication
+```
+
+Run JHipster generator:
+```bash
+jhipster
+```
+
+Parameters:
+* Base name example: `communication`
+* Server port example: `8701` (TBD: ports map)
+* Package name example: `com.icthh.xm.tmf.ms.communication`
+* Service discovery type: `consul`
+* Authentication type: `uaa`
+* UAA application folder: `../xm-uaa`
+* Build tool: `gradle`
+* Database type: relate to the project needs
+* Native language: `en`
+* Test frameworks: `gatling` + `cucumber`
+
+## Change verifier key source for a token converter from `xm-uaa` to `xm-ms-config`
+Change files set:
+* `OAuth2Properties.java`
+* `UaaSignatureVerifierClient` → `ConfigSignatureVerifierClient.java`
+* `application-dev.yml`
+* `application-prod.yml`
+* `application.yml`
+* `OAuth2SignatureVerifierClient`
+
+## Change project banner
+Change `banner.txt` file:
+```
+
+ Y88b   d88P 888b     d888    o                     888 d8b                   
+  Y88b d88P  8888b   d8888   d8b                    888 Y8P                   
+   Y88o88P   88888b.d88888  d888b                   888                       
+    Y888P    888Y88888P888 d8P"Y8b .d88b.  88888b.  888 888 88888b.   .d88b.  
+    d888b    888 Y888P 888        d88""88b 888 "88b 888 888 888 "88b d8P  Y8b 
+   d88888b   888  Y8P  888        888  888 888  888 888 888 888  888 88888888 
+  d88P Y88b  888   "   888        Y88..88P 888  888 888 888 888  888 Y8b.     
+ d88P   Y88b 888       888         "Y88P"  888  888 888 888 888  888  "Y8888
+
+:: XM^online  :: Running Spring Boot ${spring-boot.version} :: https://xm.icthh.com ::
+
+```
+
+## Gradle updates
+* Change `rootProject.name = 'tmf-ms-communication'` in the file `settings.gradle`
+
+### Add Checkstyle plugin
+* Add `checkstyle.xml` in folder `qa`
+* Add Checkstlye into `build.gradle`
+
+```groovy
+...
+apply plugin: 'checkstyle'
+...
+checkstyle {
+    toolVersion = "7.6.1"
+    ignoreFailures = true
+    configFile = rootProject.file('./qa/checkstyle.xml')
+}
+```
+
+### Add Spotbugs plugin
+* Add Spotbugs into `build.gradle`
+
+```groovy
+...
+id "com.github.spotbugs" version "1.6.3"
+...
+spotbugs {
+    toolVersion = '3.1.3'
+    ignoreFailures = true
+}
+```
+
+### Add PMD plugin
+* Add `pmd.xml` in folder `qa`
+* Add PMD into `build.gradle`
+
+```groovy
+...
+apply plugin: 'pmd'
+...
+pmd {
+    rulePriority = 3
+    toolVersion = '5.5.4'
+    ignoreFailures = true
+    ruleSetFiles = files("./qa/pmd.xml")
+}
+```
+
+## Setup new project in GitLab or GitHub
+TBD 
+
+## Setup Jenkins
+Add `Jenkinsfile` like:
+
+TBD
+
+## Troubleshooting
+### Issue with Katlin DSL to use OpenAPI generator
+
+There is an issue with Katlin DSL to use OpenAPI generator in Gradle version 4.10.
+
+Solution: downgrade Gradle to version 4.9
+
+```
+./gradlew wrapper --gradle-version 4.9 --distribution-type all~
+```
