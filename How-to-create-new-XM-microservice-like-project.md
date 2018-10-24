@@ -133,3 +133,17 @@ Solution: downgrade Gradle to version 4.9
 ```
 ./gradlew wrapper --gradle-version 4.9 --distribution-type all~
 ```
+
+### Java 9+ caused exception by: java.lang.NoClassDefFoundError: javax.xml.bind.JAXBException
+JDK 9 has deprecated `java.xml.bind` module and has removed from default classpath ([java.xml.bind-summary](https://docs.oracle.com/javase/9/docs/api/java.xml.bind-summary.html)).
+
+Java has made a plan to remove the Java EE and CORBA modules from Java SE and the JDK after JDK 9 versions. In Java 9 they have only deprecated and have removed it from the classpath.
+
+**Solution:**
+We can use Maven and Gradle to include `javax.xml.bind` in our project  into `build.gradle`
+```groovy
+    annotationProcessor "javax.xml.bind:jaxb-api:2.3.0"
+    annotationProcessor "javax.annotation:javax.annotation-api:1.3.1"
+    compile "com.sun.xml.bind:jaxb-impl:2.2.11"
+    compile "com.sun.xml.bind:jaxb-core:2.2.11"
+```
