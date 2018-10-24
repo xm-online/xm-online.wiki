@@ -107,8 +107,13 @@ pmd {
 }
 ```
 
-## Setup new project in GitLab or GitHub
-TBD 
+## Push into the Git repository
+Create a new repository project in GitLab or GitHub and then push source code into it:
+```
+git remote add origin https://github.com/xm-online/tmf-ms-communication.git
+git push -u origin --all
+git push -u origin --tags
+```
 
 ## Setup Jenkins
 Add `Jenkinsfile` like:
