@@ -114,6 +114,9 @@ git remote add origin https://github.com/xm-online/tmf-ms-communication.git
 git push -u origin --all
 git push -u origin --tags
 ```
+Protect `master` branch:
+* Require pull request reviews before merging
+* Restrict who can push
 
 ## Setup Jenkins
 Add `Jenkinsfile` like:
