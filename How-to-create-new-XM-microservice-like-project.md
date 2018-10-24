@@ -142,8 +142,8 @@ Java has made a plan to remove the Java EE and CORBA modules from Java SE and th
 **Solution:**
 We can use Maven and Gradle to include `javax.xml.bind` in our project  into `build.gradle`
 ```groovy
-annotationProcessor "javax.xml.bind:jaxb-api:2.3.0"
-annotationProcessor "javax.annotation:javax.annotation-api:1.3.1"
-compile "com.sun.xml.bind:jaxb-impl:2.2.11"
-compile "com.sun.xml.bind:jaxb-core:2.2.11"
+    annotationProcessor "javax.xml.bind:jaxb-api:2.3.0"
+    annotationProcessor "javax.annotation:javax.annotation-api:1.3.1"
+    compile "com.sun.xml.bind:jaxb-impl:2.2.11"
+    compile "com.sun.xml.bind:jaxb-core:2.2.11"
 ```
