@@ -118,6 +118,19 @@ Protect `master` branch:
 * Require pull request reviews before merging
 * Restrict who can push
 
+## Configure use of Lombok
+Lombok is an opensource project that reduces boilerplate code in the Java Pojo's by using annotations in the class.
+
+We can use Gradle to include Lombok in our project into `build.gradle` into `dependencies` section:
+```groovy
+    provided "org.projectlombok:lombok:${lombok_version}"
+    apt "org.projectlombok:lombok:${lombok_version}"
+```
+and `lombok_version` into `gradle.properties` file:
+```
+lombok_version=1.16.16
+```
+
 ## Setup Jenkins
 Add `Jenkinsfile` like:
 
@@ -140,7 +153,7 @@ JDK 9 has deprecated `java.xml.bind` module and has removed from default classpa
 Java has made a plan to remove the Java EE and CORBA modules from Java SE and the JDK after JDK 9 versions. In Java 9 they have only deprecated and have removed it from the classpath.
 
 **Solution:**
-We can use Maven and Gradle to include `javax.xml.bind` in our project  into `build.gradle`
+We can use Gradle to include `javax.xml.bind` in our project into `build.gradle`
 ```groovy
     annotationProcessor "javax.xml.bind:jaxb-api:2.3.0"
     annotationProcessor "javax.annotation:javax.annotation-api:1.3.1"
