@@ -24,7 +24,7 @@ jhipster
 
 Parameters:
 * Base name example: `communication`
-* Server port example: `8701` (TBD: ports map)
+* Server port example: `8701` ([Ports reservation map](https://github.com/xm-online/xm-online/wiki/Ports-reservation-map))
 * Package name example: `com.icthh.xm.tmf.ms.communication`
 * Service discovery type: `consul`
 * Authentication type: `uaa`
