@@ -13,7 +13,7 @@ npm install -g generator-jhipster
 ```
 
 Create microservice folder and go into it:
-```bash
+```
 mkdir tmf-ms-communication && cd tmf-ms-communication
 ```
 
