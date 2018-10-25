@@ -1,4 +1,5 @@
 ## How to
+* [How to manage UI](https://github.com/xm-online/xm-online/wiki/How-to-manage-UI)
 * [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
 * [How to specify domain objects](https://github.com/xm-online/xm-online/wiki/How-to-specify-domain-objects)
 * [How to specify functions](https://github.com/xm-online/xm-online/wiki/How-to-specify-functions)
