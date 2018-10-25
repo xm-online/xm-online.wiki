@@ -1,0 +1,169 @@
+# How to manage UI
+## General configuration
+
+The UI configuration file starts with the `---` and then contains configuration elements:
+```yaml
+---
+...
+...
+```
+### Logotype and favicon
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-logo-url.png" width="800">
+
+* `logoUrl` - tag contains a sting with the URL of the logotype image. Possible values:
+  * An absolute URL - points to another web site (like `'http://www.example.com/image.gif'`)
+  * A relative URL - points to a file within a web site (like default `'../assets/img/logo-xm-online.png'`)
+  * A inline image - base64-encoded (like `'data:image/png;base64,...'`)
+* `favicon` - tag contains a sting with the URL (a favicon also known as a shortcut icon, website icon, tab icon, URL icon, or bookmark icon).
+
+Example:
+```yaml
+logoUrl: '../assets/img/logo-xm-online.png'
+favicon: http://xm.test.xm-online.com.ua/assets/img/logo-xm-online.png
+```
+
+### Name
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-name.png" width="800">
+
+* `name` - tag contains a sting with the name.
+
+Example:
+```yaml
+name: XM^online
+```
+### Theme
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-theme.png" width="800">
+
+* `themeStrategy` - tag contains a strategy the UI visualisation. Possible values:
+  * `THEME` - default value and mean that in the `theme` tag a color name will be defined.
+  * `TENANT_ONLY` - mean that in the `theme` tag a css file name will be defined.
+* `theme` - tag contains a sting with a color name or a css file name. Possible values of colors:
+  * `red`
+  * `pink`
+  * `purple`
+  * `deep-purple`
+  * `indigo`
+  * `blue`
+  * `light-blue`
+  * `cyan`
+  * `teal` - default value
+  * `green `
+  * `light-green`
+  * `lime`
+  * `yellow`
+  * `amber`
+  * `orange`
+  * `deep-orange`
+  * `brown`
+
+Example:
+```yaml
+themeStrategy: TENANT_ONLY
+theme: css
+```
+### Languages
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-langs.png" width="800">
+
+* `lang` - tag contains an array of supported languages based on the [ISO 639-1 codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). A first element of the array will be a default language.
+
+Example:
+```yaml
+langs:
+    - en
+    - ru
+```
+
+### Social configuration
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-social-configuration.png" width="800">
+
+* `socialConfiguration` - tag contains an array of supported social networks for the sign-up and sign-in.
+  * `linkedinEnabled` - enable Linkedin if `true` (`false` - default value).
+  * `facebookEnabled` - enable Facebook if `true` (`false` - default value).
+  * `googleEnabled` - enable Google if `true` (`false` - default value).
+  * `twitterEnabled` - enable Twitter if `true` (`false` - default value).
+
+Example:
+```yaml
+socialConfiguration:
+    linkedinEnabled: true
+    facebookEnabled: true
+    googleEnabled: true
+    twitterEnabled: true    
+```
+
+### Hide remember me (deprecated)
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-hide-remember-me.png" width="800">
+
+* `hideRememberMe` - hide Remember Me on the sign-in widget (`false` - default value).
+
+Example:
+```yaml
+hideRememberMe: true
+```
+
+### Default layout
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-default-layout.png" width="800">
+
+* `defaultLayout` - container for the first page layout configuration with widgets.
+  * [more about layout](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards#changing-dashboard-layout)
+  * [more about widgets](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards#widgets)
+
+Example:
+```yaml
+defaultLayout:
+    - class: row
+      content:
+        - class: 'col-sm-6'
+          widget:
+              selector: 'ext-common/xm-widget-welcome'
+              config:
+                  imageSrc: "<url>"
+                  title: 'New title test hazel'
+                  subtitle: 'New sub title test hazel'
+        - class: 'col-sm-6'
+          widget:
+              selector: 'ext-common/xm-widget-sign-in-up'
+              config:
+                  signUpEnabled: true
+                  signUpStrategy: 
+                    - EMAIL_STRATEGY
+                    - LOGIN_STRATEGY
+                  privacyAndTermsEnabled: true
+                  privacyAndTerms: { "en": "<url>"}
+```
+
+### Default dashboard
+
+* `defaultDashboard` - tag contains a dashobard ID and after success sign-in user will be redirected to this dashboard first.
+
+Example:
+```yaml
+defaultDashboard: 941
+```
+
+### Google API key for Google Maps
+
+* `googleApiKey` - tag contains a Google API key to use it for Google Maps. If tag not defined, then Google Maps JavaScript will not be loaded on the page. If tag conatains emtpy string, then Google Maps will work in development mode.
+
+Example:
+```yaml
+googleApiKey:
+```
+
+### Icons in the Applications menu
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-icons-in-menu.png" width="145">
+
+* `iconsInMenu` - shows icons in the Applications menut (`false` - default value).
+
+Example:
+```yaml
+iconsInMenu: true 
+```
