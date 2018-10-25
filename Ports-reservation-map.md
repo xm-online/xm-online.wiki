@@ -9,7 +9,16 @@
 | 8084 | Microservice for Configuration | [xm-ms-config](https://github.com/xm-online/xm-ms-config) |
 | 8085 | Microservice for Balances, Payments and Financial operations | [xm-ms-balance](https://github.com/xm-online/xm-ms-balance) |
 | 8086 | Microservice for Scheduler processes | Reserved |
-| 8701 | Microservice for TM Forum Open APIs Communication Management API | Reserved |
+| 8701 | Microservice for TM Forum Open APIs Communication Management API | [tmf-ms-communication](https://github.com/xm-online/tmf-ms-communication) |
 | 8702 | Microservice for TM Forum Open APIs Account Management API | Reserved |
+| 8703 | Microservice for TM Forum Open APIs Prepay Balance Management API | Reserved |
+| 8704 | Microservice for TM Forum Open APIs Payment Management API | Reserved |
+| 8705 | Microservice for TM Forum Open APIs Product Catalog API | Reserved |
+| 8706 | Microservice for TM Forum Open APIs Product Order API | Reserved |
+| 8707 | Microservice for TM Forum Open APIs Product Inventory Management API | Reserved |
+| 8708 | Microservice for TM Forum Open APIs Usage Management API | Reserved |
+| 8709 | Microservice for TM Forum Open APIs Agreement Management API | Reserved |
+| 8710 | Microservice for TM Forum Open APIs Resource Inventory Management API | Reserved |
+| 8711 | Microservice for TM Forum Open APIs Customer Management API | Reserved |
 | 8500 | Consul | |
 | 9999 | User Account and Authentication server | [xm-uaa](https://github.com/xm-online/xm-uaa) |
