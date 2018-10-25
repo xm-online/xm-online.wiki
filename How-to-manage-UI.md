@@ -81,7 +81,7 @@ langs:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-social-configuration.png" width="800">
 
-* `socialConfiguration` - tag contains an array of supported social networks for the sign-up and sign-in.
+* `socialConfiguration` - tag contains a list of supported social networks for the sign-up and sign-in.
   * `linkedinEnabled` - enable Linkedin if `true` (`false` - default value).
   * `facebookEnabled` - enable Facebook if `true` (`false` - default value).
   * `googleEnabled` - enable Google if `true` (`false` - default value).
@@ -111,7 +111,7 @@ hideRememberMe: true
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-default-layout.png" width="800">
 
-* `defaultLayout` - container for the first page layout configuration with widgets.
+* `defaultLayout` - container for the first-page layout configuration with widgets.
   * [more about layout](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards#changing-dashboard-layout)
   * [more about widgets](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards#widgets)
 
@@ -166,4 +166,35 @@ googleApiKey:
 Example:
 ```yaml
 iconsInMenu: true 
+```
+
+### Notifications
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-notifications.png" width="800">
+
+* `notifications` - container for notifications configuration.
+  * `resourceUrl` - a URL to select notification elements.
+  * `redirectUrl` - a redirect URL for the 'View all' link.
+  * `labelPath` - a object attribute path that will be used to show notification information.
+  * `initialState` - initial entity state to show it as notification.
+  * `changeStateName` - the new state that an entity will be changed when viewed.
+  * `showAsHtml` - shows notification information as HTML content if `true`.
+  * `showDate` - shows notification date if `true` (`startDate` from the entity).
+  * `max` - maxim number of notifications in the list to show.
+  * `autoUpdate` - a time period in milliseconds to call `resourceUrl`.
+  * `autoUpdateEnabled` - enable periodically call of `resourceUrl` if `true`.
+
+Example:
+```yaml
+notifications: 
+    resourceUrl: '/entity/api/_search/xm-entities?typeKey=undefined&page=0&size=10&query=stateKey:TODO&sort=id,desc'
+    redirectUrl: '/dashboard/notifications'
+    labelPath: 'name'
+    initialState: 'TODO'
+    changeStateName: 'DONE'
+    showAsHtml: true
+    showDate: true
+    max: 5
+    autoUpdate: 1000000
+    autoUpdateEnabled: true
 ```
