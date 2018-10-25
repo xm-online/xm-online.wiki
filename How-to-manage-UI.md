@@ -187,7 +187,7 @@ iconsInMenu: true
 Example:
 ```yaml
 notifications: 
-    resourceUrl: '/entity/api/_search/xm-entities?typeKey=undefined&page=0&size=10&query=stateKey:TODO&sort=id,desc'
+    resourceUrl: '/entity/api/_search/xm-entities?typeKey=&page=0&size=10&query=stateKey:TODO&sort=id,desc'
     redirectUrl: '/dashboard/notifications'
     labelPath: 'name'
     initialState: 'TODO'
@@ -197,4 +197,55 @@ notifications:
     max: 5
     autoUpdate: 1000000
     autoUpdateEnabled: true
+```
+
+### Errors configuration
+
+* `responseConfig` - container for API call responses configuration.
+  * `responses` - container with responses configuration.
+    * `code` - regular expraion to match error code from the response.
+    * `codePath` - path to the error code from the response.
+    * `status` - HTTP status code (0, 400, 404, 500).
+    * `type` - type of message
+      * `alert.danger` - red notification.
+      * `alert.warning` - orange notification.
+      * `swal.error` - sweet alert with error message.
+      * `swal.warning` - sweet alert with wrarning message.
+      * `validation` - validation error in the form.
+      * `ignore` - ignore response.
+    * `validationField` - if type validation it’s field to be invalid.
+    * `validationFieldsExtractor` - if response contains many invalid fileds this item contains JavaScript function which should return the data in the format `{fieldPath: {type:”...”, value: “...”}}`
+    * `outputMessage` - container with output message configuration.
+      * `type` - type of output message
+        * `TRANSLATION_KEY`
+        * `TRANSLATION_KEY_PATH`
+        * `MESSAGE_PATH`
+        * `MESSAGE_OBJECT`
+      * `value` - output message value. If type `*PATH` then value should contain path to the field (like `field.internalField.internalInternalField`. If type `*OBJECT` then value should contain internationalization object (like `{en: 'Eng text', ru: 'Rus text', 'uk': 'Ukr text'}`)
+    * `condition` - item contains JavaScript function which should return boolean value as result.
+    * `redirectUrl` - optional parameter with URL redirect for `swal.*` types only
+
+Example:
+```yaml
+responseConfig: 
+    responses:
+      - code: 'error.internalServerError'
+        codePath: error
+        status: 500 
+        type: 'alert.danger'
+        validationField: data
+        validationFieldsExtractor: >
+                {
+                    return { 
+                        data: {
+                            type: 'TRANSLATION_KEY',
+                            value: 'ext-tenant.errors.error.order.already.exist'
+                        }
+                    }
+                }
+        outputMessage: 
+             type: 'TRANSLATION_KEY'
+             value: 'ext-tenant.errors.error.order.already.exist'
+        condition: '{return rc.request.url !== 'uaa/api/account';}'
+        redirectUrl: '/'
 ```
