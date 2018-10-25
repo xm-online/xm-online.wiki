@@ -64,7 +64,7 @@ Change `banner.txt` file:
 * Change `rootProject.name = 'tmf-ms-communication'` in the file `settings.gradle`
 
 ### Add Checkstyle plugin
-* Add `checkstyle.xml` in folder `qa`
+* Add `checkstyle.xml` in folder `qa` ([checkstyle.xml](https://github.com/xm-online/xm-online/blob/master/assets/qa/checkstyle.xml))
 * Add Checkstlye into `build.gradle`
 
 ```groovy
@@ -92,7 +92,7 @@ spotbugs {
 ```
 
 ### Add PMD plugin
-* Add `pmd.xml` in folder `qa`
+* Add `pmd.xml` in folder `qa` ([pmd.xml](https://github.com/xm-online/xm-online/blob/master/assets/qa/pmd.xml))
 * Add PMD into `build.gradle`
 
 ```groovy
