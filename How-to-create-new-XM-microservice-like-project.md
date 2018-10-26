@@ -128,7 +128,7 @@ We can use Gradle to include Lombok in our project into `build.gradle` into `dep
 ```
 and `lombok_version` into `gradle.properties` file:
 ```
-lombok_version=1.16.16
+lombok_version=1.18.2
 ```
 
 ## Setup Jenkins
