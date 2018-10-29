@@ -118,8 +118,20 @@ Protect `master` branch:
 * Require pull request reviews before merging
 * Restrict who can push
 
+## Enable HTML test report and logging in tests
+
+Into `build.gradle` into `test` section:
+```groovy
+    ...
+    reports.html.enabled = true
+    testLogging {
+        exceptionFormat = 'full'
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+    }
+```
+
 ## Configure use of Lombok
-Lombok is an opensource project that reduces boilerplate code in the Java Pojo's by using annotations in the class.
+Lombok is an opensource project that reduces boilerplate code in the Java POJO's by using annotations in the class.
 
 We can use Gradle to include Lombok in our project into `build.gradle` into `dependencies` section:
 ```groovy
