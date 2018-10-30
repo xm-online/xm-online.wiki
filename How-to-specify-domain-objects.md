@@ -35,6 +35,7 @@ types:
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-menu-applications.png" width="145">
 
 * `isAbstract ` tag used to identify that this entity type will not have real Domain Objects.
+* `isAvatarEnabled` tag used to identify that this entitis will have avatart or not.
 * `fastSearch` - see at [Fast Search](#fast-search)
 * `icon` - name of Google material system icon [https://material.io/icons/](https://material.io/icons/).
 * `dataSpec` and `dataForm` tags - used for the entity data specification and visualization. `form-playground` page can be used in Administration panel for experiments and testing of the available functionality.
