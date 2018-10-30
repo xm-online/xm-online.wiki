@@ -37,7 +37,7 @@ Parameters:
 ## Change verifier key source for a token converter from `xm-uaa` to `xm-ms-config`
 Change files set:
 * `OAuth2Properties.java`
-* `UaaSignatureVerifierClient` → `ConfigSignatureVerifierClient.java`
+* `UaaSignatureVerifierClient.java` → `ConfigSignatureVerifierClient.java`
 * `application-dev.yml`
 * `application-prod.yml`
 * `application.yml`
@@ -154,23 +154,27 @@ and `xm_commons_version` into `gradle.properties` file:
 xm_commons_version=1.2.10
 ```
 
-`ServiceLoggingAspectConfiguration` should be imported into `WebConfigurer` class as follow:
+Application `scanBasePackages` should be extednd with `com.icthh.xm` package and auto configuration enabled:
 ```java
 ...
-@Configuration
-@Import({
-    ServiceLoggingAspectConfiguration.class
-})
-public class WebConfigurer implements ServletContextInitializer, WebServerFactoryCustomizer<WebServerFactory> {
+@SpringBootApplication(scanBasePackages = { "com.icthh.xm", "<application base package>" })
+@EnableAutoConfiguration
+@EnableConfigurationProperties({ApplicationProperties.class})
+@EnableDiscoveryClient
 ...
 ```
 
-And at the end base package should be added into `application.yml` file and XM config should be disabled:
+Base package should be added into `application.yml` file and XM config should be disabled:
 ```yml
-base-package: <com.example.ms>
+base-package: <application base package>
 xm-config:
     enabled: false
 ```
+
+And at the end, next files should be removed:
+* `LoggingAspectConfiguration.java`
+* `LoggingConfiguration.java`
+* `LogsResource.java`
 
 ## Setup Jenkins
 Add `Jenkinsfile` like:
