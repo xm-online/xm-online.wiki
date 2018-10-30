@@ -125,8 +125,9 @@ Into `build.gradle` into `test` section:
     ...
     reports.html.enabled = true
     testLogging {
+        events = ["passed", "failed", "skipped", "standardOut", "standardError"]
+        showStandardStreams = true
         exceptionFormat = 'full'
-        events "passed", "skipped", "failed", "standardOut", "standardError"
     }
 ```
 
