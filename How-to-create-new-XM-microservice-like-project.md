@@ -182,7 +182,8 @@ TBD
 
 There is an issue with Katlin DSL to use OpenAPI generator in Gradle version 4.10.
 
-Solution: downgrade Gradle to version 4.9
+**Solution:** 
+Downgrade Gradle to version 4.9
 
 ```
 ./gradlew wrapper --gradle-version 4.9 --distribution-type all~
