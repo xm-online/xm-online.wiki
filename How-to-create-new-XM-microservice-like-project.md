@@ -144,6 +144,34 @@ and `lombok_version` into `gradle.properties` file:
 lombok_version=1.18.2
 ```
 
+## Configure use of XM like logging (optional)
+We can use Gradle to include `xm-commons-logging` in our project into `build.gradle` into `dependencies` section:
+```groovy
+    compile "com.icthh.xm.commons:xm-commons-logging-web:${xm_commons_version}"
+```
+and `xm_commons_version` into `gradle.properties` file:
+```
+xm_commons_version=1.2.10
+```
+
+`ServiceLoggingAspectConfiguration` should be imported into `WebConfigurer` class as follow:
+```java
+...
+@Configuration
+@Import({
+    ServiceLoggingAspectConfiguration.class
+})
+public class WebConfigurer implements ServletContextInitializer, WebServerFactoryCustomizer<WebServerFactory> {
+...
+```
+
+And at the end base package should be added into `application.yml` file and XM config should be disabled:
+```yml
+base-package: <com.example.ms>
+xm-config:
+    enabled: false
+```
+
 ## Setup Jenkins
 Add `Jenkinsfile` like:
 
