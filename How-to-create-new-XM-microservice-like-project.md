@@ -175,6 +175,7 @@ And at the end, next files should be removed:
 * `LoggingAspectConfiguration.java`
 * `LoggingConfiguration.java`
 * `LogsResource.java`
+* `LogsResourceIntTest.java`
 
 ## Setup Jenkins
 Add `Jenkinsfile` like:
