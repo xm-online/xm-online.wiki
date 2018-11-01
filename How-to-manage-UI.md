@@ -106,6 +106,14 @@ Example:
 ```yaml
 hideRememberMe: true
 ```
+### Idle time for logout
+
+* `idleLogout` - tag contains user idle time in seconds. After the time is expired the system logs out user.
+
+Example:
+```yaml
+idleLogout: 3600
+```
 
 ### Default layout
 
@@ -141,11 +149,16 @@ defaultLayout:
 
 ### Default dashboard
 
-* `defaultDashboard` - tag contains a dashobard ID and after success sign-in user will be redirected to this dashboard first.
+* `defaultDashboard` - tag contains a dashboard ID or slug and after success sign-in user will be redirected to this dashboard first.
 
 Example:
 ```yaml
 defaultDashboard: 941
+```
+or
+
+```yaml
+defaultDashboard: 'default'
 ```
 
 ### Google API key for Google Maps
