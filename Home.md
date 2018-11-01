@@ -16,6 +16,7 @@
   * [find-error-with-success-ext-call](https://github.com/xm-online/xm-online/wiki/Scripts---find-error-with-success-external-call)
 
 ## Development and Contribution
+* [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
 * [How to create new XM microservice like project](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project)
 
 ## Terms
