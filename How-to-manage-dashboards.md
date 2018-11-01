@@ -11,7 +11,7 @@ To create a new dashboard:
 }
 ```
 ### Dashboard slugs
-URL will look like `/dashboard/<dashboard id>` by default. But, it's pussible to define dashboard slug URL in config section.
+URL will look like `/dashboard/<dashboard id>` by default. But, it's possible to define dashboard slug URL in config section.
 ```json
 {
     "name": "<dashboard name>",
@@ -122,11 +122,64 @@ Example for Dashboard in group:
 And if you want to configure Dashboard without icon use `"icon": "no-icon"`
 
 ### Position in Dashboard menu
+In General Dashboards or Dashboard groups are sorted by predefined rules. First of all should be shown single Dashboards and after them Dashboards in the group.
+If you want to change this order you should use `orderIndex` parameter. This parameter also sets up in the menu via configuration.
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-dashboard-prioritization.png" width="145">
+
+Example for sorting Dashboard in group: 
+
+```json
+{
+  "name": {
+    "en": "Second",
+    "ru": "Second"
+  },
+  "icon": "filter_2",
+  "orderIndex": 1,
+  "menu": {
+    "group": {
+      "key": "SOME-GROUP",
+      "name": {
+        "en": "Some group",
+        "ru": "Some group"
+      },
+      "icon": "camera"
+    }
+  },
+  "slug": "second"
+}
+```
+
+* `orderIndex` - can be negative or positive. Less parameter pushed Dashboard or Dashboard group into first place.
+* `groupIsLink` - can be `true` or `false` and used for placing single Dashboards between groups.
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-dashboard-beetween-groups.png" width="145">
+
+Example for placing Dashboard between group:
+
+```json
+{
+  "icon": "low_priority",
+  "orderIndex": 1,
+  "menu": {
+    "name": {
+      "en": "Between groups",
+      "ru": "Between groups"
+    },
+    "group": {
+      "orderIndex": -8
+    },
+    "groupIsLink": true
+  },
+  "slug": "between"
+}
+```
 
 ### Conditions
 By default, all dashboards will be shown in the menu. But, there is a possibility to configure conditions when they should or should not be shown. 
 
-`context.get('xmEntityId')` will return `xmEntityId` that choosen from the entity list.
+`context.get('xmEntityId')` will return `xmEntityId` that chosen from the entity list.
 
 Example for the separate group:
 ```json
