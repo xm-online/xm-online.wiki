@@ -73,6 +73,55 @@ Example without group:
     "isPublic": false
 }
 ```
+### Icons in Dashboard menu
+By default, all dashboards are combined in Dashboard group and have predefined icon or letter. In addition we have possibility to specify icon in the Dashboard group or assign it for each.
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/assets/img/wiki/XM2-icons-in-dashboard-menu.png" width="145">
+
+Dashboard or Dashboard group icon could be set up in the menu via configuration and for this we should apply `icon` parameter. To choose value for `icon` use [Material Design icons set](https://material.io/tools/icons/?style=baseline)
+
+Example for single Dashboard: 
+
+```json
+{
+  "icon": "bookmark",
+  "menu": {
+    "name": {
+      "en": "Main page",
+      "ru": "Главная"
+    },
+    "group": {}
+  },
+  "slug": "main"
+}
+```
+
+Example for Dashboard in group: 
+
+```json
+{
+  "name": {
+    "en": "Second",
+    "ru": "Second"
+  },
+  "icon": "filter_2",
+  "menu": {
+    "group": {
+      "key": "SOME-GROUP",
+      "name": {
+        "en": "Some group",
+        "ru": "Some group"
+      },
+      "icon": "camera"
+    }
+  },
+  "slug": "second"
+}
+```
+
+And if you want to configure Dashboard without icon use `"icon": "no-icon"`
+
+### Position in Dashboard menu
 
 ### Conditions
 By default, all dashboards will be shown in the menu. But, there is a possibility to configure conditions when they should or should not be shown. 
