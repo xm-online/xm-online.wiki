@@ -27,7 +27,7 @@ npm start
 ```
 
 ## Theses
-* each microservice has its own module (for example, `xm-entity`,` xm-balance)
+* each microservice has its own module (for example, `xm-entity`,` xm-balance`)
 * microservice module contains a `shared` folder with all common services and models
 * components, pipes, etc. should be generated via angular CLI. An example:
 ```
