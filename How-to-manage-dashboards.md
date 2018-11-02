@@ -76,7 +76,7 @@ Example without group:
 ### Icons in Dashboard menu
 By default, all dashboards are combined in Dashboard group and have predefined icon or letter. In addition we have possibility to specify icon in the Dashboard group or assign it for each.
 
-<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/assets/img/wiki/XM2-icons-in-dashboard-menu.png" width="145">
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/assets/img/wiki/XM2-dashboard-icons-in-menu.png" width="145">
 
 Dashboard or Dashboard group icon could be set up in the menu via configuration and for this we should apply `icon` parameter. To choose value for `icon` use [Material Design icons set](https://material.io/tools/icons/?style=baseline)
 
