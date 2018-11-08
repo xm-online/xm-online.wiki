@@ -17,6 +17,7 @@
 
 ## Development and Contribution
 * [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
+* [Playbook for Back-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Back-end-developers)
 * [How to create new XM microservice like project](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project)
 
 ## Terms
