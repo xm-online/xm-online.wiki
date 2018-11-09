@@ -9,7 +9,7 @@
 | 8084 | Microservice for Configuration | [xm-ms-config](https://github.com/xm-online/xm-ms-config) |
 | 8085 | Microservice for Balances, Payments and Financial operations | [xm-ms-balance](https://github.com/xm-online/xm-ms-balance) |
 | 8086 | Microservice for Scheduler processes | Reserved |
-| 8086 | Microservice for One Time Passwords | Reserved |
+| 8087 | Microservice for One Time Passwords | Reserved |
 | 8701 | Microservice for TM Forum Open APIs Communication Management API | [tmf-ms-communication](https://github.com/xm-online/tmf-ms-communication) |
 | 8702 | Microservice for TM Forum Open APIs Account Management API | Reserved |
 | 8703 | Microservice for TM Forum Open APIs Prepay Balance Management API | Reserved |
