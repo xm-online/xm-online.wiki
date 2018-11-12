@@ -234,7 +234,7 @@
                 }
 ```
 
-# Create new tenant
+## Create new tenant
 
 * Go to the `Tenant` application and add new tenant:
   * `name` - a tenant name should be in lower case with latin letters and numbers only. 
