@@ -233,3 +233,26 @@
                     }
                 }
 ```
+
+# Create new tenant
+
+Go to the `Tenant` application and add new tenant:
+  * `name` - a tenant name should be in lower case with latin letters and numbers only. 
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-create.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-created.png" width="800">
+
+Press button Activate and wait until Tenant will be activated.
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-activate.png" width="800">
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-activated.png" width="800">
+
+Add domain name into `/etc/hosts` like:
+```
+127.0.0.1       <name>.local
+```
+
+On in the brawser: `<name>.local`
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-default-dashboard.png" width="800">
+
+Default user <name>/P@ssw0rd could be used to sign-in.
