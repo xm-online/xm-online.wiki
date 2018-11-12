@@ -6,6 +6,7 @@
 * [How to manage dashboards](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards)
 * [How to configure a user interface](https://github.com/xm-online/xm-online/wiki/How-to-configure-a-user-interface)
 * [How to specify forms](https://github.com/xm-online/xm-online/wiki/How-to-specify-forms)
+* [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
