@@ -255,4 +255,4 @@
 * On in the brawser: `<name>.local`
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-new-tenant-default-dashboard.png" width="800">
 
-Default user <name>/P@ssw0rd could be used to sign-in.
+Default user `<name>/P@ssw0rd` could be used to sign-in.
