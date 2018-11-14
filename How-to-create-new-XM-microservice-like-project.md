@@ -35,13 +35,41 @@ Parameters:
 * Test frameworks: `gatling` + `cucumber`
 
 ## Change verifier key source for a token converter from `xm-uaa` to `xm-ms-config`
-Change files set:
-* `OAuth2Properties.java`
-* `UaaSignatureVerifierClient.java` → `ConfigSignatureVerifierClient.java`
-* `application-dev.yml`
-* `application-prod.yml`
-* `application.yml`
-* `OAuth2SignatureVerifierClient`
+Add next dependency to build.gradle
+```
+compile "com.icthh.xm.commons:xm-commons-security:${xm_commons_version}"
+```
+xm_commons_version must be >= 1.2.11
+
+Delete next packages:
+```
+<base-package>.security.oauth2
+<base-package>.config.oauth2
+```
+Add ConfigSignatureVerifierClient bean initialization to the `<base-package>.config.SecurityConfiguration` and fix imports
+```
+    @Bean
+    public ConfigSignatureVerifierClient configSignatureVerifierClient(@Qualifier("loadBalancedRestTemplate") RestTemplate restTemplate) {
+        return new ConfigSignatureVerifierClient(oAuth2Properties, restTemplate);
+    }
+```
+
+Remove ComponentScan.Filter from App class `<base-package><YourApp>App.java`
+
+Override oauth2 section in the application-dev.yml and application-prod.yml
+```
+oauth2:
+    signature-verification:
+         public-key-endpoint-uri: http://config/api/token_key
+         #ttl for public keys to verify JWT tokens (in ms)
+         ttl: 3600000
+         #max. rate at which public keys will be fetched (in ms)
+         public-key-refresh-rate-limit: 10000
+    web-client-configuration:
+        #keep in sync with UAA configuration
+        client-id: web_app
+        secret: changeit
+```
 
 ## Change project banner
 Change `banner.txt` file:
