@@ -238,7 +238,7 @@ application:
     kafka-system-queue: system_queue
 ```
 
-add next configuration to the application_dev.yml and application_prod.yml
+add next configuration to the application-dev.yml and application-prod.yml
 ```
 spring:
     kafka:
