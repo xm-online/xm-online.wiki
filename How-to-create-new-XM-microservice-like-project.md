@@ -202,6 +202,61 @@ And at the end, next files should be removed:
 * `LogsResource.java`
 * `LogsResourceIntTest.java`
 
+## Configure use of XM permisiions
+Add next dependency to build.gradle
+```
+compile("com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}") {
+     exclude group: 'org.projectlombok', module: 'lombok'
+}
+compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
+     exclude group: 'io.github.jhipster', module: 'jhipster'
+}
+```
+and xm_commons_version=1.2.12 or higher to gradle.properties
+
+Implement interface **com.icthh.xm.commons.permission.access.ResourceFactory**
+```
+@Component
+public class AppResourceFactory implements ResourceFactory {
+
+    @Override
+    public Object getResource(Object resourceId, String objectType) {
+        return null;
+    }
+}
+```
+
+add next configuration to the application.yml
+```
+xm-config:
+    enabled: true
+    xm-config-url: http://config
+    kafka-config-topic: config_topic
+
+application:
+    kafka-system-topic: system_topic
+    kafka-system-queue: system_queue
+```
+
+add next configuration to the application_dev.yml and application_prod.yml
+```
+spring:
+    kafka:
+        bootstrap-servers: localhost:9093
+```
+
+Add properiies to the <base-package>config.ApplicationProperties
+```
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
+public class ApplicationProperties {
+
+    private String kafkaSystemTopic;
+    private String kafkaSystemQueue;
+}
+```
+
 ## Setup Jenkins
 Add `Jenkinsfile` like:
 
