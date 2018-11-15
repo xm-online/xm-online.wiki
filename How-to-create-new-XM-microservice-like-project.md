@@ -245,7 +245,7 @@ spring:
         bootstrap-servers: localhost:9093
 ```
 
-Add properiies to the <base-package>config.ApplicationProperties
+Add properties to the <base-package>config.ApplicationProperties
 ```
 @Getter
 @Setter
@@ -254,6 +254,90 @@ public class ApplicationProperties {
 
     private String kafkaSystemTopic;
     private String kafkaSystemQueue;
+}
+```
+
+## Configure use of XM LEP
+Add next dependency to build.gradle
+```
+compile "com.icthh.xm.commons:xm-commons-lep:${xm_commons_version}"
+compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
+    exclude group: 'io.github.jhipster', module: 'jhipster'
+}
+```
+and xm_commons_version=1.2.12 or higher to gradle.properties
+
+Create **LepConfiguration** class
+```
+import com.icthh.xm.commons.lep.TenantScriptStorage;
+import com.icthh.xm.commons.lep.spring.EnableLepServices;
+import com.icthh.xm.commons.lep.spring.web.WebLepSpringConfiguration;
+
+@Configuration
+@EnableLepServices(basePackages = "your.base.package.with.services")
+public class LepConfiguration extends WebLepSpringConfiguration {
+
+    @Value("${application.lep.tenant-script-storage}")
+    private TenantScriptStorage tenantScriptStorageType;
+
+    public LepConfiguration(@Value("${spring.application.name}") String appName,
+                            ApplicationEventPublisher eventPublisher,
+                            ResourceLoader resourceLoader) {
+        super(appName, eventPublisher, resourceLoader);
+    }
+
+    @Override
+    protected TenantScriptStorage getTenantScriptStorageType() {
+        return tenantScriptStorageType;
+    }
+}
+```
+
+Create configuration class **WebMvcConfiguration**
+```
+@Configuration
+public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
+
+    private final LepInterceptor lepInterceptor;
+
+    protected WebMvcConfiguration(LepInterceptor lepInterceptor,
+                                  TenantInterceptor tenantInterceptor,
+                                  XmLoggingInterceptor xmLoggingInterceptor) {
+        super(tenantInterceptor, xmLoggingInterceptor);
+        this.lepInterceptor = lepInterceptor;
+    }
+
+    @Override
+    protected void xmAddInterceptors(final InterceptorRegistry registry) {
+        registry.addInterceptor(lepInterceptor).addPathPatterns("/**");
+    }
+}
+```
+Add next configuration to the application.yml
+```
+application:
+    tenant-ignored-path-list: /swagger-resources/configuration/ui, /management/health, /oauth/token_key, /h2-console
+    lep:
+        tenant-script-storage: XM_MS_CONFIG
+        lep-resource-path-pattern: /config/tenants/{tenantName}/entity/lep/resources/**/*
+```
+Add properties to the class config/ApplicationProperties.java
+```
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
+public class ApplicationProperties {
+
+    private final Lep lep = new Lep();
+
+    private List<String> tenantIgnoredPathList = Collections.emptyList();
+
+    @Getter
+    @Setter
+    public static class Lep {
+        private TenantScriptStorage tenantScriptStorage;
+        private String lepResourcePathPattern;
+    }
 }
 ```
 
