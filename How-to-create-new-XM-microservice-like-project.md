@@ -202,7 +202,7 @@ And at the end, next files should be removed:
 * `LogsResource.java`
 * `LogsResourceIntTest.java`
 
-## Configure use of XM permisiions
+## Configure use of XM permissions
 Add next dependency to build.gradle
 ```
 compile("com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}") {
