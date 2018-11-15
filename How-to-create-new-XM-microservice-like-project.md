@@ -39,14 +39,14 @@ Add next dependency to build.gradle
 ```
 compile "com.icthh.xm.commons:xm-commons-security:${xm_commons_version}"
 ```
-xm_commons_version must be >= 1.2.11
+and `xm_commons_version=1.2.11` or higher to gradle.properties
 
 Delete next packages:
 ```
 <base-package>.security.oauth2
 <base-package>.config.oauth2
 ```
-Add ConfigSignatureVerifierClient bean initialization to the `<base-package>.config.SecurityConfiguration` and fix imports
+Add ConfigSignatureVerifierClient bean initialization to the `<base-package>.config.SecurityConfiguration`, remove unknown (red) imports and add missing ones.
 ```
     @Bean
     public ConfigSignatureVerifierClient configSignatureVerifierClient(@Qualifier("loadBalancedRestTemplate") RestTemplate restTemplate) {
@@ -54,7 +54,7 @@ Add ConfigSignatureVerifierClient bean initialization to the `<base-package>.con
     }
 ```
 
-Remove ComponentScan.Filter from App class `<base-package><YourApp>App.java`
+Remove ComponentScan annotation from App class `<base-package><YourApp>App.java`
 
 Override oauth2 section in the application-dev.yml and application-prod.yml
 ```
@@ -111,7 +111,10 @@ checkstyle {
 
 ```groovy
 ...
-id "com.github.spotbugs" version "1.6.3"
+plugins {
+    ...
+    id "com.github.spotbugs" version "1.6.3"
+}
 ...
 spotbugs {
     toolVersion = '3.1.3'
@@ -176,10 +179,6 @@ lombok_version=1.18.2
 We can use Gradle to include `xm-commons-logging` in our project into `build.gradle` into `dependencies` section:
 ```groovy
     compile "com.icthh.xm.commons:xm-commons-logging-web:${xm_commons_version}"
-```
-and `xm_commons_version` into `gradle.properties` file:
-```
-xm_commons_version=1.2.10
 ```
 
 Application `scanBasePackages` should be extednd with `com.icthh.xm` package and auto configuration enabled:
