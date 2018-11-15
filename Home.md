@@ -3,6 +3,7 @@
 * [How to specify domain objects](https://github.com/xm-online/xm-online/wiki/How-to-specify-domain-objects)
 * [How to manage dashboards](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards)
 * [How to manage UAA](https://github.com/xm-online/xm-online/wiki/How-to-manage-UAA)
+* [How to manage Logins](https://github.com/xm-online/xm-online/wiki/How-to-manage-Logins)
 * [How to use Roles](https://github.com/xm-online/xm-online/wiki/How-to-use-Roles)
 * [How to manage Permissions](https://github.com/xm-online/xm-online/wiki/How-to-manage-Permissions)
 * [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
