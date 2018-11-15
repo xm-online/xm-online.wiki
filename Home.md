@@ -1,10 +1,12 @@
 ## How to
 * [How to manage UI](https://github.com/xm-online/xm-online/wiki/How-to-manage-UI)
-* [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
 * [How to specify domain objects](https://github.com/xm-online/xm-online/wiki/How-to-specify-domain-objects)
-* [How to specify functions](https://github.com/xm-online/xm-online/wiki/How-to-specify-functions)
 * [How to manage dashboards](https://github.com/xm-online/xm-online/wiki/How-to-manage-dashboards)
-* [How to configure a user interface](https://github.com/xm-online/xm-online/wiki/How-to-configure-a-user-interface)
+* [How to manage UAA](https://github.com/xm-online/xm-online/wiki/How-to-manage-UAA)
+* [How to use Roles](https://github.com/xm-online/xm-online/wiki/How-to-use-Roles)
+* [How to manage Permissions](https://github.com/xm-online/xm-online/wiki/How-to-manage-Permissions)
+* [How to use query string syntax](https://github.com/xm-online/xm-online/wiki/How-to-use-query-string-syntax)
+* [How to specify functions](https://github.com/xm-online/xm-online/wiki/How-to-specify-functions)
 * [How to specify forms](https://github.com/xm-online/xm-online/wiki/How-to-specify-forms)
 * [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
 
