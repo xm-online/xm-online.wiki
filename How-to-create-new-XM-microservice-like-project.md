@@ -202,9 +202,9 @@ And at the end, next files should be removed:
 * `LogsResource.java`
 * `LogsResourceIntTest.java`
 
-## Configure use of XM permissions
+## Configure use of XM like permissions (optional)
 Add next dependency to build.gradle
-```
+```groovy
 compile("com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}") {
      exclude group: 'org.projectlombok', module: 'lombok'
 }
@@ -212,10 +212,10 @@ compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
      exclude group: 'io.github.jhipster', module: 'jhipster'
 }
 ```
-and xm_commons_version=1.2.12 or higher to gradle.properties
+and `xm_commons_version=1.2.12` or higher to the `gradle.properties`
 
-Implement interface **com.icthh.xm.commons.permission.access.ResourceFactory**
-```
+Implement interface `com.icthh.xm.commons.permission.access.ResourceFactory`
+```java
 @Component
 public class AppResourceFactory implements ResourceFactory {
 
@@ -226,8 +226,8 @@ public class AppResourceFactory implements ResourceFactory {
 }
 ```
 
-add next configuration to the application.yml
-```
+add next configuration to the `application.yml`
+```yaml
 xm-config:
     enabled: true
     xm-config-url: http://config
@@ -238,15 +238,15 @@ application:
     kafka-system-queue: system_queue
 ```
 
-add next configuration to the application-dev.yml and application-prod.yml
-```
+add next configuration to the `application-dev.yml` and `application-prod.yml`
+```yaml
 spring:
     kafka:
         bootstrap-servers: localhost:9093
 ```
 
-Add properties to the <base-package>config.ApplicationProperties
-```
+Add properties to the `ApplicationProperties` in the `config` package.
+```java
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
@@ -257,18 +257,18 @@ public class ApplicationProperties {
 }
 ```
 
-## Configure use of XM LEP
-Add next dependency to build.gradle
-```
+## Configure use of XM Logic Extension Points (optional)
+Add dependencies into to `build.gradle`
+```groovy
 compile "com.icthh.xm.commons:xm-commons-lep:${xm_commons_version}"
 compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
     exclude group: 'io.github.jhipster', module: 'jhipster'
 }
 ```
-and xm_commons_version=1.2.12 or higher to gradle.properties
+and `xm_commons_version=1.2.12` or higher to `gradle.properties`
 
-Create **LepConfiguration** class
-```
+Create `LepConfiguration` class
+```java
 import com.icthh.xm.commons.lep.TenantScriptStorage;
 import com.icthh.xm.commons.lep.spring.EnableLepServices;
 import com.icthh.xm.commons.lep.spring.web.WebLepSpringConfiguration;
@@ -293,8 +293,8 @@ public class LepConfiguration extends WebLepSpringConfiguration {
 }
 ```
 
-Create configuration class **WebMvcConfiguration**
-```
+Create configuration class `WebMvcConfiguration`
+```java
 @Configuration
 public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
 
@@ -313,16 +313,16 @@ public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
     }
 }
 ```
-Add next configuration to the application.yml
-```
+Add next configuration to the `application.yml`
+```yaml
 application:
     tenant-ignored-path-list: /swagger-resources/configuration/ui, /management/health, /oauth/token_key, /h2-console
     lep:
         tenant-script-storage: XM_MS_CONFIG
         lep-resource-path-pattern: /config/tenants/{tenantName}/entity/lep/resources/**/*
 ```
-Add properties to the class config/ApplicationProperties.java
-```
+Add properties to the class `ApplicationProperties` in the `config` package
+```java
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
@@ -340,11 +340,6 @@ public class ApplicationProperties {
     }
 }
 ```
-
-## Setup Jenkins
-Add `Jenkinsfile` like:
-
-TBD
 
 ## Troubleshooting
 ### Issue with Katlin DSL to use OpenAPI generator
