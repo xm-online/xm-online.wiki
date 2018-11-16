@@ -212,7 +212,7 @@ compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
      exclude group: 'io.github.jhipster', module: 'jhipster'
 }
 ```
-and `xm_commons_version=1.2.12` or higher to the `gradle.properties`
+and `xm_commons_version=1.2.11` or higher to the `gradle.properties`
 
 Implement interface `com.icthh.xm.commons.permission.access.ResourceFactory`
 ```java
@@ -256,6 +256,31 @@ public class ApplicationProperties {
     private String kafkaSystemQueue;
 }
 ```
+Create next configuration file
+```
+@Configuration
+public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
+
+    protected WebMvcConfiguration(TenantInterceptor tenantInterceptor,
+                                  XmLoggingInterceptor xmLoggingInterceptor) {
+        super(tenantInterceptor, xmLoggingInterceptor);
+    }
+
+    @Override
+    protected void xmAddInterceptors(final InterceptorRegistry registry) {
+    }
+
+    @Override
+    protected void xmConfigurePathMatch(PathMatchConfigurer configurer) {
+
+    }
+
+    @Override
+    protected List<String> getTenantIgnorePathPatterns() {
+        return Collections.emptyList();
+    }
+}
+```
 
 ## Configure use of XM Logic Extension Points (optional)
 Add dependencies into to `build.gradle`
@@ -265,7 +290,7 @@ compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
     exclude group: 'io.github.jhipster', module: 'jhipster'
 }
 ```
-and `xm_commons_version=1.2.12` or higher to `gradle.properties`
+and `xm_commons_version=1.2.11` or higher to `gradle.properties`
 
 Create `LepConfiguration` class
 ```java
@@ -293,7 +318,7 @@ public class LepConfiguration extends WebLepSpringConfiguration {
 }
 ```
 
-Create configuration class `WebMvcConfiguration`
+Create or modiffy configuration class `WebMvcConfiguration`
 ```java
 @Configuration
 public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
@@ -310,6 +335,16 @@ public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
     @Override
     protected void xmAddInterceptors(final InterceptorRegistry registry) {
         registry.addInterceptor(lepInterceptor).addPathPatterns("/**");
+    }
+
+    @Override
+    protected void xmConfigurePathMatch(PathMatchConfigurer configurer) {
+
+    }
+
+    @Override
+    protected List<String> getTenantIgnorePathPatterns() {
+        return Collections.emptyList();
     }
 }
 ```
