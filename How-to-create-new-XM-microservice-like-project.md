@@ -318,7 +318,7 @@ public class LepConfiguration extends WebLepSpringConfiguration {
 }
 ```
 
-Create or modiffy configuration class `WebMvcConfiguration`
+Create or modify configuration class `WebMvcConfiguration`
 ```java
 @Configuration
 public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
@@ -375,6 +375,24 @@ public class ApplicationProperties {
     }
 }
 ```
+
+## Configure XM timelines
+Add dependencies into to `build.gradle`
+```groovy
+compile "com.icthh.xm.commons:xm-commons-timeline:${xm_commons_version}"
+```
+Add `timelinesEnabled = true` to `ApplicationProperties.java` and `application.yml`:
+
+```java
+public class ApplicationProperties {
+    private boolean timelinesEnabled;
+}
+```
+```yml
+application:
+    timelines-enabled: true
+```
+
 
 ## Troubleshooting
 ### Issue with Katlin DSL to use OpenAPI generator
