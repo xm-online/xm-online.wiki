@@ -205,14 +205,10 @@ And at the end, next files should be removed:
 ## Configure use of XM like permissions (optional)
 Add next dependency to build.gradle
 ```groovy
-compile("com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}") {
-     exclude group: 'org.projectlombok', module: 'lombok'
-}
-compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
-     exclude group: 'io.github.jhipster', module: 'jhipster'
-}
+compile "com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}"
+compile "com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}"
 ```
-and `xm_commons_version=1.2.11` or higher to the `gradle.properties`
+and `xm_commons_version=1.2.12` or higher to the `gradle.properties`
 
 Implement interface `com.icthh.xm.commons.permission.access.ResourceFactory`
 ```java
@@ -286,9 +282,7 @@ public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
 Add dependencies into to `build.gradle`
 ```groovy
 compile "com.icthh.xm.commons:xm-commons-lep:${xm_commons_version}"
-compile("com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}") {
-    exclude group: 'io.github.jhipster', module: 'jhipster'
-}
+compile "com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}"
 ```
 and `xm_commons_version=1.2.11` or higher to `gradle.properties`
 
