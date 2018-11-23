@@ -37,7 +37,7 @@ public class MyKeyResolver extends AppendLepKeyResolver {
 profile - name of the parameter from method with @LogicExtensionPoint annotation 
 
 Add resolver class to the lep annotation
-```
+```java
 @LogicExtensionPoint(value = "MyFirstLep", resolver = MyKeyResolver.class)
 ```
 
