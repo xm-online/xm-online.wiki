@@ -253,7 +253,7 @@ public class ApplicationProperties {
 }
 ```
 Create next configuration file
-```
+```java
 @Configuration
 public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
 
