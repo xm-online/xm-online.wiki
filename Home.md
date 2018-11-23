@@ -20,6 +20,7 @@
 * [Playbook for Back-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Back-end-developers)
 * [How to create new XM microservice like project](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project)
   * [How to add entity like functions with LEP](https://github.com/xm-online/xm-online/wiki/How-to-add-entity-like-functions-with-LEP)
+  * [How to use entity like save with LEP](https://github.com/xm-online/xm-online/wiki/How-to-use-entity-like-save-with-LEP)
 
 ## Terms
 * [idOrKey explanation](https://github.com/xm-online/xm-online/wiki/idOrKey-explanation)
