@@ -39,7 +39,7 @@ Add next dependency to build.gradle
 ```
 compile "com.icthh.xm.commons:xm-commons-security:${xm_commons_version}"
 ```
-and `xm_commons_version=1.2.11` or higher to gradle.properties
+and `xm_commons_version=1.2.13` or higher to gradle.properties
 
 Delete next packages:
 ```
@@ -208,7 +208,6 @@ Add next dependency to build.gradle
 compile "com.icthh.xm.commons:xm-commons-permission:${xm_commons_version}"
 compile "com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}"
 ```
-and `xm_commons_version=1.2.12` or higher to the `gradle.properties`
 
 Implement interface `com.icthh.xm.commons.permission.access.ResourceFactory`
 ```java
@@ -284,7 +283,6 @@ Add dependencies into to `build.gradle`
 compile "com.icthh.xm.commons:xm-commons-lep:${xm_commons_version}"
 compile "com.icthh.xm.commons:xm-commons-ms-web:${xm_commons_version}"
 ```
-and `xm_commons_version=1.2.11` or higher to `gradle.properties`
 
 Create `LepConfiguration` class
 ```java
