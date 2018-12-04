@@ -384,6 +384,124 @@ public class ApplicationProperties {
 }
 ```
 
+### Configure Lep context (optional)
+Create XmMsLepProcessingApplicationListener.java:
+```java
+package <base.package.lep>;
+
+import com.icthh.xm.commons.config.client.service.TenantConfigService;
+import com.icthh.xm.commons.lep.commons.CommonsExecutor;
+import com.icthh.xm.commons.lep.commons.CommonsService;
+import com.icthh.xm.commons.lep.spring.SpringLepProcessingApplicationListener;
+import com.icthh.xm.commons.permission.service.PermissionCheckService;
+import com.icthh.xm.lep.api.ScopedContext;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.*;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_KEY_COMMONS;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_KEY_SERVICES;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_KEY_TEMPLATES;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_PERMISSION_SERVICE;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE;
+import static com.icthh.xm.tmf.ms.customer.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_TEMPLATE_REST;
+
+/**
+ * The {@link XmMsLepProcessingApplicationListener} class.
+ */
+@RequiredArgsConstructor
+public class XmMsLepProcessingApplicationListener extends SpringLepProcessingApplicationListener {
+
+
+    private final TenantConfigService tenantConfigService;
+
+    private final RestTemplate restTemplate;
+
+    private final CommonsService commonsService;
+    private final PermissionCheckService permissionCheckService;
+
+
+    @Override
+    protected void bindExecutionContext(ScopedContext executionContext) {
+        // services
+        Map<String, Object> services = new HashMap<>();
+        services.put(BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE, tenantConfigService);
+        services.put(BINDING_SUB_KEY_PERMISSION_SERVICE, permissionCheckService);
+
+        executionContext.setValue(BINDING_KEY_COMMONS, new CommonsExecutor(commonsService));
+        executionContext.setValue(BINDING_KEY_SERVICES, services);
+
+        // templates
+        Map<String, Object> templates = new HashMap<>();
+        templates.put(BINDING_SUB_KEY_TEMPLATE_REST, restTemplate);
+
+        executionContext.setValue(BINDING_KEY_TEMPLATES, templates);
+    }
+
+}
+```
+
+LepXmAccountMsConstants
+```java
+package <base.package.lep>;
+
+/**
+ * The {@link LepXmAccountMsConstants} class.
+ */
+public final class LepXmAccountMsConstants {
+
+    public static final String BINDING_KEY_COMMONS = "commons";
+    public static final String BINDING_KEY_SERVICES = "services";
+    public static final String BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE = "tenantConfigService";
+    public static final String BINDING_SUB_KEY_PERMISSION_SERVICE = "permissionService";
+    public static final String BINDING_KEY_TEMPLATES = "templates";
+    public static final String BINDING_SUB_KEY_TEMPLATE_REST = "rest";
+
+    private LepXmAccountMsConstants() {
+        throw new UnsupportedOperationException("Prevent creation for constructor utils class");
+    }
+
+}
+```
+LepAppEventListenerConfiguration
+```java
+package <base.package.config>;
+
+import com.icthh.xm.commons.config.client.service.TenantConfigService;
+import com.icthh.xm.commons.lep.commons.CommonsService;
+import com.icthh.xm.commons.permission.service.PermissionCheckService;
+import com.icthh.xm.tmf.ms.customer.lep.XmMsLepProcessingApplicationListener;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestTemplate;
+
+/**
+ * The {@link LepAppEventListenerConfiguration} class.
+ */
+@Configuration
+public class LepAppEventListenerConfiguration {
+
+    @Bean
+    XmMsLepProcessingApplicationListener buildLepProcessingApplicationListener(
+        TenantConfigService tenantConfigService,
+        @Qualifier("loadBalancedRestTemplate") RestTemplate restTemplate,
+        CommonsService commonsService,
+        PermissionCheckService permissionCheckService) {
+
+        return new XmMsLepProcessingApplicationListener(
+            tenantConfigService,
+            restTemplate,
+            commonsService,
+            permissionCheckService);
+    }
+
+}
+```
+
 ## Configure XM timelines
 Add dependencies into to `build.gradle`
 ```groovy
