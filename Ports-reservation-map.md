@@ -5,7 +5,7 @@
 | 8080 | Gateway | [xm-gate](https://github.com/xm-online/xm-gate) |
 | 8081 | Microservice for Domain Objects | [xm-ms-entity](https://github.com/xm-online/xm-ms-entity) |
 | 8082 | Microservice for Dashboards | [xm-ms-dashboard](https://github.com/xm-online/xm-ms-dashboard) |
-| 8083 | Microservice for Timelines | [xm-ms-dashboard](https://github.com/xm-online/xm-ms-dashboard) |
+| 8083 | Microservice for Timelines | [xm-ms-timeline](https://github.com/xm-online/xm-ms-timeline) |
 | 8084 | Microservice for Configuration | [xm-ms-config](https://github.com/xm-online/xm-ms-config) |
 | 8085 | Microservice for Balances, Payments and Financial operations | [xm-ms-balance](https://github.com/xm-online/xm-ms-balance) |
 | 8086 | Microservice for Scheduler processes | Reserved |
