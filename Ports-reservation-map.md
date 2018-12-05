@@ -11,7 +11,7 @@
 | 8086 | Microservice for Scheduler processes | Reserved |
 | 8087 | Microservice for One Time Passwords |[xm-ms-otp](https://github.com/xm-online/xm-ms-otp)
 | 8701 | Microservice for TM Forum Open APIs Communication Management API | [tmf-ms-communication](https://github.com/xm-online/tmf-ms-communication) |
-| 8702 | Microservice for TM Forum Open APIs Account Management API | Reserved |
+| 8702 | Microservice for TM Forum Open APIs Account Management API | [tmf-ms-account](https://github.com/xm-online/tmf-ms-account) |
 | 8703 | Microservice for TM Forum Open APIs Prepay Balance Management API | Reserved |
 | 8704 | Microservice for TM Forum Open APIs Payment Management API | Reserved |
 | 8705 | Microservice for TM Forum Open APIs Product Catalog API | Reserved |
