@@ -8,7 +8,7 @@
 | 8083 | Microservice for Timelines | [xm-ms-timeline](https://github.com/xm-online/xm-ms-timeline) |
 | 8084 | Microservice for Configuration | [xm-ms-config](https://github.com/xm-online/xm-ms-config) |
 | 8085 | Microservice for Balances, Payments and Financial operations | [xm-ms-balance](https://github.com/xm-online/xm-ms-balance) |
-| 8086 | Microservice for Scheduler | Reserved |
+| 8086 | Microservice for Scheduler | [xm-ms-scheduler](https://github.com/xm-online/xm-ms-scheduler) |
 | 8087 | Microservice for One Time Passwords |[xm-ms-otp](https://github.com/xm-online/xm-ms-otp)
 | 8701 | Microservice for TM Forum Open APIs Communication Management API | [tmf-ms-communication](https://github.com/xm-online/tmf-ms-communication) |
 | 8702 | Microservice for TM Forum Open APIs Account Management API | [tmf-ms-account](https://github.com/xm-online/tmf-ms-account) |
