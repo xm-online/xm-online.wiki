@@ -14,6 +14,7 @@ The UAA configuration file starts with the `---` and then contains different con
 * `ldap` - a container for UAA integration configuration with Domain Controller over LDAP.
   * `domain` - a part of user login which follows after "@".
   * `providerUrl` - LDAP connection URL.
+  * `type` - supported values: OPEN_LDAP, ACTIVE_DIRECTORY. Optional parameter. By default: OPEN_LDAP 
   * `systemUser` - system LDAP user which used for searching user groups (must have read permissions)
   * `systemPassword` - system LDAP user password
   * `groupSearchBase` - the base DN from which the search for group membership should be performed.
