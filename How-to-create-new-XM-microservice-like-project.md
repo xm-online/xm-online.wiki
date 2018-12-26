@@ -229,6 +229,7 @@ xm-config:
     kafka-config-topic: config_topic
 
 application:
+    kafka-enabled: true
     kafka-system-topic: system_topic
     kafka-system-queue: system_queue
 ```
@@ -247,6 +248,7 @@ Add properties to the `ApplicationProperties` in the `config` package.
 @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
 public class ApplicationProperties {
 
+    private boolean kafkaEnabled;
     private String kafkaSystemTopic;
     private String kafkaSystemQueue;
 }
@@ -273,6 +275,29 @@ public class WebMvcConfiguration extends XmWebMvcConfigurerAdapter {
     @Override
     protected List<String> getTenantIgnorePathPatterns() {
         return Collections.emptyList();
+    }
+}
+```
+and next implement application event listeners interface
+
+```java
+@Component
+@RequiredArgsConstructor
+@Slf4j
+@SuppressWarnings("unused")
+public class ApplicationStartup implements ApplicationListener<ApplicationReadyEvent> {
+
+    private final ApplicationProperties applicationProperties;
+    private final PrivilegeInspector privilegeInspector;
+    
+    @Override
+    public void onApplicationEvent(ApplicationReadyEvent event) {
+        if (applicationProperties.isKafkaEnabled()) {
+            privilegeInspector.readPrivileges(MdcUtils.getRid());
+        } else {
+            log.warn("WARNING! Privileges inspection is disabled by "
+                + "configuration parameter 'application.kafka-enabled'");
+        }
     }
 }
 ```
