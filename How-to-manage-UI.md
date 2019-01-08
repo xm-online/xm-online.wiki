@@ -289,3 +289,14 @@ search:
           - field: description
             title: Description
 ```
+
+### Dates formatting
+
+`datesFormats` optional element in UI configuration file, contains an object of dates formats for each langs. It will override default dates display format. Lang key should be as property name and value should be given as a string. You can find all supported formats on [moment.js](https://momentjs.com/docs/#/displaying/)
+
+Example:
+```yaml
+datesFormats:
+    en: 'MM/DD/YYYY HH:mm'
+    ru: 'DD.MM.YYYY HH:mm'
+```
