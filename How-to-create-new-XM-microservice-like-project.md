@@ -29,7 +29,7 @@ Parameters:
 * Service discovery type: `consul`
 * Authentication type: `uaa`
 * UAA application folder: `../xm-uaa`
-* Build tool: `gradle`
+* Build tool: `gradle` 
 * Database type: relate to the project needs
 * Native language: `en`
 * Test frameworks: `gatling` + `cucumber`
@@ -302,6 +302,7 @@ public class ApplicationStartup implements ApplicationListener<ApplicationReadyE
     }
 }
 ```
+**Modify application tests according to the** [test adaptation section](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project#test-adaptation)
 
 ## Configure use of XM Logic Extension Points (optional)
 Add dependencies into to `build.gradle`
@@ -521,6 +522,8 @@ public class LepAppEventListenerConfiguration {
 
 }
 ```
+**Modify application tests according to the** [test adaptation section](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project#test-adaptation)
+
 
 ## Configure XM timelines
 Add dependencies into to `build.gradle`
