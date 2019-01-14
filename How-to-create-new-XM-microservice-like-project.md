@@ -49,7 +49,8 @@ Delete next packages:
 Add ConfigSignatureVerifierClient bean initialization to the `<base-package>.config.SecurityConfiguration`, remove unknown (red) imports and add missing ones.
 ```
     @Bean
-    public ConfigSignatureVerifierClient configSignatureVerifierClient(@Qualifier("loadBalancedRestTemplate") RestTemplate restTemplate) {
+    public ConfigSignatureVerifierClient configSignatureVerifierClient(
+        @Qualifier("loadBalancedRestTemplate") RestTemplate restTemplate) {
         return new ConfigSignatureVerifierClient(oAuth2Properties, restTemplate);
     }
 ```
