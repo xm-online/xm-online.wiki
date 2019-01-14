@@ -544,6 +544,33 @@ application:
     timelines-enabled: true
 ```
 
+## Configure application external classpath
+Add next step to the `src/main/docker/Dockerfile`
+```
+RUN apt-get update \
+        && apt-get install -y --no-install-recommends --no-install-suggests zip unzip \
+        && rm -rf /var/lib/apt/lists/*
+```
+
+Modiffy `src/main/docker/entrypoint.sh`:
+```
+if [ -n "${APPLICATION_EXTERNAL_CLASSPATH}" ]; then
+    echo "
+    Found external application classpath ${APPLICATION_EXTERNAL_CLASSPATH}
+    app.war will be modified
+    Next libs found in external classpath:
+    $(ls ${APPLICATION_EXTERNAL_CLASSPATH})
+    "
+    mkdir /tmp/app
+    unzip -qq app.war -d /tmp/app
+    cp -vR ${APPLICATION_EXTERNAL_CLASSPATH}/* /tmp/app/WEB-INF/lib
+    cd /tmp/app
+    zip -r -0 -q - . > /app.war
+    rm -rf /tmp/app
+    cd /
+fi
+```
+Setup path to the folder with external libs by specifying environment variable **APPLICATION_EXTERNAL_CLASSPATH**
 
 ## Troubleshooting
 ### Issue with Katlin DSL to use OpenAPI generator
