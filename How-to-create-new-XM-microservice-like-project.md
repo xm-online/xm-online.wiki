@@ -428,12 +428,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.*;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_KEY_COMMONS;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_KEY_SERVICES;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_KEY_TEMPLATES;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_PERMISSION_SERVICE;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE;
-import static com.icthh.xm.tmf.ms.communication.lep.LepXmAccountMsConstants.BINDING_SUB_KEY_TEMPLATE_REST;
 
 /**
  * The {@link XmMsLepProcessingApplicationListener} class.
