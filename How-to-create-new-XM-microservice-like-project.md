@@ -572,6 +572,7 @@ fi
 ```
 Setup path to the folder with external libs by specifying environment variable **APPLICATION_EXTERNAL_CLASSPATH**
 
+
 ## Troubleshooting
 ### Issue with Katlin DSL to use OpenAPI generator
 
