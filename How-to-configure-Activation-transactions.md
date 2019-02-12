@@ -17,14 +17,17 @@ transactions:
 * `maxBackOff` - max retry backOff (30 by default). Optional.
 * `tasks` - list of tasks.
   * `key` - task type key (it should be unique)
-  * `next` - list of tasks that will be execute after task success execution. Optional.
-  * `retryPolicy` - task's policy to handle error, now only `RETRY` implemented, but in future will be added `ROLLBACK`. Optional.
+  * `next` - list of tasks that will be executed after task success execution. Optional.
+  * `retryPolicy` - task's policy to handle an error, now only `RETRY` implemented, but in future will be added `ROLLBACK`. Optional.
   * `retryCount` - task's max count of retry. Optional.
   * `backOff` - task's retry backOff. Optional.
   * `maxBackOff` - task's max retry backOff. Optional.
-  * `depends` - if your task should be executed only after some task, you could specify a list of this tasks. Optional.
+  * `depends` - if your task should be executed only after some task, you could specify a list of these tasks. Optional.
 
 Example:
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-bpmn-activation-flow-example.png" width="800">
+
 ```yaml
 ---
   - key: TRANSACTION-TYPE-KEY
@@ -61,6 +64,6 @@ Example:
 Task$$TRANSACTION_TYPE_KEY$$FIRST_PARALLEL_TASK$$around.groovy
 ```
  
-Each task get as input params `SagaTaskSpec task`, `SagaEvent sagaEvent, `SagaTransaction sagaTransaction`. and `Continuation continuation. If your task not need to be suspended you can call `continuation.continueTask()`.
+Each task gets as input params `SagaTaskSpec task`, `SagaEvent sagaEvent, `SagaTransaction sagaTransaction`. and `Continuation continuation. If your task does not need to be suspended you can call `continuation.continueTask()`.
  
-Finish task pattern `OnFinish$$<TRANSACTION NAME>$$around.groovy`. But finish task it's like a notification. And finish task will not retry in error case. If you need retry on finish, create task for it and use depends block.
+Finish task pattern `OnFinish$$<TRANSACTION NAME>$$around.groovy`. But finish a task it's like a notification. And finish task will not retry in error case. If you need retry on the finish, create a task for it and use depends on a block.
