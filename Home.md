@@ -32,3 +32,6 @@
 * xm-entity-resource
   * [GET api/xm-entities-by-ids](https://github.com/xm-online/xm-online/wiki/API-xm-entity-resource-GET--api-xm-entities-by-ids)
   * [GET api/_search-with-template/xm-entities](https://github.com/xm-online/xm-online/wiki/API-xm-entity-resource-GET--api-_search-with-template-xm-entities)
+
+* xm-monitoring-resource
+  * [GET api/monitoring/services](https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource)
