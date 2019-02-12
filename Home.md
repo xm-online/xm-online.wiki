@@ -7,6 +7,7 @@
 * [How to specify forms](https://github.com/xm-online/xm-online/wiki/How-to-specify-forms)
 * [How to configure UAA](https://github.com/xm-online/xm-online/wiki/How-to-configure-UAA)
 * [How to configure One Time Password (OTP) types](https://github.com/xm-online/xm-online/wiki/How-to-configure-One-Time-Password-(OTP)-types)
+* [How to configure Activation transactions](https://github.com/xm-online/xm-online/wiki/How-to-configure-Activation-transactions)
 * [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
 
 ## Deep configuration
