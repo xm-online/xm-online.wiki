@@ -1,0 +1,66 @@
+# How to configure Activation transactions
+## Root element and transactions
+
+The Activation transactions configuration file starts with the `---` and then contains `transactions` element:
+```yaml
+---
+transactions:
+    - ...
+    - ...
+```
+* `key` - contains a unique transaction type identification. There is a convention for it: 
+  * all letters written in capitals (upper case) 
+  * with `-` between words. 
+* `retryPolicy` - policy to handle error, now only `RETRY` implemented, but in future will be added `ROLLBACK`.
+* `retryCount` - max count of retry (-1 by default and mean infinity). Optional.
+* `backOff` - retry backOff (5 by default). Optional.
+* `maxBackOff` - max retry backOff (30 by default). Optional.
+* `tasks` - list of tasks.
+  * `key` - task type key (it should be unique)
+  * `next` - list of tasks that will be execute after task success execution. Optional.
+  * `retryPolicy` - task's policy to handle error, now only `RETRY` implemented, but in future will be added `ROLLBACK`. Optional.
+  * `retryCount` - task's max count of retry. Optional.
+  * `backOff` - task's retry backOff. Optional.
+  * `maxBackOff` - task's max retry backOff. Optional.
+  * `depends` - if your task should be executed only after some task, you could specify a list of this tasks. Optional.
+
+Example:
+```yaml
+---
+  - key: TRANSACTION-TYPE-KEY
+    retryPolicy: RETRY
+    retryCount: -1
+    backOff: 5
+    maxBackOff: 30
+    tasks:
+      - key: FIRST-PARALLEL-TASK
+        next:
+          - FIRST-NEXT-TASK
+          - SECOND-NEXT-TASK
+      - key: SECOND-PARALLEL-TASK
+        isSuspendable: true
+      - key: FIRST-NEXT-TASK
+        retryPolicy: RETRY
+        retryCount: 3
+        backOff: 15
+        maxBackOff: 300
+      - key: SECOND-NEXT-TASK
+        next:
+          - TASK-WITH-DEPENDS
+      - key: TASK-WITH-DEPENDS
+        depends:
+          - SECOND-NEXT-TASK
+          - SECOND-PARALLEL-TASK
+```
+
+## Tasks logic
+Tasks logic based on the LEP scripts and should located at `/config/tenants/<tenantKey>/activation/lep/tasks` folder. Script pattern name: `Task$$<TRANSACTION NAME>$$<TASK NAME>$$around.groovy`
+
+Example:
+```
+Task$$TRANSACTION_TYPE_KEY$$FIRST_PARALLEL_TASK$$around.groovy
+```
+ 
+Each task get as input params `SagaTaskSpec task`, `SagaEvent sagaEvent, `SagaTransaction sagaTransaction`. and `Continuation continuation. If your task not need to be suspended you can call `continuation.continueTask()`.
+ 
+Finish task pattern `OnFinish$$<TRANSACTION NAME>$$around.groovy`. But finish task it's like a notification. And finish task will not retry in error case. If you need retry on finish, create task for it and use depends block.
