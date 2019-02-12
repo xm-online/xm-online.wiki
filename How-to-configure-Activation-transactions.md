@@ -65,6 +65,6 @@ Example:
 Task$$TRANSACTION_TYPE_KEY$$FIRST_PARALLEL_TASK$$around.groovy
 ```
  
-Each task gets as input params `SagaTaskSpec task`, `SagaEvent sagaEvent, `SagaTransaction sagaTransaction`. and `Continuation continuation. If your task does not need to be suspended you can call `continuation.continueTask()`.
+Each task gets as input params `SagaTaskSpec task`, `SagaEvent sagaEvent`, `SagaTransaction sagaTransaction`. and `Continuation continuation. If your task does not need to be suspended you can call `continuation.continueTask()`.
  
 Finish task pattern `OnFinish$$<TRANSACTION NAME>$$around.groovy`. But finish a task it's like a notification. And finish task will not retry in error case. If you need retry on the finish, create a task for it and use depends on a block.
