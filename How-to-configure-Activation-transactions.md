@@ -30,6 +30,7 @@ Example:
 
 ```yaml
 ---
+transactions:
   - key: TRANSACTION-TYPE-KEY
     retryPolicy: RETRY
     retryCount: -1
