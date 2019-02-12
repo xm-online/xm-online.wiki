@@ -36,5 +36,5 @@
 
 * xm-monitoring-resource
   * [GET api/monitoring/services](https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource-GET-api-monitoring-services)
-  * [GET api/monitoring/services/{name}/health] (https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource-GET-api-monitoring-services-health)
-  * [GET api/monitoring/services/{name}/metrics] (https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource-GET-api-monitoring-services-metrics)
+  * [GET api/monitoring/services/{name}/health](https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource-GET-api-monitoring-services-health)
+  * [GET api/monitoring/services/{name}/metrics](https://github.com/xm-online/xm-online/wiki/API-xm-monitoring-resource-GET-api-monitoring-services-metrics)
