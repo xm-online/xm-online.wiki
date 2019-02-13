@@ -139,17 +139,6 @@ pmd {
 }
 ```
 
-## Push into the Git repository
-Create a new repository project in GitLab or GitHub and then push source code into it:
-```
-git remote add origin https://github.com/xm-online/tmf-ms-communication.git
-git push -u origin --all
-git push -u origin --tags
-```
-Protect `master` branch:
-* Require pull request reviews before merging
-* Restrict who can push
-
 ## Enable HTML test report and logging in tests
 
 Into `build.gradle` into `test` section:
@@ -202,6 +191,17 @@ And at the end, next files should be removed:
 * `LoggingConfiguration.java`
 * `LogsResource.java`
 * `LogsResourceIntTest.java`
+
+## Push into the Git repository
+Create a new repository project in GitLab or GitHub and then push source code into it:
+```
+git remote add origin https://github.com/xm-online/tmf-ms-communication.git
+git push -u origin --all
+git push -u origin --tags
+```
+Protect `master` branch:
+* Require pull request reviews before merging
+* Restrict who can push
 
 ## Configure use of XM like permissions (optional)
 Add next dependency to build.gradle
