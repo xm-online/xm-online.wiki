@@ -196,6 +196,7 @@ iconsInMenu: true
   * `max` - maxim number of notifications in the list to show.
   * `autoUpdate` - a time period in milliseconds to call `resourceUrl`.
   * `autoUpdateEnabled` - enable periodically call of `resourceUrl` if `true`.
+  * `preventNavigation` - prevents navigation to notification item if `true`.
 
 Example:
 ```yaml
@@ -210,6 +211,7 @@ notifications:
     max: 5
     autoUpdate: 1000000
     autoUpdateEnabled: true
+    preventNavigation: true
 ```
 
 ### Errors configuration
