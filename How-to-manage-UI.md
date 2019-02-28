@@ -81,19 +81,21 @@ langs:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-ui-config-social-configuration.png" width="800">
 
-* `socialConfiguration` - tag contains a list of supported social networks for the sign-up and sign-in.
-  * `linkedinEnabled` - enable Linkedin if `true` (`false` - default value).
-  * `facebookEnabled` - enable Facebook if `true` (`false` - default value).
-  * `googleEnabled` - enable Google if `true` (`false` - default value).
-  * `twitterEnabled` - enable Twitter if `true` (`false` - default value).
+* `social` - tag contains a list of configuration objects for social networks for the sign-up and sign-in.
+  * `providerId` - a provider identification, it's can be the name of the provider (`facebook`, `google` etc)..
+  * `icon` - a container for the social button configuration.
+    * `style` - button style based on the [awesome font](https://fontawesome.com/).
+    * `class` - button classes.
+
+[UAA side configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-UAA#external-authentifcation-configuration)
 
 Example:
 ```yaml
-socialConfiguration:
-    linkedinEnabled: true
-    facebookEnabled: true
-    googleEnabled: true
-    twitterEnabled: true    
+social:
+    - providerId: google
+      icon:
+          style: 'fab fa-google-plus-g'
+          class: 'btn btn-just-icon btn-google'   
 ```
 
 ### Hide remember me (deprecated)
