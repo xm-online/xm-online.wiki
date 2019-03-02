@@ -9,7 +9,14 @@
 ## How to start
 * Checkout code from the repository:
 ```
-git clone https://gitlab.jbs.com.ua/icthothouse/xm-webapp
+git clone https://github.com/xm-online/xm-webapp
+cd xm-webapp/
+git checkout feature/modularity
+```
+* Add extensions (optional):
+```
+cd src/app/ext/
+git clone <repo with extension>
 ```
 * Change API endpoint in the file `proxy.conf.js` (optional):
 value for the parameter `target`
@@ -17,7 +24,7 @@ value for the parameter `target`
 ```
 npm install
 ```
-* Build i18n resources (optional):
+* Build i18n resources and register extensions (optional):
 ```
 npm run prebuild
 ```
@@ -59,13 +66,20 @@ ng g c xm-entity/avatar-dialog -m xm-entity/xm-entity.module --style=scss --spec
 ### Custom themes
 create `<tenant-name>.css` in `src/assets/css/tenant`
 
-## How to add new extension module (that will be lazy loaded)
-* create module in `src/app/ext` folder with forma `ext-tenant-<tenant name>`
+## Project structure with extensions
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-xm-webapp-project-structure.png" width="400">
+
+`src/app/ext` - folder content ignored in `xm-weapp` project and should place extensions from another repostiories.
+
+### How to add new extension project (that will be lazy loaded)
+* create new git repository with follow structure:
+  * `assets` - folder for images, css and other extension specific assets.
+  * `i18n` - folder for translation files.
+  * `module`- thr Angular module folder.
+  * `README.md` - extension information file.
+* create module in `module` folder
 * module should minimum contain imports: `CommonModule` and `XmSharedModule`
-* register new module into `angular.json` by alphabetically at the `lazyModules`:
-```
-src/app/ext/ext-tenant-<tenant name>/ext-tenant-<tenant name>.module
-```
+* registration of the new module into `angular.json` at the `lazyModules` will be made automatically after `npm run prebuild` command execution:
 * register new widgets into module alphabetically at array `providers`:
 ```
 { provide: '<widget-name>-widget', useValue: <widget-name>WidgetComponent }
