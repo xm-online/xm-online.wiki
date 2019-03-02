@@ -47,7 +47,7 @@ ng g c xm-entity/avatar-dialog -m xm-entity/xm-entity.module --style=scss --spec
     * common for the entire module `common`
     * the name of the component (go in alphabetical order)
     * internal structure of translations for the component
-* modules localization should not use translations from the another modules (even if the same)
+* modules localization should not use translations from other modules (even if the same)
 * modules of the microservices should not depend and use parts from other microservice modules - this requires special modules (extensions)
 * components name convention
   * if the component displays the content as a completed card, then its name is `* -card`
@@ -69,7 +69,7 @@ create `<tenant-name>.css` in `src/assets/css/tenant`
 ## Project structure with extensions
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-xm-webapp-project-structure.png" width="400">
 
-`src/app/ext` - folder content ignored in `xm-weapp` project and should place extensions from another repostiories.
+`src/app/ext` - folder content ignored in `xm-weapp` project and should place extensions from other repositories.
 
 ### How to add new extension project (that will be lazy loaded)
 * create new git repository with follow structure:
@@ -79,8 +79,8 @@ create `<tenant-name>.css` in `src/assets/css/tenant`
   * `README.md` - extension information file.
 * create module in `module` folder
 * module should minimum contain imports: `CommonModule` and `XmSharedModule`
-* registration of the new module into `angular.json` at the `lazyModules` will be made automatically after `npm run prebuild` command execution:
-* register new widgets into module alphabetically at array `providers`:
+* registration of the new module into `angular.json` at the `lazyModules` will be made automatically after `npm run prebuild` command execution
+.* register new widgets into module alphabetically at array `providers`:
 ```
 { provide: '<widget-name>-widget', useValue: <widget-name>WidgetComponent }
 ```
