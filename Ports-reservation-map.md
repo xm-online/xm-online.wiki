@@ -25,5 +25,6 @@
 | 8713 | Microservice for TM Forum Open APIs Document Management API | [tmf-ms-document](https://github.com/xm-online/tmf-ms-document) |
 | 8714 | Microservice for TM Forum Open APIs Party Interaction Management API | Reserved |
 | 8715 | Microservice for TM Forum Open APIs Product Offering Qualification API | Reserved |
+| 8716 | Microservice for TM Forum Open APIs Promotion Qualification API | Reserved |
 | 8500 | Consul | |
 | 9999 | User Account and Authentication server | [xm-uaa](https://github.com/xm-online/xm-uaa) |
