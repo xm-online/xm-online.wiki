@@ -11,7 +11,6 @@
 ```
 git clone https://github.com/xm-online/xm-webapp
 cd xm-webapp/
-git checkout feature/modularity
 ```
 * Add extensions (optional):
 ```
