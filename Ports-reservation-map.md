@@ -14,7 +14,7 @@
 | 8702 | Microservice for Account Management API | [tmf-ms-account](https://github.com/xm-online/tmf-ms-account) |
 | 8703 | Microservice for Prepay Balance Management API | tmf-ms-balance |
 | 8704 | Microservice for Payment Management API | tmf-ms-payment |
-| 8705 | Microservice for Product Catalog API | tmf-ms-offering |
+| 8705 | Microservice for Product Catalog API | [tmf-ms-offering](https://github.com/xm-online/tmf-ms-offering) |
 | 8706 | Microservice for Product Order API | tmf-ms-order |
 | 8707 | Microservice for Product Inventory Management API | tmf-ms-product |
 | 8708 | Microservice for Usage Management API | tmf-ms-usage |
