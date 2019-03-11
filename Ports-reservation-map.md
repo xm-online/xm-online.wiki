@@ -16,12 +16,12 @@
 | 8704 | Microservice for Payment Management API | tmf-ms-payment |
 | 8705 | Microservice for Product Catalog API | [tmf-ms-offering](https://github.com/xm-online/tmf-ms-offering) |
 | 8706 | Microservice for Product Order API | [tmf-ms-order](https://github.com/xm-online/tmf-ms-order) |
-| 8707 | Microservice for Product Inventory Management API | tmf-ms-product |
+| 8707 | Microservice for Product Inventory Management API | [tmf-ms-product](https://github.com/xm-online/tmf-ms-product) |
 | 8708 | Microservice for Usage Management API | tmf-ms-usage |
 | 8709 | Microservice for Agreement Management API | tmf-ms-agreement |
 | 8710 | Microservice for Resource Inventory Management API | tmf-ms-resource |
 | 8711 | Microservice for Customer Management API | [tmf-ms-customer](https://github.com/xm-online/tmf-ms-customer) |
-| 8712 | Microservice for Promotion Management API | tmf-ms-promotion |
+| 8712 | Microservice for Promotion Management API | [tmf-ms-promotion](https://github.com/xm-online/tmf-ms-promotion) |
 | 8713 | Microservice for Document Management API | [tmf-ms-document](https://github.com/xm-online/tmf-ms-document) |
 | 8714 | Microservice for Party Interaction Management API | tmf-ms-interaction |
 | 8715 | Microservice for Product Offering and Promotion Qualification API | tmf-ms-qualification |
