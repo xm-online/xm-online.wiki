@@ -19,11 +19,11 @@
 | 8707 | Microservice for Product Inventory Management API | [tmf-ms-product](https://github.com/xm-online/tmf-ms-product) |
 | 8708 | Microservice for Usage Management API | tmf-ms-usage |
 | 8709 | Microservice for Agreement Management API | tmf-ms-agreement |
-| 8710 | Microservice for Resource Inventory Management API | tmf-ms-resource |
+| 8710 | Microservice for Resource Inventory Management API | [tmf-ms-resource](https://github.com/xm-online/tmf-ms-resource) |
 | 8711 | Microservice for Customer Management API | [tmf-ms-customer](https://github.com/xm-online/tmf-ms-customer) |
 | 8712 | Microservice for Promotion Management API | [tmf-ms-promotion](https://github.com/xm-online/tmf-ms-promotion) |
 | 8713 | Microservice for Document Management API | [tmf-ms-document](https://github.com/xm-online/tmf-ms-document) |
-| 8714 | Microservice for Party Interaction Management API | tmf-ms-interaction |
-| 8715 | Microservice for Product Offering and Promotion Qualification API | tmf-ms-qualification |
+| 8714 | Microservice for Party Interaction Management API | [tmf-ms-interaction](https://github.com/xm-online/tmf-ms-interaction) |
+| 8715 | Microservice for Product Offering and Promotion Qualification API | [tmf-ms-qualification](https://github.com/xm-online/tmf-ms-qualification) |
 | 8500 | Consul | |
 | 9999 | User Account and Authentication server | [xm-uaa](https://github.com/xm-online/xm-uaa) |
