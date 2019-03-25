@@ -304,3 +304,29 @@ datesFormats:
     en: 'MM/DD/YYYY HH:mm'
     ru: 'DD.MM.YYYY HH:mm'
 ```
+
+### Date-time picker for configurable forms
+
+Date-time picker - is a xm ajfs custom widget that allows to add to the form date-time picker.
+It has some configuration options, that can be specified in dataSpec and dataForm configurations.
+`formatString` - allows to specify displayed date in moment.js formats.
+`themeColor` - allows to specify accent color for picker (main material colors supported).
+`floatLabel` - allows to specify where ther label shold be float or not (`always` or `never` if not spesifyed will be seted to auto).
+`pickerType` - allow to specify picker type (`calendar`, `time` or `both`).
+
+Example:
+```yaml
+{
+  "key": "dataTimeExample",
+  "type": "datetime-picker",
+  "title": {"en": "Test title", "ru": "Тест титл"},
+  "formatString": "DD-MM-YYYY HH:mm",
+  "themeColor": "picker-indigo",
+  "floatLabel": "always",
+  "required": true,
+  "pickerType": "calendar",
+  "validationMessages": {
+    "required": { "en": "This field is required", "ru": "Поле обязательное" }
+  }
+}
+```
