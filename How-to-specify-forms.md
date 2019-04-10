@@ -48,34 +48,40 @@ Result data example:
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-ext-select.png" width="400">
 
-* type - `ext-query-select`
-* `url` - ULR for the REST GET request, where result should be JSON array
-* `labelField` - todo
-* `valueField` - todo
+* `type` - `ext-query-select`
+* `key` - data ID
+* `title` - element title
+* `minQueryLength` - min amount of symbols to be entered, to start search 
+* `url` - ULR for the REST GET request, where result should be placed
+* `labelField` - label
+* `valueField` - value
+* `arrayField` - options array
 * `placeholder` - localized placeholder name via map structure
 
 Form playground example:
 ```json
-{  
-  "schema":{  
-    "type":"object",
-    "properties":{  
-      "extSelect":{  
-        "type":"string"
-      }
-    }
-  },
-  "form":[  
-    {  
-      "key":"extQuertSelect",
-      "title":"",
-      "type": "ext-query-select",
-      "url": "/entity/api/...",
-      "labelField": "name",
-      "valueField": "key",
-       "placeholder": { "en": "Select car" }
-    }
-  ]
+{
+  "schema": {
+      "type": "object",
+      "properties": {
+          "wasteItemId": { "type": "number" }
+      },
+      "required": ["wasteItemId"]
+}
+,
+  "layout": {
+    "form": [
+      {"key" : "wasteItemId", 
+       "title" : "Select type", 
+       "minQueryLength": 2, 
+       "type": "ext-query-select", 
+       "url" : "/entity/api/functions/SEARCH-WASTE-ITEMS", 
+       "labelField" : "name", 
+       "valueField" : "id", 
+       "arrayField": "data.items", 
+       "placeholder" : "Select type"}
+    ],
+  "data": {}
 }
 ```
 
