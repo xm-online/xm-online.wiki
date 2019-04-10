@@ -1,6 +1,7 @@
 # How to specify forms
 
 ## Field types
+
 ### External Select
 
 <img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-ext-select.png" width="400">
@@ -28,6 +29,48 @@ Form playground example:
       "title":"",
       "type": "ext-select",
       "url": "/entity/api/xm-entities?typeKey=LOT.CAR&page=0&size=100&sort=id,asc",
+      "labelField": "name",
+      "valueField": "key",
+       "placeholder": { "en": "Select car" }
+    }
+  ]
+}
+```
+
+Result data example:
+```json
+{
+  "extSelect": "a255cc76-e0b8-a8ec-c9b8-f8ecb9687bd9"
+}
+```
+
+### Query Select
+
+<img src="https://github.com/xm-online/xm-online/blob/master/assets/img/wiki/XM2-field-ext-select.png" width="400">
+
+* type - `ext-query-select`
+* `url` - ULR for the REST GET request, where result should be JSON array
+* `labelField` - todo
+* `valueField` - todo
+* `placeholder` - localized placeholder name via map structure
+
+Form playground example:
+```json
+{  
+  "schema":{  
+    "type":"object",
+    "properties":{  
+      "extSelect":{  
+        "type":"string"
+      }
+    }
+  },
+  "form":[  
+    {  
+      "key":"extQuertSelect",
+      "title":"",
+      "type": "ext-query-select",
+      "url": "/entity/api/...",
       "labelField": "name",
       "valueField": "key",
        "placeholder": { "en": "Select car" }
