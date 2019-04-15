@@ -67,3 +67,51 @@ Configuration example:
                                 }
                              }
 ```
+### Return file (bytes[]) by function
+Function key should start from **EXPORT-ARRAYBUFFER-**
+Configuration example:
+```yaml
+      functions:
+      - key: EXPORT-ARRAYBUFFER-BALANCES
+        name: { en: "Export balances" , uk: "Експортувати баланси"}
+        actionName: { en: "Export balances" , uk: "Експортувати баланси"}
+        withEntityId: false
+        saveFunctionContext: false
+        onlyData: true
+        inputSpec: |
+          {
+            "type": "object",
+            "properties": {
+                 "startDate": {
+                      "title": "Встановіть дату початку",
+                      "type": "string"
+                 },
+                 "endDate": {
+                      "title": "Встановіть дату кінця",
+                      "type": "string"
+                 }
+            },
+            "required": ["startDate"]
+          }
+        inputForm: |
+                             {
+                                  "form":
+                                         [
+                                             { "key": "startDate",
+                                               "title": "Встановіть дату початку",
+                                               "type": "date"
+                                             },
+                                             { "key": "endDate",
+                                               "title": "Встановіть дату кінця",
+                                               "type": "date"
+                                             }
+                                         ],
+                                         "options": {
+                                                 "defautWidgetOptions": {
+                                                       "validationMessages": {
+                                                       "required": {"en": "This field is required!"}
+                                                       }
+                                                 }
+                                           }
+                             }
+```
