@@ -448,7 +448,7 @@ public class XmMsLepProcessingApplicationListener extends SpringLepProcessingApp
     protected void bindExecutionContext(ScopedContext executionContext) {
         // services
         Map<String, Object> services = new HashMap<>();
-        services.put(BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE, tenantConfigService);
+        services.put(BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERVICE, tenantConfigService);
         services.put(BINDING_SUB_KEY_PERMISSION_SERVICE, permissionCheckService);
 
         executionContext.setValue(BINDING_KEY_COMMONS, new CommonsExecutor(commonsService));
@@ -475,7 +475,7 @@ public final class LepXmAccountMsConstants {
 
     public static final String BINDING_KEY_COMMONS = "commons";
     public static final String BINDING_KEY_SERVICES = "services";
-    public static final String BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERICE = "tenantConfigService";
+    public static final String BINDING_SUB_KEY_SERVICE_TENANT_CONFIG_SERVICE = "tenantConfigService";
     public static final String BINDING_SUB_KEY_PERMISSION_SERVICE = "permissionService";
     public static final String BINDING_KEY_TEMPLATES = "templates";
     public static final String BINDING_SUB_KEY_TEMPLATE_REST = "rest";
