@@ -189,8 +189,8 @@ xm-config:
 And at the end, next files should be removed:
 * `LoggingAspectConfiguration.java`
 * `LoggingConfiguration.java`
-* `LogsResource.java`
 * `LogsResourceIntTest.java`
+* `LogsResource.java`
 
 ## Push into the Git repository
 Create a new repository project in GitLab or GitHub and then push source code into it:
