@@ -720,9 +720,9 @@ application:
 ```
 
 ## Troubleshooting
-### Issue with Katlin DSL to use OpenAPI generator
+### Issue with Kotlin DSL to use OpenAPI generator
 
-There is an issue with Katlin DSL to use OpenAPI generator in Gradle version 4.10.
+There is an issue with Kotlin DSL to use OpenAPI generator in Gradle version 4.10.
 
 **Solution:** 
 Downgrade Gradle to version 4.9
