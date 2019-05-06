@@ -175,7 +175,6 @@ Application `scanBasePackages` should be extednd with `com.icthh.xm` package and
 ```java
 ...
 @SpringBootApplication(scanBasePackages = { "com.icthh.xm", "<application base package>" })
-@EnableAutoConfiguration
 ...
 ```
 
