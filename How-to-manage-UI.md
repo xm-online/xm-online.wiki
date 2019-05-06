@@ -199,6 +199,7 @@ iconsInMenu: true
   * `autoUpdate` - a time period in milliseconds to call `resourceUrl`.
   * `autoUpdateEnabled` - enable periodically call of `resourceUrl` if `true`.
   * `preventNavigation` - prevents navigation to notification item if `true`.
+  * `privileges` - allows to specify privileges array to display notifications (if not set - uses as defaults: 'XMENTITY.SEARCH', 'XMENTITY.SEARCH.QUERY', 'XMENTITY.SEARCH.TEMPLATE')
 
 Example:
 ```yaml
@@ -214,6 +215,8 @@ notifications:
     autoUpdate: 1000000
     autoUpdateEnabled: true
     preventNavigation: true
+    privileges:
+        - NOTIFICATION.BELL.CAN_VIEW
 ```
 
 ### Errors configuration
