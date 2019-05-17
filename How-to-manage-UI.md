@@ -333,3 +333,27 @@ Example:
   }
 }
 ```
+### Text section for configurable forms
+
+This is widgrt for json form scheme, wich allows to render some text. It supports such features as translations, styles, custom class, track other fields to display depending on them values, string templating.
+
+Example:
+```yaml
+{
+  "key": "message3",
+  "type": "text-section",
+  "dynamicContent": {
+    "trackKeys": {
+      "keys": ["source1", "source2"],
+      "hasValues": "true"
+    },
+    "value": {
+      "en": "<span>No values in <strong>source1</strong> or <strong>source2</strong></span>",
+      "ru": "<span>Нет значений для <strong>source1</strong> или <strong>source2</strong></span>"
+    },
+    "styles": {
+      "color": "red"  
+    }
+  }
+}
+```
