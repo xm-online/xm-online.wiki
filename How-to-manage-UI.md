@@ -335,7 +335,7 @@ Example:
 ```
 ### Text section for configurable forms
 
-This is widgrt for json form scheme, wich allows to render some text. It supports such features as translations, styles, custom class, track other fields to display depending on them values, string templating.
+This is widget for json form scheme, wich allows to render some text. It supports such features as translations, styles, custom class, track other fields to display depending on them values, string templating.
 
 Example:
 ```yaml
