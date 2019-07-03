@@ -371,5 +371,20 @@ publicSettings:
         pattern: "[0-9]+"
         patternMessage: 
             en: Password do not match rules
-            ru: Пароль не соответсnвует правилам
+            ru: Пароль не соответствует правилам
+```
+
+### External services file uploader
+
+It is JFS widget wich allows to upload file to some external servises (s3 for example) and get ID (or like) of uploaded file to use it later elsewer.
+Now, it is still requiers FUNCTION to process multipart-form data and map response.
+To get going with this witget you have to add it to JSF schemas:
+
+Example:
+```yaml
+ {
+   "key" : "s3Id",
+   "title" : { "en": "Title for file field" },
+   "type": "file-upload",
+   "url": "/entity/api/functions/UPLOAD-FILE/upload"}
 ```
