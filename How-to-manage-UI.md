@@ -357,3 +357,19 @@ Example:
   }
 }
 ```
+
+### Password Options and Configuration
+
+It is possible to manage logic and appearance of setting up password fields. You can add specification to UAA section of configuration by model:
+
+Example:
+```yaml
+publicSettings:
+    passwordSettings:
+        minLength: 9
+        maxLength: 20
+        pattern: "[0-9]+"
+        patternMessage: 
+            en: Password do not match rules
+            ru: Пароль не соответсnвует правилам
+```
