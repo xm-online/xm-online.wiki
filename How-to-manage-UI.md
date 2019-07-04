@@ -388,3 +388,15 @@ Example:
    "type": "file-upload",
    "url": "/entity/api/functions/UPLOAD-FILE/upload"}
 ```
+
+### "Powered by" section
+
+It is possible to config "powered by" section for web app in UI config section. It will be displayed in the bottom part of sidenav bar of application. It can accept text, logo image, and redirect URL.
+
+Example:
+```yaml
+ poweredBy:
+    text: "Powered by:"
+    redirectUrl: "http://google.com"
+    imageUrl: "../assets/img/logo-xm-online.png"
+```
