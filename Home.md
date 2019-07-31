@@ -12,6 +12,7 @@
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
+* [Tenant-specific mail provider configuration](https://github.com/xm-online/xm-online/wiki/Custom-mail-provider-configuration-for-tenant)
 * [Entity fields with unique values](https://github.com/xm-online/xm-online/wiki/Entity-fields-with-unique-values)
 * [LEP getting started](https://github.com/xm-online/xm-online/wiki/LEP-getting-started)
 * [LEP snippets](https://github.com/xm-online/xm-online/wiki/LEP-snippets)
