@@ -49,13 +49,13 @@ mail-provider:
 ```
 2. Setup google account
 
-2.1. Mail setup (`Settings -> Settings -> Forwarding and POP/IMAP`):
+	2.1. Mail setup (`Settings -> Settings -> Forwarding and POP/IMAP`):
 
-* Status: IMAP is disabled: set to Enable IMAP
+	* Status: IMAP is disabled: set to Enable IMAP
 
-2.2. Permission to use third-party applications in Google Apps setup (`Google Apps -> Account`)
+	2.2. Permission to use third-party applications in Google Apps setup (`Google Apps -> Account`)
 
-* On the left side of the menu, select the security tab
-* Find "Unreliable apps that have account access (Ненадежные приложения, у которых есть доступ к аккаунту)"
-* Click on "Share (not recommended)"
-* Activate insecure applications blocked
+	* On the left side of the menu, select the security tab
+	* Find "Unreliable apps that have account access (Ненадежные приложения, у которых есть доступ к аккаунту)"
+	* Click on "Share (not recommended)"
+	* Activate insecure applications blocked
