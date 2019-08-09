@@ -20,7 +20,7 @@
   * [sync-entity](https://github.com/xm-online/xm-online/wiki/Scripts---sync-entity)
   * [find-error-with-success-ext-call](https://github.com/xm-online/xm-online/wiki/Scripts---find-error-with-success-external-call)
 * [Securing JWT](https://github.com/xm-online/xm-online/wiki/Securing-JWT)
-* [Dynamic permissions](https://github.com/xm-online/xm-online/wiki/Functional-permissions)
+* [Dynamic permissions](https://github.com/xm-online/xm-online/wiki/Dynamic-permissions)
 ## Development and Contribution
 * [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
 * [Playbook for Back-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Back-end-developers)
