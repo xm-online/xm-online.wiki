@@ -1,1 +1,0 @@
-Functional permission configuration
