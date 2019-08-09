@@ -40,3 +40,5 @@ entity-functions:
 3. Update tenant configuration
 
 4. Assign permission to role in UI administration/roles-management/role-management/RoleName by selection entity-functions MS
+
+![](https://github.com/xm-online/xm-online/blob/master/assets/img/xm-dynamic-permission.png)
