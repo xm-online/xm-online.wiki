@@ -23,7 +23,7 @@ value for the parameter `target`
 ```
 npm install
 ```
-* Build i18n resources and register extensions (optional):
+* Build i18n resources, register extensions and their dependencies (optional):
 ```
 npm run prebuild
 ```
