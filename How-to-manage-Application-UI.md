@@ -56,7 +56,7 @@ Specifies how entity links will be shown at `/application/ENTITY_KEY/{entity_id}
 **Format**
 * `items` - array of link specification, each one refers to a link type. Each item may contain:
   * `typeKey` - string/required, key of the link type
-  * `fields` - array of field specifications, each supports `field`, `name` and `func`. See `applications.config.entities.fieds`. Supports
+  * `fields` - array of field specifications, each supports `field`, `name` and `func`. See `applications.config.entities.fieds` above for details.
 
 ### noData
 translation object, text to display when the list is empty.
