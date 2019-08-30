@@ -35,7 +35,7 @@ If provided, this will override table fields displayed at `/application/ENTITY_K
   * `privilege` - string[], array of user priviledges that allow to show this particular action in the list
 * `actionsListPrivileges` - string[], array of user priviledges that allow to show the actions dropdown menu
 * `sortable` - boolean, whether to show sorting button for the field or not. 
-* `useKeyword`: boolean. By default, `field` property is used as sorting key. If `useKeyword` is true, sorting key will be `{field}.keyword`.
+* `useKeyword` - boolean. By default, `field` property is used as sorting key. If `useKeyword` is true, sorting key will be `{field}.keyword`.
 
 ### attachments
 Specifies how entity attachments will be shown at `/application/ENTITY_KEY/{entity_id}`.
