@@ -40,3 +40,12 @@ Format
 `noData` - translation object, text to display when the list is empty.
 
 ### links
+Specifies how entity links will be shown at `/application/ENTITY_KEY/{entity_id}`.
+Format:
+`items` - array of link specification, each one refers to a link type.
+each item may contain:
+typeKey - string/required, key of the link type
+fields - array of field specifications, see above (TODO link)
+
+### noData
+translation object, text to display when the list is empty.
