@@ -1,4 +1,4 @@
-# General information
+## General information
 To manage the Application section of the interface, you will mainly use applications.config section of the config file.
 
 ## Entities
