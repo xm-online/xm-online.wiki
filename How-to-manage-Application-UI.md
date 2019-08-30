@@ -21,12 +21,21 @@ If provided, this will override table fields displayed at `/application/ENTITY_K
 * `field` - string/required, path telling how to get to the entity object property. 
 * `title` - translation object
 * `hiddenTitle` - boolean, if true will hide the column title
-
 * `func` - string, must be a valid javascript return statement. Will be used to convert field value to string
-* `action`?: ActionOptions ??
-* `actions`?: ActionsOptions[] ??
+* `action` - ActionOptions interface. Shows a function button in the table cell. If `field` is provided, both the text and the button will be shown.
+  * `name` - text on the button
+  * `functionKey` - by `functionKey` the app will fetch back-end part of the function spec to call the function. 
+  * `handler` - ??
+  * `actionCondition` - ??
+* `actions`: array of action specifications. This only can be used in a field with `field` property defined as "action". This field will show a dropdown menu with actions list
+  * `name` - text on the button
+  * `functionKey` - by `functionKey` the app will fetch back-end part of the function spec to call the function. 
+  * `handler` - ??
+  * `actionCondition` - ??
+  * `privilege` - ??
 * `actionsListPrivileges`?: string[],
-* `sortable` - boolean, whether to show sorting button for the field or not
+* `sortable` - boolean, whether to show sorting button for the field or not. 
+* `useKeyword`: boolean. By default, `field` property is used as sorting key. If `useKeyword` is true, sorting key will be `{field}.keyword`.
 
 ### attachments
 Specifies how entity attachments will be shown at `/application/ENTITY_KEY/{entity_id}`.
