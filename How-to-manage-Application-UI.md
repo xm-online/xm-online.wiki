@@ -68,8 +68,9 @@ applications:
         entities:
             - typeKey: 'DOCUMENT'
               fields:
-                - field: name
+                - field: data.name
                   title: { "en": "Name", "uk": "Код" }
+                  sortable: false
                 - field: stateKey
                   title: { "en": "State", "uk": "Статус" }
               links:
@@ -88,4 +89,5 @@ applications:
                   title: { "en": "Name", "uk": "Назва" }
                 - field: startDate
                   title: { "en": "Created", "uk": "Створено" }
+                  sortable: false
 ```
