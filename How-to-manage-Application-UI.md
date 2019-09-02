@@ -62,7 +62,7 @@ Specifies how entity links will be shown at `/application/ENTITY_KEY/{entity_id}
 translation object, text to display when the list is empty.
 
 ### Example UI cfg (applciation part)
-`
+```
 applications:
     config:
         entities:
@@ -88,4 +88,4 @@ applications:
                   title: { "en": "Name", "uk": "Назва" }
                 - field: startDate
                   title: { "en": "Created", "uk": "Створено" }
-`
+```
