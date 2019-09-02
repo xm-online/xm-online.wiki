@@ -2,7 +2,7 @@
 To manage the Application section of the interface, you will mainly use `applications.config` section of the config file.
 
 ## Entities
-`application.config.entities` contains an array of specifications, each item corresponding one entity.
+`application.config.entities` contains an array of specifications, each item corresponding to one entity.
 An entity spec is a combination of the following fields:
 * `typeKey` (required) - entity key
 * `fields`
@@ -11,17 +11,17 @@ An entity spec is a combination of the following fields:
 * `links`
 * `noData`
 
-Below we will describe them in details.
+Below we will describe them in detail.
 
 ### fields
-Array of field specifications.
+An array of field specifications.
 If provided, this will override table fields displayed at `/application/ENTITY_KEY`.
 
 **Format**
 * `field` - string/required, path telling how to get to the entity object property. 
 * `title` - translation object
 * `hiddenTitle` - boolean, if true will hide the column title
-* `func` - string, must be a valid javascript return statement. Will be used to convert field value to string
+* `func` - string, must be a valid javascript return statement. Will be used to converting field value to a string
 * `action` - ActionOptions interface. Shows a function button in the table cell. If `field` is provided, both the text and the button will be shown.
   * `name` - text on the button
   * `functionKey` - by `functionKey` the app will fetch back-end part of the function spec to call the function. 
@@ -60,3 +60,32 @@ Specifies how entity links will be shown at `/application/ENTITY_KEY/{entity_id}
 
 ### noData
 translation object, text to display when the list is empty.
+
+### Example UI cfg (applciation part)
+`
+applications:
+    config:
+        entities:
+            - typeKey: 'DOCUMENT'
+              fields:
+                - field: name
+                  title: { "en": "Name", "uk": "Код" }
+                - field: stateKey
+                  title: { "en": "State", "uk": "Статус" }
+              links:
+                  items:
+                     - typeKey: 'DOCUMENT_TO_COMPANY'
+                       fields: 
+                         - field: name
+                           title: { "en": "Name", "uk": "Код" }
+                         - field: stateKey
+                           title: { "en": "State", "uk": "Статус" }
+            - typeKey: 'CUSTOMER'
+              attachments:
+                  view: 'list'
+              fields:
+                - field: name
+                  title: { "en": "Name", "uk": "Назва" }
+                - field: startDate
+                  title: { "en": "Created", "uk": "Створено" }
+`
