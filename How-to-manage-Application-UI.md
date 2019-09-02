@@ -62,7 +62,7 @@ Specifies how entity links will be shown at `/application/ENTITY_KEY/{entity_id}
 translation object, text to display when the list is empty.
 
 ### Example UI cfg (applciation part)
-```
+```yml
 applications:
     config:
         entities:
