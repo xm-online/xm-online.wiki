@@ -193,12 +193,15 @@ iconsInMenu: true
   * `labelPath` - a object attribute path that will be used to show notification information.
   * `initialState` - initial entity state to show it as notification.
   * `changeStateName` - the new state that an entity will be changed when viewed.
+  * `changeStateFunction` - function name, function to call to mark it as read
   * `showAsHtml` - shows notification information as HTML content if `true`.
   * `showDate` - shows notification date if `true` (`startDate` from the entity).
   * `max` - maxim number of notifications in the list to show.
   * `autoUpdate` - a time period in milliseconds to call `resourceUrl`.
   * `autoUpdateEnabled` - enable periodically call of `resourceUrl` if `true`.
   * `preventNavigation` - prevents navigation to notification item if `true`.
+  * `referenceTypeKeyPath` - path to get typeKey of related entity inside the notification object, used to navigate
+  * `referenceIdPath` - path to get id of related entity inside the notification object, used to navigate
   * `privileges` - allows to specify privileges array to display notifications (if not set - uses as defaults: 'XMENTITY.SEARCH', 'XMENTITY.SEARCH.QUERY', 'XMENTITY.SEARCH.TEMPLATE')
 
 Example:
@@ -209,12 +212,15 @@ notifications:
     labelPath: 'name'
     initialState: 'TODO'
     changeStateName: 'DONE'
+    changeStateFunction: 'SET-READ'
     showAsHtml: true
     showDate: true
     max: 5
     autoUpdate: 1000000
     autoUpdateEnabled: true
     preventNavigation: true
+    referenceTypeKeyPath: 'data.typeKey'
+    referenceIdPath: 'data.id'
     privileges:
         - NOTIFICATION.BELL.CAN_VIEW
 ```
