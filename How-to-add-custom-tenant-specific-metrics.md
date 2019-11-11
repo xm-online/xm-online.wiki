@@ -20,6 +20,16 @@ If updatePeriodSeconds not specified, then metric will be calculated every time,
 
 If updatePeriodSeconds specified, then metric will be calculated every `updatePeriodSeconds`, and when metrics are request last calculated value will be return.
 
+Put you implementation of metric to `/config/tenants/{tenantName}/entity/lep/metrics/Metric$$<metric_name>$$around.groovy`
+
+Examples:
+```
+/config/tenants/{tenantName}/entity/lep/metrics/Metric$$name$of$periodic$metric$$around.groovy
+/config/tenants/{tenantName}/entity/lep/metrics/Metric$$some$metric$name$$around.groovy
+/config/tenants/{tenantName}/entity/lep/metrics/Metric$$some$other$metric$name$$around.groovy
+```
+
+
 When you call `/management/metrics` on microservice or `/api/monitoring/services/entity/metrics` on `gate`, you will receive 
 ```
 [
@@ -28,14 +38,14 @@ When you call `/management/metrics` on microservice or `/api/monitoring/services
     "metrics": {
       "gauges": {
         ...
-        "custom.metrics.compass.appsec.available": {
-          "value": null
+        "custom.metrics.tenantName.name.of.periodic.metric": {
+          "value": 1
         },
-        "custom.metrics.compass.pfm.available": {
-          "value": false
+        "custom.metrics.tenantName.some.metric.name": {
+          "value": true
         },
-        "custom.metrics.compass.sftp.available": {
-          "value": false
+        "custom.metrics.tenantName.some.other.metric.name": {
+          "value": {"or": "some object"}
         },
         ...
       },
@@ -45,3 +55,6 @@ When you call `/management/metrics` on microservice or `/api/monitoring/services
  ...
 ]
 ```
+
+
+For keep state, calculate of some event etc, use `lepContext.metricsContext.getMetricsContext()`
