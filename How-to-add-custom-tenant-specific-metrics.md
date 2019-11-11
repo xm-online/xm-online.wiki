@@ -57,4 +57,4 @@ When you call `/management/metrics` on microservice or `/api/monitoring/services
 ```
 
 
-For keep state, calculate of some event etc, use `lepContext.metricsContext.getMetricsContext()`
+For keep state, calculate of some event etc, use `lepContext.metricsContext.getMetricsContext()`.
