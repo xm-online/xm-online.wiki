@@ -38,13 +38,13 @@ When you call `/management/metrics` on microservice or `/api/monitoring/services
     "metrics": {
       "gauges": {
         ...
-        "custom.metrics.tenantName.name.of.periodic.metric": {
+        "custom.metrics.tenantname.name.of.periodic.metric": {
           "value": 1
         },
-        "custom.metrics.tenantName.some.metric.name": {
+        "custom.metrics.tenantname.some.metric.name": {
           "value": true
         },
-        "custom.metrics.tenantName.some.other.metric.name": {
+        "custom.metrics.tenantname.some.other.metric.name": {
           "value": {"or": "some object"}
         },
         ...
