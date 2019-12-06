@@ -23,6 +23,7 @@
   * [find-error-with-success-ext-call](https://github.com/xm-online/xm-online/wiki/Scripts---find-error-with-success-external-call)
 * [Securing JWT](https://github.com/xm-online/xm-online/wiki/Securing-JWT)
 * [Dynamic permissions](https://github.com/xm-online/xm-online/wiki/Dynamic-permissions)
+* [Dynamic kafka consumers](https://github.com/xm-online/xm-online/wiki/Dynamic-kafka-consumers)
 ## Development and Contribution
 * [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
 * [Playbook for Back-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Back-end-developers)
