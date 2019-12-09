@@ -1,7 +1,7 @@
 Using this feature developer can configure integration with [Telegram bots api](https://core.telegram.org/bots)
 
 ## Configuration
-Create configuration file into your configuration repository project
+Create configuration file in your configuration repository project
 ```
 /config/tenants/<tenant>/communication/communication.yml
 ```
@@ -20,15 +20,15 @@ Where:
 * token - telegram bot token, received from [telegram @BotFather](https://core.telegram.org/bots#3-how-do-i-create-a-bot)
 
 ## Receive message from the telegram chat
-All messages that user wrote to the chat with bot will be produced to kafka topic with next name:
+All the messages that user writes to the chat with bot will be produced to kafka topic with next name:
 
 ```
 communication_<tenant-key>_telegram_recive
 ```
 
-Format of the message that will be produced to kafka described by class [CommunicationMessage](https://github.com/xm-online/xm-commons/blob/LTS_v2.0.x/xm-commons-messaging/src/main/java/com/icthh/xm/commons/messaging/communication/CommunicationMessage.java)
+Format of the messages that are produced to kafka is described by class [CommunicationMessage](https://github.com/xm-online/xm-commons/blob/LTS_v2.0.x/xm-commons-messaging/src/main/java/com/icthh/xm/commons/messaging/communication/CommunicationMessage.java)
 
-Example of message that was recived from teleram:
+Example of message that was received from telegram:
 ```json
 {
   "content":"text of the message",
@@ -46,7 +46,7 @@ For sending message to the telegram chat it should be produced to the topic with
 communication_<tenant-key>_telegram_send
 ```
 
-Example of message that should be send to the topic:
+Example of message that should be sent to the topic:
 ```json
 {
   "content":"message text",
@@ -63,6 +63,6 @@ Example of message that should be send to the topic:
 ```
 
 Where:
-* $.content - message that should be send to the telegram chat;
+* $.content - message that should be sent to the telegram chat;
 * $.type - key of the telegram chat. This is the value of *key* field from communication.yml configuration file;
 * $.receiver[*].appUserId - list of telegram chat ids;
