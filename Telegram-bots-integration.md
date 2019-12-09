@@ -64,5 +64,5 @@ Example of message that should be send to the topic:
 
 Where:
 * $.content - message that should be send to the telegram chat;
-* $.type - key of the telegram chat. This is the key field from communication.yml configuration file;
+* $.type - key of the telegram chat. This is the value of *key* field from communication.yml configuration file;
 * $.receiver[*].appUserId - list of telegram chat ids;
