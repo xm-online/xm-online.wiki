@@ -410,6 +410,9 @@ public class ApplicationProperties {
 ```
 
 ### Configure Lep context (optional)
+
+This context is used to provide access to LEP scripts to invoke application services.
+
 Create XmMsLepProcessingApplicationListener.java:
 ```java
 package <base.package.lep>;
@@ -522,6 +525,18 @@ public class LepAppEventListenerConfiguration {
 ```
 **Modify application tests according to the** [test adaptation section](https://github.com/xm-online/xm-online/wiki/How-to-create-new-XM-microservice-like-project#test-adaptation)
 
+### Lep Context population guidelines
+
+Xm^online is a multi tenant system and there are a lot of LEPs created for tenants in a different environments.
+Exposing components that disclosures internal implementation details to LEP context in essence may cause tight coupling between written LEPs and XM core. It leads to the problems with upgrading XM core underlying libraries.
+
+To avoid such problems it is highly suggested to follow next rules where possible:
+1. By design it is allowed to expose application's Service layer classes to the Lep context.
+1. It is preferable to expose Services as an interface rather then a class implementation.
+1. Avoid exposing Resource classes to Lep Context
+1. Avoid exposing classes from external libraries to Lep context. 
+   In case you need to do it then wrap external class or classes with Service, extract interface and expose this interface to Lep context.
+1. Try to keep a number of classes exposed to Lep Context as minimum as possible.
 
 ## Configure XM timelines
 Add dependencies into to `build.gradle`
