@@ -37,6 +37,7 @@ transactions:
     retryCount: -1
     backOff: 5
     maxBackOff: 30
+    group: /folder/subfolder/subsubfolder/
     tasks:
       - key: FIRST-PARALLEL-TASK
         next:
