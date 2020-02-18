@@ -14,6 +14,7 @@ transactions:
 * `retryPolicy` - policy to handle error, now only `RETRY` implemented, but in future will be added `ROLLBACK`.
 * `retryCount` - max count of retry (-1 by default and mean infinity). Optional.
 * `backOff` - retry backOff (5 by default). Optional.
+* `group` - folder where tasks scripts located
 * `maxBackOff` - max retry backOff (30 by default). Optional.
 * `tasks` - list of tasks.
   * `key` - task type key (it should be unique)
