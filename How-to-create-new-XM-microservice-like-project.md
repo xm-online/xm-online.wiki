@@ -14,7 +14,7 @@ npm install -g generator-jhipster
 
 Create microservice folder and go into it:
 ```
-mkdir tmf-ms-communication && cd tmf-ms-communication
+mkdir <new-ms-name> && cd <new-ms-name>
 ```
 
 Run JHipster generator:
@@ -90,7 +90,7 @@ Change `banner.txt` file:
 ```
 
 ## Gradle updates
-* Change `rootProject.name = 'tmf-ms-communication'` in the file `settings.gradle`
+* Change `rootProject.name = '<new-ms-name>'` in the file `settings.gradle`
 
 ### Add Checkstyle plugin
 * Add `checkstyle.xml` in folder `qa` ([checkstyle.xml](https://github.com/xm-online/xm-online/blob/master/assets/qa/checkstyle.xml))
@@ -194,7 +194,7 @@ And at the end, next files should be removed:
 ## Push into the Git repository
 Create a new repository project in GitLab or GitHub and then push source code into it:
 ```
-git remote add origin https://github.com/xm-online/tmf-ms-communication.git
+git remote add origin https://github.com/xm-online/<new-ms-name>.git
 git push -u origin --all
 git push -u origin --tags
 ```
