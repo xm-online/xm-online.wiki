@@ -39,7 +39,7 @@ Add next dependency to build.gradle
 ```
 compile "com.icthh.xm.commons:xm-commons-security:${xm_commons_version}"
 ```
-and `xm_commons_version=1.2.13` or higher to gradle.properties
+and `xm_commons_version=2.1.6` or higher to gradle.properties
 
 Delete next packages:
 ```
@@ -85,7 +85,7 @@ Change `banner.txt` file:
   d88P Y88b  888   "   888        Y88..88P 888  888 888 888 888  888 Y8b.     
  d88P   Y88b 888       888         "Y88P"  888  888 888 888 888  888  "Y8888
 
-:: XM^online  :: Running Spring Boot ${spring-boot.version} :: https://xm.icthh.com ::
+:: XM^online  :: Running version ${application.version} :: Running Spring Boot ${spring-boot.version} :: https://xm.icthh.com ::
 
 ```
 
