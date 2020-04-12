@@ -5,7 +5,7 @@ Using this feature developer can configure custom consumer for kafka, and proces
 
 1. Add next dependency to **gradle.build** file of your microservice
 ```
-compile "com.icthh.xm.commons:xm-commons-topic:xxx"  
+implementation "com.icthh.xm.commons:xm-commons-topic:xxx"  
 ```
 
 Available from version 2.1.1 (2.0.25 if you using LTS_v2.0.x)
