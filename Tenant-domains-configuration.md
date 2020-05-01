@@ -15,3 +15,8 @@ xm:
     - "bla.bla.com"
     - "localhost"
 ```
+
+If the domain name will not be recognized on the `gate` side, then a warning will be printed in logs:
+```
+WARN [] [] TenantMappingServiceImpl: No mapping for domain: ...
+```
