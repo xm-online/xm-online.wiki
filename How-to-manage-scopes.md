@@ -31,6 +31,6 @@ Then, you should click on the **Update Private UI Specification** and scopes wil
             - <any other scopes>
 
 ## Scopes autocompletion
-Then, you should go to the **Client Management** tab and start to fill in **Add Scope** field. All scopes which we set earlier will suggesting to you as it shown on the Picture below.
+Then, you should go to the **Client Management** tab, click on the **Edit** button opposite required user and start to fill in **Add Scope** field. All scopes which we set earlier will suggesting to you as it shown on the Picture below.
 
 ![](https://github.com/xm-online/xm-online/blob/4f5b23e9a1118132276e78d03fa698dc76f116de/assets/img/wiki/XM-autoselection.png)
