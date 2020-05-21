@@ -11,7 +11,7 @@
 * [How to configure One Time Password (OTP) types](https://github.com/xm-online/xm-online/wiki/How-to-configure-One-Time-Password-(OTP)-types)
 * [How to configure Activation transactions](https://github.com/xm-online/xm-online/wiki/How-to-configure-Activation-transactions)
 * [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
-* [How to configure private settings](https://github.com/xm-online/xm-online/wiki/How-to-configure-private-settings)
+* [How to manage scopes](https://github.com/xm-online/xm-online/wiki/How-to-configure-private-settings)
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
