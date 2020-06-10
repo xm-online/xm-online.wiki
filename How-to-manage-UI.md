@@ -409,7 +409,7 @@ Example:
 
 ### "Help page" configuration
 
-It is possible to configure "Help page" if needed. This config provides link in navbar to the app help page or any other valid URL. Config accepts props to provide: multilang sources for help page title and markdown content, link text, link icon (from material icons set).
+It is possible to configure "Help page" if needed. This config provides link in top nav bar for not signed in users to the app help page or any other valid URL. Config accepts props to provide: multilang sources for help page title and markdown content, link text, link icon (from material icons set).
 
 Example:
 ```yaml
