@@ -406,3 +406,18 @@ Example:
     redirectUrl: "http://google.com"
     imageUrl: "../assets/img/logo-xm-online.png"
 ```
+
+### "Help page" configuration
+
+It is possible to configure "Help page" if needed. This config provides link in navbar to the app help page or any other valid URL. Config accepts props to provide: multilang sources for help page title and markdown content, link text, link icon (from material icons set).
+
+Example:
+```yaml
+ helpConfig:
+    navLink:
+        url: "/help"
+        icon: "help"
+        text: {"en": "Help page", "ru": "Страница помощи""}
+    title: {"en": "Help page", "ru": "Страница помощи"}
+    content: { "en": "/config/api/profile/webapp/public/help-en.md", "ru": "/config/api/profile/webapp/public/help-ru.md"}
+```
