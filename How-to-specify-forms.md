@@ -11,6 +11,10 @@
 * `labelField` - selector for the name
 * `valueField` - selector for the value
 * `placeholder` - localized placeholder name via map structure
+* `link` - config object for deep link to current selected entity in applications (works only if **url** specified)
+* `link.iconName` - icon name from material icons
+* `link.iconColor` - icon color (for example #9E3B25)
+* `link.privileges` - privileges to check where there icon should be displayed or not
 
 Form playground example:
 ```json
@@ -29,9 +33,14 @@ Form playground example:
       "title":"",
       "type": "ext-select",
       "url": "/entity/api/xm-entities?typeKey=LOT.CAR&page=0&size=100&sort=id,asc",
+      "link": {
+          "iconName": "remove_red_eye",
+          "iconColor": "#9E3B25",
+          "privileges": ["CAN.SEE_APP"]
+      },
       "labelField": "name",
       "valueField": "key",
-       "placeholder": { "en": "Select car" }
+      "placeholder": { "en": "Select car" }
     }
   ]
 }
