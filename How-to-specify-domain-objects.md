@@ -461,3 +461,65 @@ types:
                 }
       dataForm: |
 ```
+
+## File location
+Default file location is `/config/tenants/{tenantName}/entity/xmentityspec.yml` where `{tenantName}` - is name of tenant like XM
+Entity specification cab be spitted by different files.
+Every file should be valid entity specification with with `<any name>.yml`, and should located in `/config/tenants/{tenantName}/entity/xmentityspec` folder.
+
+## Example
+
+For example we create three files:
+Main entity specification `/config/tenants/{tenantName}/entity/xmentityspec.yml`
+```yaml
+types:
+    - key: A
+      name: { en: "A" }
+      isApp: true
+    - key: D
+      name: { en: "D" }
+      isApp: true
+```
+
+And two additional specification:
+
+
+`/config/tenants/{tenantName}/entity/xmentityspecs/firstFile.yml`
+```yaml
+types:
+    - key: B
+      name: { en: "B" }
+      isApp: true
+    - key: C
+      name: { en: "C" }
+      isApp: true
+```
+
+`/config/tenants/{tenantName}/entity/xmentityspecs/secondFile.yml`
+```yaml
+types:
+    - key: E
+      name: { en: "E" }
+      isApp: true
+```
+
+In this case we will have in memory equivalent of next specification:
+```yaml
+types:
+    - key: A
+      name: { en: "A" }
+      isApp: true
+    - key: B
+      name: { en: "B" }
+      isApp: true
+    - key: C
+      name: { en: "C" }
+      isApp: true
+    - key: D
+      name: { en: "D" }
+      isApp: true
+    - key: E
+      name: { en: "E" }
+      isApp: true
+```
+
