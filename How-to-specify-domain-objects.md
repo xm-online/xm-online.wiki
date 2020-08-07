@@ -463,9 +463,10 @@ types:
 ```
 
 ## File location
-Default file location is `/config/tenants/{tenantName}/entity/xmentityspec.yml` where `{tenantName}` - is name of tenant like XM
-Entity specification cab be spitted by different files.
-Every file should be valid entity specification with with `<any name>.yml`, and should located in `/config/tenants/{tenantName}/entity/xmentityspec` folder.
+Default file location is `/config/tenants/{tenantName}/entity/xmentityspec.yml` where `{tenantName}` - is name of tenant like XM.
+
+Entity specification can be spitted by different files.
+Every file should be valid entity specification with name `<any name>.yml`, and should located in `/config/tenants/{tenantName}/entity/xmentityspec` folder.
 
 ## Example
 
@@ -484,7 +485,7 @@ types:
 And two additional specification:
 
 
-`/config/tenants/{tenantName}/entity/xmentityspecs/firstFile.yml`
+`/config/tenants/{tenantName}/entity/xmentityspec/firstFile.yml`
 ```yaml
 types:
     - key: B
@@ -495,7 +496,7 @@ types:
       isApp: true
 ```
 
-`/config/tenants/{tenantName}/entity/xmentityspecs/secondFile.yml`
+`/config/tenants/{tenantName}/entity/xmentityspec/secondFile.yml`
 ```yaml
 types:
     - key: E
