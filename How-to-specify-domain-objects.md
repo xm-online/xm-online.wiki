@@ -101,20 +101,6 @@ Example:
                                 }
                             }
                       }
-          - key: ACCOUNT.EXTRACT-LINKEDIN-PROFILE
-            name: { en: "Extract LinkedIn profile", ru: "Получить LinkedIn профиль" }
-            allowedStateKeys:
-                - VERIFIED
-                - ACTIVE
-            inputSpec: |
-                         {
-                             "type": "object",
-                             "title": "functionContext",
-                             "properties": {
-                                 "linkedInProfileUrl": { "type": "string", "title": "LinkedIn profile URL" },
-                             }
-                         }
-            contextDataSpec: |
 ...
 ```
 
