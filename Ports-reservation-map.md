@@ -25,7 +25,7 @@
 | 8713 | Microservice for Document Management API | [tmf-ms-document](https://github.com/xm-online/tmf-ms-document) |
 | 8714 | Microservice for Party Interaction Management API | [tmf-ms-interaction](https://github.com/xm-online/tmf-ms-interaction) |
 | 8715 | Microservice for Product Offering and Promotion Qualification API | [tmf-ms-qualification](https://github.com/xm-online/tmf-ms-qualification) |
-| 8716 | Microservice for TMForum Loyalty API Specification | [tmf-ms-loyalty](https://github.com/xm-online/tmf-ms-loyalty) |
+| 8716 | Microservice for Loyalty API Specification | [tmf-ms-loyalty](https://github.com/xm-online/tmf-ms-loyalty) |
 
 | 8500 | Consul | |
 | 9999 | User Account and Authentication server | [xm-uaa](https://github.com/xm-online/xm-uaa) |
