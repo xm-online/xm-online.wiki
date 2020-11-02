@@ -421,3 +421,12 @@ Example:
     title: {"en": "Help page", "ru": "Страница помощи"}
     content: { "en": "/config/api/profile/webapp/public/help-en.md", "ru": "/config/api/profile/webapp/public/help-ru.md"}
 ```
+
+### "Read-only" mode for configuration screens
+
+It is possible to disable active buttons for configuration screens providing `readOnlyConfig` tag in UI cpecification. When tag is true, actions (except filters, sort, pagination, etc.) in Specifications, Roles Matrix and Roles Management screens will be blocked.
+
+Example:
+```yaml
+readOnlyConfig: true
+```
