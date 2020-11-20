@@ -10,6 +10,8 @@ An entity spec is a combination of the following fields:
 * `locations`
 * `links`
 * `noData`
+* `addButtonPermission` - privilege key that will be checked for current user role for check permission to add new entity. If value given and user haven't described permission, add button in current entities list won't be shown.
+* `editButtonPermission` - like `addButtonPermission` but for edit button in entity details page.
 
 Below we will describe them in detail.
 
