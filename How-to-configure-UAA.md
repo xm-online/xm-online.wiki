@@ -102,7 +102,9 @@ social:
 
 ### Example
 ```yaml
-passwordPolicies:
+publicSettings:
+    termsOfConditionsEnabled: true      
+    passwordPolicies:
     - pattern: "(?=.*[!@#$%^&*])"
       patternMessage: {en: "Password contains at least one special character"}
     - pattern: "(?=.*[A-Z])"
