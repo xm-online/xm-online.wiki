@@ -92,3 +92,22 @@ social:
         phoneNumber: 
         langKey: locale    
 ```
+## Public Settings configuration
+
+* `publicSettings` - a container for public settings.
+  * `passwordPolicies` - password policies settings container.
+    * `pattern` - regular expression string that will be applied to password.
+    * `patternMessage` - object with translations of messages that describes policy requirements
+  * `passwordPoliciesMinimalMatchCount` - number of required password policies passed to accept password.
+
+### Example
+```yaml
+passwordPolicies:
+    - pattern: "(?=.*[!@#$%^&*])"
+      patternMessage: {en: "Password contains at least one special character"}
+    - pattern: "(?=.*[A-Z])"
+      patternMessage: {en: "The password contains at least one uppercase Latin letter"}
+    - pattern: "[0-9a-zA-Z!@#$%^&*]{6,}"
+      patternMessage: {en: "Password must be at least 6 characters long"}      
+    passwordPoliciesMinimalMatchCount: 2
+```
