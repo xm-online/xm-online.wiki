@@ -9,6 +9,7 @@ As those keys must be kept secret, you should store them in a secure way for you
 ```
 APPLICATION_KEYSTORE_FILE=/path/to/keystore.p12
 APPLICATION_KEYSTORE_PASSWORD=<password>
+APPLICATION_PRIVATE_KEY=<key body in PKCS fromat>
 ```
 
 Extract public key from keystore like:
