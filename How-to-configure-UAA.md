@@ -95,6 +95,10 @@ social:
 ## Public Settings configuration
 
 * `publicSettings` - a container for public settings.
+  * `passwordSettings` - password settings container.
+    * `minLength` - minimun password length.
+    * `maxLength` - maximun password length.
+    * `enableBackEndValidation` - defines the server side validation (true/false).
   * `passwordPolicies` - password policies settings container.
     * `pattern` - regular expression string that will be applied to password.
     * `patternMessage` - object with translations of messages that describes policy requirements
@@ -102,14 +106,17 @@ social:
 
 ### Example
 ```yaml
-publicSettings:
-    termsOfConditionsEnabled: true      
-    passwordPolicies:
-    - pattern: "(?=.*[!@#$%^&*])"
-      patternMessage: {en: "Password contains at least one special character"}
-    - pattern: "(?=.*[A-Z])"
-      patternMessage: {en: "The password contains at least one uppercase Latin letter"}
-    - pattern: "[0-9a-zA-Z!@#$%^&*]{6,}"
-      patternMessage: {en: "Password must be at least 6 characters long"}      
-    passwordPoliciesMinimalMatchCount: 2
+publicSettings:     
+      passwordSettings:
+        minLength: 8
+        maxLength: 12
+        enableBackEndValidation: true
+      passwordPolicies:
+        - pattern: ".*\\d.*"
+          patternMessage: {en: "The password must contain at least 1 digit"}
+        - pattern: ".*[!@#$%^&*%].*"
+          patternMessage: {en: "The password must contain at least 1 special character"}
+        - pattern: ".*[A-Z].*"
+          patternMessage: {en: "The password must contain at least 1 uppercase character"}
+      passwordPoliciesMinimalMatchCount: 2
 ```
