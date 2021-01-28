@@ -191,6 +191,12 @@ And at the end, next files should be removed:
 * `LogsResourceIntTest.java`
 * `LogsResource.java`
 
+If you want to use configurable logging, you can use Gradle to include `xm-commons-logging-configurable` in our project into `build.gradle` into `dependencies` section:
+
+```groovy
+    compile "com.icthh.xm.commons:xm-commons-logging-configurable:${xm_commons_version}"
+```
+
 ## Push into the Git repository
 Create a new repository project in GitLab or GitHub and then push source code into it:
 ```

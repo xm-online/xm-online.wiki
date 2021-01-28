@@ -12,6 +12,7 @@
 * [How to configure Activation transactions](https://github.com/xm-online/xm-online/wiki/How-to-configure-Activation-transactions)
 * [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
 * [How to manage scopes](https://github.com/xm-online/xm-online/wiki/How-to-manage-scopes)
+* [How to configure configurable logging](https://github.com/xm-online/xm-online/wiki/How-to-configure-configurable-logging)
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
