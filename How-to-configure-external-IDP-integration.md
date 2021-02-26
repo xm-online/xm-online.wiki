@@ -1,5 +1,6 @@
 # General overview
 
+![](https://github.com/xm-online/xm-online/blob/vkirichenko-patch-1/assets/img/XM2-feature-idp-general-flow.png)
 
 # Configuration
 
