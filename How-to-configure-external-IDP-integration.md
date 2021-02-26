@@ -35,6 +35,8 @@ idp:
       icon:
         name: in
         class: btn-linked
+        src: https://test.eu.auth0.com/icon.png
+        style: <css-styles>
       openIdConfig:
         issuer: https://test.eu.auth0.com/
         authorizationEndpoint:
