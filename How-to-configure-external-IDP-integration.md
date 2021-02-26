@@ -17,8 +17,10 @@ Also additional IDP configuration can be found in files:
 **idp-config-public.yml**
 ```yml
 idp:
-  directLogin: true 
-  features: 
+  features:
+    directLogin:
+      enabled: true 
+      defaultClientKey: TEST_IDP_CLIENT
     pkce: false
     stateful: false
     idpAccessTokenInclusion:
@@ -30,6 +32,9 @@ idp:
       name: test idp client
       clientId: <public-client-id>
       redirectUri: <webapp-ui-root>/callback/auth-complete
+      icon:
+        name: in
+        class: btn-linked
       openIdConfig:
         issuer: https://test.eu.auth0.com/
         authorizationEndpoint:
