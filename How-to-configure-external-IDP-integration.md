@@ -113,7 +113,9 @@ idp:
         - profile
         - email
 ```
-
+* `key` (**required**) - unique key of IDP client configuration
+* `clientSecret` (**required**) - IDP client secret
+* `scope` (**required**) - list of scopes that will be requested with token
 
 ## xm-webapp configuration
 
