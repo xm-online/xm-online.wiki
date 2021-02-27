@@ -60,12 +60,39 @@ idp:
 * `directLogin`
    * `enabled` - if "true" - web app login page will be skipped and IDP login page will be opened
    * `defaultClientKey` - IDP client key that will be used for authentification by default
-* `pkce` - if "true" - enable Proof Key for Code Exchange. **Not implemented in current moment**
-* `stateful` - if "true" - enable Stateful mode based on cookie. Any access\id token will no passed to web app. **Not implemented in current moment**
+* `pkce` - if "true" - enable Proof Key for Code Exchange. **Not implemented**
+* `stateful` - if "true" - enable Stateful mode based on cookie. Any access\id token will no passed to web app. **Not implemented**
 * `idpAccessTokenInclusion`
     * `enabled` - if "true" - IDP Id token will be returned in authorization response
     * `idpTokenHeader` - http header name to which IDP token should be placed
     * `xmTokenHeader` - http header name to which XM token should be placed
+
+**Section `clients`**
+
+Contains list of IDP clients
+
+* `key` (**required**) - unique key of IDP client configuration
+* `name` (**required**) - name of client configuration
+* `clientId` (**required**) - IDP client ID
+* `redirectUri` (**required**) - Callback url to which IDP should redirect after successful authentication. For XM web app should be ended with http://<tenant-domain>/callback/auth-complete
+* `icon` - configuration of client button on XM login page
+  * `name` (**required**) - button title, first latter from "name" will be used as button name if other configuration is missing
+  * `class` - css class that will be applied to icon button. Supported default values: btn-facebook, btn-linked, btn-google, btn-google-plus
+  * `style` - css styles that will be applied to icon button
+  * `src` - link to backgraound image of the button
+
+**Section `clients.openIdConfig`**
+
+Contains open id configuration of the IDP client
+
+* `issuer` (**required**) - URL of IDP which issued the token. This URL used for default claim validation.
+* `authorizationEndpoint` (**required**) 
+   * `uri` (**required**) - IDP authorization endpoint URI
+   * ??? `responseType` - Tells the authorization server which grant to execute. Possible values: code, token, id_token (**default: id_token**)
+   * `uri` (**required**) - IDP authorization endpoint URI
+
+
+
 
 ## xm-webapp configuration
 
@@ -86,3 +113,4 @@ idp:
 # Useful links
 * [RFC 7636: Proof Key for Code Exchange](https://oauth.net/2/pkce/)
 * [Authorization Code Flow with Proof Key for Code Exchange (PKCE)](https://auth0.com/docs/flows/authorization-code-flow-with-proof-key-for-code-exchange-pkce)
+* [Authorization endpoint](https://auth0.com/docs/protocols/protocol-oauth2#authorization-endpoint)
