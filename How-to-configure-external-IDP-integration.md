@@ -119,11 +119,34 @@ idp:
 
 ## xm-webapp configuration
 
+### **settings-public.yml**
+
+For enabling support of IDP feature on XM web app next configuration should be placed to settings-public.yml configuration:
+
+```yml
+idp:
+  enabled: true
+```
+
 ## xm-uaa configuration
 
 ### User mapping
 
+IDP user should be mapped to XM user. This can be done by specifying simple mapping in uaa.yml:
+
+```yml
+security:
+  idp:
+    defaultIdpClaimMapping:
+      userIdentityAttribute: email
+      userIdentityType: LOGIN.EMAIL
+      firstNameAttribute: given_name
+      lastNameAttribute: family_name
+```
+
 ### xm-uaa lep's for user mapping
+
+Extanded used mapping can be done in the next LEP's in xm-uaa microservices
 
 # IDP configuration exmaple
 
@@ -139,3 +162,4 @@ idp:
 * [Authorization endpoint](https://auth0.com/docs/protocols/protocol-oauth2#authorization-endpoint)
 * [Grant types](https://auth0.com/docs/protocols/protocol-oauth2#grant-types)
 * [Authentication and Authorization Flows](https://auth0.com/docs/flows)
+* [JSON Web Token Claims](https://auth0.com/docs/tokens/json-web-tokens/json-web-token-claims)
