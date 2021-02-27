@@ -136,6 +136,7 @@ IDP user should be mapped to XM user. This can be done by specifying simple mapp
 
 ```yml
 security:
+  defaultUserRole: ROLE_USER
   idp:
     defaultIdpClaimMapping:
       userIdentityAttribute: email
@@ -143,10 +144,36 @@ security:
       firstNameAttribute: given_name
       lastNameAttribute: family_name
 ```
+* `defaultUserRole` - default user role that will be assigned to user
+* `userIdentityAttribute` - claim name that respond for user identification
+* `userIdentityType` - XM login type
+* `firstNameAttribute` - claim name that respond for user first name
+* `lastNameAttribute` - claim name that respond for user last name
 
 ### xm-uaa LEP's for user mapping
 
-Extanded used mapping can be done in the next LEP's in xm-uaa microservices
+Extanded used mapping can be done in the next LEP's in xm-uaa microservices. All IDP related LEP's should be saved by next path: 
+
+`<teant-folder>/uaa/lep/security/idp`
+
+**MapIdpIdTokenToIdentity$$around.groovy**
+LEP can be used for additional logic of user identity extracting
+
+LEP input parameter:
+* `idpOAuth2IdToken` - class org.springframework.security.oauth2.common.OAuth2AccessToken
+
+LEP output parameter:
+* String - user identity
+
+
+**ValidateIdpIdToken$$around.groovy**
+
+
+**MapIdpIdTokenToXmUser$$around.groovy**
+
+
+**MapIdpIdTokenToRole$$around.groovy**
+
 
 # IDP configuration exmaple
 
