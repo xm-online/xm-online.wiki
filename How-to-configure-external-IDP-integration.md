@@ -89,10 +89,17 @@ Contains open id configuration of the IDP client
 * `authorizationEndpoint` (**required**) 
    * `uri` (**required**) - IDP authorization endpoint URI
    * ??? `responseType` - Tells the authorization server which grant to execute. Possible values: code, token, id_token (**default: id_token**)
-   * `uri` (**required**) - IDP authorization endpoint URI
-
-
-
+   * ??? `additionalParams` - key/value map of parameters that will be added as query parameters to authorization url
+* `tokenEndpoint` (**required**) 
+   * `uri` (**required**) - IDP endpoint URI that is used  for getting an access token or a refresh token
+   * `grantType` (**required**) - defines flows to get an access token. Possible values: authorization_code, implicit, refresh_token, client_credentials
+* `userinfoEndpoint` (**required**) 
+   * `uri` (**required**) - IDP endpoint URI that returns a user's profile
+   * `userNameAttributeName` (**required**) - name of the claim that is used as user identity
+* `endSessionEndpoint` (**required**) 
+   * `uri` (**required**) - IDP endpoint URI that is used for user session termination
+* `jwksEndpoint` (**required**) 
+   * `uri` (**required**) - IDP JWKS endpoint URI. The JSON Web Key Set (JWKS) endpoint is a read-only endpoint that contains the public keys’ information in the JWKS format. The public keys are the counterpart of private keys which is used to sign the tokens.
 
 ## xm-webapp configuration
 
@@ -114,3 +121,5 @@ Contains open id configuration of the IDP client
 * [RFC 7636: Proof Key for Code Exchange](https://oauth.net/2/pkce/)
 * [Authorization Code Flow with Proof Key for Code Exchange (PKCE)](https://auth0.com/docs/flows/authorization-code-flow-with-proof-key-for-code-exchange-pkce)
 * [Authorization endpoint](https://auth0.com/docs/protocols/protocol-oauth2#authorization-endpoint)
+* [Grant types](https://auth0.com/docs/protocols/protocol-oauth2#grant-types)
+* [Authentication and Authorization Flows](https://auth0.com/docs/flows)
