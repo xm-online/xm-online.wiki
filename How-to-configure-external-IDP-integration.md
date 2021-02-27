@@ -112,10 +112,6 @@ idp:
         - openid
         - profile
         - email
-      additionalParams: # optional list of additional query parameters that will be added to auth request
-        audience: https://dev-kre9do09.eu.auth0.com/api/v2/
-        param2: param2-value
-        param3: param3-value
 ```
 
 
