@@ -157,6 +157,7 @@ Extanded used mapping can be done in the next LEP's in xm-uaa microservices. All
 `<teant-folder>/uaa/lep/security/idp`
 
 **MapIdpIdTokenToIdentity$$around.groovy**
+
 LEP can be used for additional logic of user identity extracting
 
 LEP input parameter:
@@ -164,6 +165,22 @@ LEP input parameter:
 
 LEP output parameter:
 * String - user identity
+
+Example:
+```groovy
+import groovy.transform.Field
+import org.springframework.security.oauth2.common.OAuth2AccessToken
+import org.slf4j.LoggerFactory
+import org.slf4j.Logger
+
+@Field Logger log = LoggerFactory.getLogger(getClass())
+OAuth2AccessToken idpOAuth2IdToken = lepContext.inArgs.idpOAuth2IdToken
+
+String userIdentity = idpOAuth2IdToken.getAdditionalInformation().get('userIdentityAttribute') as String
+log.info('Extracted user identity: {}', userIdentity)
+
+return userIdentity
+```
 
 
 **ValidateIdpIdToken$$around.groovy**
