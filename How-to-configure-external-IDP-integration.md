@@ -14,7 +14,7 @@ Also additional IDP configuration can be found in files:
 
 ## IDP client configuration
 
-**idp-config-public.yml**
+### **idp-config-public.yml**
 ```yml
 idp:
   features:
@@ -100,6 +100,24 @@ Contains open id configuration of the IDP client
    * `uri` (**required**) - IDP endpoint URI that is used for user session termination
 * `jwksEndpoint` (**required**) 
    * `uri` (**required**) - IDP JWKS endpoint URI. The JSON Web Key Set (JWKS) endpoint is a read-only endpoint that contains the public keys’ information in the JWKS format. The public keys are the counterpart of private keys which is used to sign the tokens.
+
+
+### **idp-config-private.yml**
+```yml
+idp:
+  clients:
+    - key: TEST_IDP_CLIENT
+      clientSecret: <client-secret>
+      scope:
+        - openid
+        - profile
+        - email
+      additionalParams: # optional list of additional query parameters that will be added to auth request
+        audience: https://dev-kre9do09.eu.auth0.com/api/v2/
+        param2: param2-value
+        param3: param3-value
+```
+
 
 ## xm-webapp configuration
 
