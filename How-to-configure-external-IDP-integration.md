@@ -144,7 +144,7 @@ security:
       lastNameAttribute: family_name
 ```
 
-### xm-uaa lep's for user mapping
+### xm-uaa LEP's for user mapping
 
 Extanded used mapping can be done in the next LEP's in xm-uaa microservices
 
