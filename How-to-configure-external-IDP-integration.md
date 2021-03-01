@@ -74,7 +74,7 @@ Contains list of IDP clients
 * `key` (**required**) - unique key of IDP client configuration
 * `name` (**required**) - name of client configuration
 * `clientId` (**required**) - IDP client ID
-* `redirectUri` (**required**) - Callback url to which IDP should redirect after successful authentication. For XM web app should be ended with http://<tenant-domain>/callback/auth-complete
+* `redirectUri` (**required**) - Callback url to which IDP should redirect after successful authentication. For XM web app should be ended with http://tenant-domain/callback/auth-complete
 * `icon` - configuration of client button on XM login page
   * `name` (**required**) - button title, first latter from "name" will be used as button name if other configuration is missing
   * `class` - css class that will be applied to icon button. Supported default values: btn-facebook, btn-linked, btn-google, btn-google-plus
