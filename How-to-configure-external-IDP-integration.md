@@ -212,9 +212,54 @@ return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
 
 **MapIdpIdTokenToXmUser$$around.groovy**
 
+LEP can be used for additional logic of IDP ID token mapping to XM user
+
+LEP input parameter:
+* `userIdentity` - user identity
+
+LEP output parameter:
+* `user` - com.icthh.xm.uaa.domain.User - created XM user
+
+Example:
+```groovy
+import groovy.transform.Field
+import org.slf4j.LoggerFactory
+import org.slf4j.Logger
+
+@Field Logger log = LoggerFactory.getLogger(getClass())
+String userIdentity = lepContext.inArgs.userIdentity
+
+log.info("User identity:{}", userIdentity)
+
+return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
+```
 
 **MapIdpIdTokenToRole$$around.groovy**
 
+LEP can be used for additional logic of IDP ID token mapping to XM role
+
+LEP input parameter:
+* `userIdentity` - user identity
+* `idpOAuth2IdToken` - class org.springframework.security.oauth2.common.OAuth2AccessToken
+
+LEP output parameter:
+* `String` - Mapped XM user role
+
+Example:
+```groovy
+import groovy.transform.Field
+import org.springframework.security.oauth2.common.OAuth2AccessToken
+import org.slf4j.LoggerFactory
+import org.slf4j.Logger
+
+@Field Logger log = LoggerFactory.getLogger(getClass())
+String userIdentity = lepContext.inArgs.userIdentity
+OAuth2AccessToken idpOAuth2IdToken = lepContext.inArgs.idpOAuth2IdToken
+
+log.info("User identity for role mapping:{}", userIdentity)
+
+return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
+```
 
 # IDP configuration exmaple
 
