@@ -176,7 +176,8 @@ import org.slf4j.Logger
 @Field Logger log = LoggerFactory.getLogger(getClass())
 OAuth2AccessToken idpOAuth2IdToken = lepContext.inArgs.idpOAuth2IdToken
 
-String userIdentity = idpOAuth2IdToken.getAdditionalInformation().get('userIdentityAttribute') as String
+String userIdentity = idpOAuth2IdToken.getAdditionalInformation()
+                                          .get('userIdentityAttribute') as String
 log.info('Extracted user identity: {}', userIdentity)
 
 return userIdentity
