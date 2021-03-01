@@ -1,7 +1,7 @@
 # General overview
 General IDP flow described in next diagram:
 
-![](https://github.com/xm-online/xm-online/blob/vkirichenko-patch-1/assets/img/XM2-feature-idp-general-flow   !.png)
+![](https://github.com/xm-online/xm-online/blob/vkirichenko-patch-1/assets/img/XM2-feature-idp-general-flow.png)
 
 # Configuration
 Main IDP configuration files should be placed in the following path::
@@ -192,7 +192,7 @@ LEP input parameter:
 * `idpOAuth2IdToken` - class org.springframework.security.oauth2.common.OAuth2AccessToken
 
 LEP output parameter:
-Exception in case of validation error
+* Exception in case of validation error
 
 Example:
 ```groovy
