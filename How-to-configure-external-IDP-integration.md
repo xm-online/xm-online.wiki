@@ -152,7 +152,7 @@ security:
 
 ### xm-uaa LEP's for user mapping
 
-Extanded used mapping can be done in the next LEP's in xm-uaa microservices. All IDP related LEP's should be saved by next path: 
+Extanded user mapping can be done in the next LEP's in xm-uaa microservices. All IDP related LEP's should be saved by next path: 
 
 `<teant-folder>/uaa/lep/security/idp`
 
@@ -184,6 +184,30 @@ return userIdentity
 
 
 **ValidateIdpIdToken$$around.groovy**
+
+LEP can be used for additional logic of IDP ID token validtion
+
+LEP input parameter:
+* `idpOAuth2IdToken` - class org.springframework.security.oauth2.common.OAuth2AccessToken
+
+LEP output parameter:
+Exception in case of validation error
+
+Example:
+```groovy
+import groovy.transform.Field
+import org.springframework.security.oauth2.common.OAuth2AccessToken
+import org.slf4j.LoggerFactory
+import org.slf4j.Logger
+
+@Field Logger log = LoggerFactory.getLogger(getClass())
+OAuth2AccessToken idpOAuth2IdToken = lepContext.inArgs.idpOAuth2IdToken
+
+log.info('Additional logic for ID token validation user identity')
+
+return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
+
+```
 
 
 **MapIdpIdTokenToXmUser$$around.groovy**
