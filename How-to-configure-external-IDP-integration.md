@@ -88,8 +88,6 @@ Contains open id configuration of the IDP client
 * `issuer` (**required**) - URL of IDP which issued the token. This URL used for default claim validation.
 * `authorizationEndpoint` (**required**) 
    * `uri` (**required**) - IDP authorization endpoint URI
-   * ??? `responseType` - Tells the authorization server which grant to execute. Possible values: code, token, id_token (**default: id_token**)
-   * ??? `additionalParams` - key/value map of parameters that will be added as query parameters to authorization url
 * `tokenEndpoint` (**required**) 
    * `uri` (**required**) - IDP endpoint URI that is used  for getting an access token or a refresh token
    * `grantType` (**required**) - defines flows to get an access token. Possible values: authorization_code, implicit, refresh_token, client_credentials
