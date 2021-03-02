@@ -1,10 +1,10 @@
 # General overview
-General IDP flow described in next diagram:
+General IDP flow described in the next diagram:
 
 ![](https://github.com/xm-online/xm-online/blob/vkirichenko-patch-1/assets/img/XM2-feature-idp-general-flow.png)
 
 # Configuration
-Main IDP configuration files should be placed in the following path::
+Main IDP configuration files should be placed in the following path:
 * {tenant-root-folder}/idp-config-private.yml
 * {tenant-root-folder}/webapp/public/idp-config-public.yml
 
@@ -61,11 +61,11 @@ idp:
    * `enabled` - if "true" - web app login page will be skipped and IDP login page will be opened
    * `defaultClientKey` - IDP client key that will be used for authentification by default
 * `pkce` - if "true" - enable Proof Key for Code Exchange. **Not implemented**
-* `stateful` - if "true" - enable Stateful mode based on cookie. Any access\id token will no passed to web app. **Not implemented**
+* `stateful` - if "true" - enable Stateful mode based on cookie. No access/id tokens are passed to web app. **Not implemented**
 * `idpAccessTokenInclusion`
     * `enabled` - if "true" - IDP Id token will be returned in authorization response
-    * `idpTokenHeader` - http header name to which IDP token should be placed
-    * `xmTokenHeader` - http header name to which XM token should be placed
+    * `idpTokenHeader` - the http header name to which IDP token should be placed into
+    * `xmTokenHeader` - the http header name to which XM token should be placed into
 
 **Section `clients`**
 
@@ -74,10 +74,10 @@ Contains list of IDP clients
 * `key` (**required**) - unique key of IDP client configuration
 * `name` (**required**) - name of client configuration
 * `clientId` (**required**) - IDP client ID
-* `redirectUri` (**required**) - Callback url to which IDP should redirect after successful authentication. For XM web app should be ended with http://tenant-domain/callback/auth-complete
+* `redirectUri` (**required**) - Callback url  which IDP should be redirected to after the successful authentication. For XM web app should be ended with http://tenant-domain/callback/auth-complete
 * `icon` - configuration of client button on XM login page
-  * `name` (**required**) - button title, first latter from "name" will be used as button name if other configuration is missing
-  * `class` - css class that will be applied to icon button. Supported default values: btn-facebook, btn-linked, btn-google, btn-google-plus
+  * `name` (**required**) - button title, first letter from "name" will be used as button name if other configuration is missing
+  * `class` - css class that will be applied to icon button. Supports default values: btn-facebook, btn-linked, btn-google, btn-google-plus
   * `style` - css styles that will be applied to icon button
   * `src` - link to backgraound image of the button
 
@@ -85,7 +85,7 @@ Contains list of IDP clients
 
 Contains open id configuration of the IDP client
 
-* `issuer` (**required**) - URL of IDP which issued the token. This URL used for default claim validation.
+* `issuer` (**required**) - URL of IDP which issues the token. This URL is used for default claim validation.
 * `authorizationEndpoint` (**required**) 
    * `uri` (**required**) - IDP authorization endpoint URI
 * `tokenEndpoint` (**required**) 
@@ -97,7 +97,7 @@ Contains open id configuration of the IDP client
 * `endSessionEndpoint` (**required**) 
    * `uri` (**required**) - IDP endpoint URI that is used for user session termination
 * `jwksEndpoint` (**required**) 
-   * `uri` (**required**) - IDP JWKS endpoint URI. The JSON Web Key Set (JWKS) endpoint is a read-only endpoint that contains the public keys’ information in the JWKS format. The public keys are the counterpart of private keys which is used to sign the tokens.
+   * `uri` (**required**) - IDP JWKS endpoint URI. The JSON Web Key Set (JWKS) endpoint is a read-only endpoint that contains the public keys’ information in the JWKS format. The public keys are the counterpart of private keys which are used to sign the tokens.
 
 
 ### **idp-config-private.yml**
@@ -143,14 +143,14 @@ security:
       lastNameAttribute: family_name
 ```
 * `defaultUserRole` - default user role that will be assigned to user
-* `userIdentityAttribute` - claim name that respond for user identification
+* `userIdentityAttribute` - claim name that respose for user identification
 * `userIdentityType` - XM login type
 * `firstNameAttribute` - claim name that respond for user first name
 * `lastNameAttribute` - claim name that respond for user last name
 
 ### xm-uaa LEP's for user mapping
 
-Extanded user mapping can be done in the next LEP's in xm-uaa microservices. All IDP related LEP's should be saved by next path: 
+Extanded user mapping can be done in the next LEP's in xm-uaa microservice. All IDP related LEP's should be saved with the next path: 
 
 `<teant-folder>/uaa/lep/security/idp`
 
