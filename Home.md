@@ -13,6 +13,7 @@
 * [How to create new tenant](https://github.com/xm-online/xm-online/wiki/How-to-create-new-tenant)
 * [How to manage scopes](https://github.com/xm-online/xm-online/wiki/How-to-manage-scopes)
 * [How to configure configurable logging](https://github.com/xm-online/xm-online/wiki/How-to-configure-configurable-logging)
+* [How to configure external IDP integration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration)
 
 ## Deep configuration
 * [Tenant configuration folder](https://github.com/xm-online/xm-online/wiki/Tenant-configuration-folder)
@@ -27,6 +28,7 @@
 * [Securing JWT](https://github.com/xm-online/xm-online/wiki/Securing-JWT)
 * [Dynamic permissions](https://github.com/xm-online/xm-online/wiki/Dynamic-permissions)
 * [Dynamic kafka consumers](https://github.com/xm-online/xm-online/wiki/Dynamic-kafka-consumers)
+
 ## Development and Contribution
 * [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
 * [Playbook for Back-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Back-end-developers)
