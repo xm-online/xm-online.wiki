@@ -283,11 +283,7 @@ TODO
 
 ## Keycloak
 
-TODO
-
-## Google OAuth 2.0 
-
-Example ipd-public-config.yml:
+Keyloack client configuration example:
 ``` yaml
   key: Keyloack
   name: Keyloack idp
@@ -309,6 +305,9 @@ Example ipd-public-config.yml:
      jwksEndpoint:
           uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/certs
 ```
+## Google OAuth 2.0 
+TODO
+
 
 
 # Useful links
