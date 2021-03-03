@@ -283,7 +283,7 @@ TODO
 
 ## Keycloak
 
-Keyloack client configuration example:
+Keyloack client public configuration example:
 ``` yaml
   key: Keyloack
   name: Keyloack idp
@@ -304,6 +304,15 @@ Keyloack client configuration example:
           uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/logout
      jwksEndpoint:
           uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/certs
+```
+Keyloack client private configuration example:
+``` yaml
+key: Keyloack
+clientSecret: 7ba30cac-ed30-43e2-817d-c2509da9d0f0
+scope:
+  - openid
+  - profile
+  - email
 ```
 ## Google OAuth 2.0 
 TODO
