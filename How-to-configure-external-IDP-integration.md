@@ -1,3 +1,19 @@
+#Content
+
+* [General overview](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#general-overview)
+* [Configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#configuration)
+    * [IDP client configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-client-configuration)
+         * [idp-config-public.yml](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-config-publicyml)
+         * [idp-config-private.yml](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-config-privateyml)
+    * [xm-webapp configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-webapp-configuration)
+    * [xm-uaa configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-uaa-configuration)
+* [IDP configuration exmaple](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-configuration-exmaple)
+    * [Auth0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#auth0)
+    * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
+    * [IDP client configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
+    * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-client-configuration)
+* [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
+
 # General overview
 General IDP flow described in the next diagram:
 
