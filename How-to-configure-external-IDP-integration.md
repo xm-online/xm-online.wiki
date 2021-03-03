@@ -290,20 +290,20 @@ name: Keyloack idp
 clientId: KeycloackRealm-realm
 redirectUri: http://localhost:4200
 openIdConfig:
-   issuer: http://localhost:9090/auth/realms/master
-   authorizationEndpoint:
-        uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/auth
-        responseType: code # code, token
-   tokenEndpoint:
-        uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/token
-        grantType: authorization_code
-   userinfoEndpoint:
-        uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/userinfo
-        userNameAttributeName: email
-   endSessionEndpoint:
-        uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/logout
-   jwksEndpoint:
-        uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/certs
+  issuer: http://localhost:9090/auth/realms/master
+  authorizationEndpoint:
+    uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/auth
+    responseType: code # code, token
+  tokenEndpoint:
+    uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/token
+    grantType: authorization_code
+  userinfoEndpoint:
+    uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/userinfo
+    userNameAttributeName: email
+  endSessionEndpoint:
+    uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/logout
+  jwksEndpoint:
+    uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/certs
 ```
 Keyloack client private configuration example:
 ``` yaml
