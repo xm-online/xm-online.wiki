@@ -10,8 +10,7 @@
 * [IDP configuration exmaple](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-configuration-exmaple)
     * [Auth0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#auth0)
     * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
-    * [IDP client configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
-    * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-client-configuration)
+    * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
 * [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
 
 # General overview
