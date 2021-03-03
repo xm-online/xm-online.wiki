@@ -297,7 +297,7 @@ Example ipd-public-config.yml:
      issuer: http://localhost:9090/auth/realms/master
      authorizationEndpoint:
           uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/auth
-	  responseType: code # code, token
+          responseType: code # code, token
      tokenEndpoint:
           uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/token
           grantType: authorization_code
