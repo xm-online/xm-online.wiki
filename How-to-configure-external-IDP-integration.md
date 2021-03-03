@@ -371,6 +371,12 @@ openIdConfig:
 ```
 Google client private configuration example:
 ``` yaml
+key: Goole
+clientSecret: 7basd0cac-easdd30-43e2-1238d-c25sf0da9d0f0
+scope:
+  - openid
+  - profile
+  - email
 ```
 
 
