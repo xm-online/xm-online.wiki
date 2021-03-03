@@ -7,7 +7,7 @@
          * [idp-config-private.yml](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-config-privateyml)
     * [xm-webapp configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-webapp-configuration)
     * [xm-uaa configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-uaa-configuration)
-* [IDP configuration exmaple](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-configuration-exmaple)
+* [IDP configuration example](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-configuration-example)
     * [Auth0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#auth0)
     * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
     * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
@@ -275,7 +275,7 @@ log.info("User identity for role mapping:{}", userIdentity)
 return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
 ```
 
-# IDP configuration exmaple
+# IDP configuration example
 
 ## Auth0
 
@@ -347,7 +347,31 @@ scope:
 ```
 ## Google OAuth 2.0 
 TODO
-
+Google client public configuration example:
+``` yaml
+key: Google
+name: Google idp
+clientId: 59453594498-11jv8ih9v85jkim5ed2m1256qd31mc7q.apps.googleusercontent.com
+redirectUri: http://localhost:4200/callback/auth-complete
+openIdConfig:
+  issuer: https://accounts.google.com
+  authorizationEndpoint:
+    uri: https://accounts.google.com/o/oauth2/auth
+    responseType: code # code, token
+  tokenEndpoint:
+    uri: https://oauth2.googleapis.com/token
+    grantType: authorization_code
+  userinfoEndpoint:
+    uri: https://accounts.google.com/o/oauth2/auth/userinfo
+    userNameAttributeName: email
+  endSessionEndpoint:
+    uri: https://accounts.google.com/logout
+  jwksEndpoint:
+    uri: https://www.googleapis.com/oauth2/v3/certs
+```
+Google client private configuration example:
+``` yaml
+```
 
 
 # Useful links
