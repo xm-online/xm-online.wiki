@@ -287,7 +287,36 @@ TODO
 
 ## Google OAuth 2.0 
 
-TODO
+Example ipd-public-config.yml:
+``` yaml
+key: Keyloack
+name: Keyloack idp
+clientId: KeycloackRealm-realm
+redirectUri: http://localhost:4200
+features: # option features that can be enabled
+pkce: false
+stateful: false
+idpAccessTokenInclusion:
+  enabled: true
+  idpTokenHeader: Authorization
+  xmTokenHeader: X-Authorization
+openIdConfig:
+issuer: http://localhost:9090/auth/realms/master
+authorizationEndpoint:
+  uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/auth
+  responseType: code # code, token
+tokenEndpoint:
+  uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/token
+  grantType: authorization_code
+userinfoEndpoint:
+  uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/userinfo
+  userNameAttributeName: email
+endSessionEndpoint:
+  uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/logout
+jwksEndpoint:
+  uri: http://localhost:9090/auth/realms/master/protocol/openid-connect/certs
+```
+
 
 # Useful links
 * [RFC 7636: Proof Key for Code Exchange](https://oauth.net/2/pkce/)
