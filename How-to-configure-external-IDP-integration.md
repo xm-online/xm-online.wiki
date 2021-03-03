@@ -279,7 +279,38 @@ return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
 
 ## Auth0
 
-TODO
+Auth0 client public configuration example:
+``` yaml
+key: Auth0
+name: Auth0 idp
+clientId: I4h5vnAEDwXAnkpun2b9mq3bywHsp71w
+redirectUri: http://localhost:4200/callback/auth-complete
+openIdConfig:
+  issuer: https://unit-test.eu.auth0.com/
+  authorizationEndpoint:
+    uri: https://unit-test.eu.auth0.com/authorize
+    responseType: code # code, token
+  tokenEndpoint:
+    uri: https://unit-test.eu.auth0.com/oauth/token
+    grantType: authorization_code
+  userinfoEndpoint:
+    uri: https://unit-test.eu.auth0.com/userinfo
+    userNameAttributeName: email
+  endSessionEndpoint:
+    uri: https://unit-test.eu.auth0.com/logout
+  jwksEndpoint:
+    uri: https://unit-test.eu.auth0.com/.well-known/jwks.json
+```
+
+Auth0 client private configuration example:
+``` yaml
+key: Auth0
+clientSecret: ie-nbK0HpXH1eja5zxn14gINYg8IF_G0jXjJL0xL85awQeLxbCQnR_yaUX-T4WOX
+scope:
+  - openid
+  - profile
+  - email
+```
 
 ## Keycloak
 
@@ -288,7 +319,7 @@ Keyloack client public configuration example:
 key: Keyloack
 name: Keyloack idp
 clientId: KeycloackRealm-realm
-redirectUri: http://localhost:4200
+redirectUri: http://localhost:4200/callback/auth-complete
 openIdConfig:
   issuer: http://localhost:9090/auth/realms/master
   authorizationEndpoint:
