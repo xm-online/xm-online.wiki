@@ -1,4 +1,4 @@
-#Content
+# Content
 
 * [General overview](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#general-overview)
 * [Configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#configuration)
