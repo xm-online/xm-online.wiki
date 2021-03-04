@@ -363,9 +363,9 @@ scope:
 ## Google OAuth 2.0 
 
 To configure test env in Google OAuth2:
-1.Create a project in https://console.developers.google.com/
-2.
-2.1 OAuth consent screen creation error: https://stackoverflow.com/questions/63948396/issue-when-trying-to-register-an-app-for-consent-screen-in-google-oauth
+1. Create a project in https://console.developers.google.com/
+2. 
+2.1 OAuth consent screen creation error: https://stackoverflow.com/questions/63948396/issue-when-trying-to-register-an-app-for-consent-screen-in-google-oauth.
 2.2 Create project using https://console.firebase.google.com/ and use project name from step 1.
 2.3 https://console.firebase.google.com/ > select Cog > Project Settings > General tab > Support Email.
 Add some email. It would be needed in Google OAuth2 OAuth consent screen instantiation process (can be found in link like that https://console.developers.google.com/apis/credentials/consent?project=autonomous-yeti-303810).
