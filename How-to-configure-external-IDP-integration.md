@@ -315,16 +315,14 @@ more details see in https://auth0.com/docs/flows#authorization-code-flow
 
 ## Keycloak
 
-Keycloak configuration steps for local development:
-Keycloack configuration steps with Docker:
+Keycloak configuration steps for local development with Docker:
 
 docker run -p 127.0.0.1:9090:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=admin quay.io/keycloak/keycloak:12.0.2
 where 9090 - localhost port, 8080 - keycloack default listening port.
 
 Creds for login:
-
-login: admin
-password: admin
+- login: admin
+- password: admin
 2. https://www.baeldung.com/postman-keycloak-endpoints
 User creation: see paragraphs 3.2 - 3.4
 3. Keycloack client configuration for Authorization code flow: https://www.appsdeveloperblog.com/keycloak-authorization-code-grant-example/#:~:text=You%20create%20OAuth%20clients%20in,response_type%20(OAuth%20Response%20Type).&text=The%20authorization%20server%20includes%20this,agent%20back%20to%20the%20client.
