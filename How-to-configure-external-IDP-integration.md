@@ -311,8 +311,25 @@ scope:
   - profile
   - email
 ```
+more details see in https://auth0.com/docs/flows#authorization-code-flow
 
 ## Keycloak
+
+Keycloak configuration steps for local development:
+Keycloack configuration steps with Docker:
+
+docker run -p 127.0.0.1:9090:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=admin quay.io/keycloak/keycloak:12.0.2
+where 9090 - localhost port, 8080 - keycloack default listening port.
+
+Creds for login:
+
+login: admin
+password: admin
+2. https://www.baeldung.com/postman-keycloak-endpoints
+User creation: see paragraphs 3.2 - 3.4
+3. Keycloack client configuration for Authorization code flow: https://www.appsdeveloperblog.com/keycloak-authorization-code-grant-example/#:~:text=You%20create%20OAuth%20clients%20in,response_type%20(OAuth%20Response%20Type).&text=The%20authorization%20server%20includes%20this,agent%20back%20to%20the%20client.
+
+Important: keycloack client userInfo endpoint response shouldn't be signed.
 
 Keyloack client public configuration example:
 ``` yaml
@@ -346,12 +363,30 @@ scope:
   - email
 ```
 ## Google OAuth 2.0 
-TODO
+
+To configure test env in Google OAuth2:
+1.Create a project in https://console.developers.google.com/
+2.
+2.1 OAuth consent screen creation error: https://stackoverflow.com/questions/63948396/issue-when-trying-to-register-an-app-for-consent-screen-in-google-oauth
+2.2 Create project using https://console.firebase.google.com/ and use project name from step 1.
+2.3 https://console.firebase.google.com/ > select Cog > Project Settings > General tab > Support Email.
+Add some email. It would be needed in Google OAuth2 OAuth consent screen instantiation process (can be found in link like that https://console.developers.google.com/apis/credentials/consent?project=autonomous-yeti-303810).
+
+After steps  1 and 2  will be executed mandatory for testing Google Service Account, Web-client, will be automatically created.
+
+Necessary client credentials could be found in "Project name" -> Credentials -> OAuth 2.0 Client IDs section.
+
+Useful links:
+https://accounts.google.com/.well-known/openid-configuration
+https://jingsblog.com/2018/12/03/connect-your-jupyter-notebook-to-google-spread-sheet/
+https://accounts.google.com/.well-known/openid-configuration
+
+
 Google client public configuration example:
 ``` yaml
 key: Google
 name: Google idp
-clientId: 59453594498-11jv8ih9v85jkim5ed2m1256qd31mc7q.apps.googleusercontent.com
+clientId: 59453594498-11jv8ih9v85jkim8ed2m1256qd31mc7q.apps.googleusercontent.com
 redirectUri: http://localhost:4200/callback/auth-complete
 openIdConfig:
   issuer: https://accounts.google.com
