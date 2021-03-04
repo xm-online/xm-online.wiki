@@ -374,9 +374,9 @@ After the steps above will be executed mandatory for testing Google Service Acco
 Necessary client credentials could be found in "Project name" -> Credentials -> OAuth 2.0 Client IDs section.
 
 Useful links:
-https://accounts.google.com/.well-known/openid-configuration
-https://jingsblog.com/2018/12/03/connect-your-jupyter-notebook-to-google-spread-sheet/
-https://accounts.google.com/.well-known/openid-configuration
+* https://accounts.google.com/.well-known/openid-configuration
+* https://jingsblog.com/2018/12/03/connect-your-jupyter-notebook-to-google-spread-sheet/
+* https://accounts.google.com/.well-known/openid-configuration
 
 
 Google client public configuration example:
