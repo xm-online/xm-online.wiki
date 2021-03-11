@@ -479,7 +479,8 @@ Where:
 
 ### 4. Known issues with self signed certificates and browser access to local development host
 
-**Chrome and NET::ERR_CERT_AUTHORITY_INVALID**
+
+4.1 **Chrome and NET::ERR_CERT_AUTHORITY_INVALID**
 
 ... The local.xm.dev.com website uses the HSTS mechanism ...
 
