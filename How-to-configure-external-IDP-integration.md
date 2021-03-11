@@ -417,11 +417,16 @@ XM WEB-APP local development with subdomains
 
 ![](https://github.com/xm-online/xm-online/blob/master/assets/img/XM_FE_localdev_with_subdomain_v0.2.png)
 
-1. Setup local sub domain
+### 1. Setup local sub domain
+
 Add record to /etc/hosts
 ``` 
 127.0.0.1       local.xm.dev.com
 ```
+
+2. Run haproxy docker
+
+TBD
 
 # Useful links
 * [RFC 7636: Proof Key for Code Exchange](https://oauth.net/2/pkce/)
