@@ -456,7 +456,7 @@ Where **target** - host of XM backend
 
 ### 4. Create environment.idp.ts file
 
-Create file **environment.idp.ts** by following path: **xm-webapp/src/environments**
+Create file **environment.idp.ts** by the following path: **xm-webapp/src/environments**
 ```js 
 import * as npmPackage from '.././../package.json';
 import { IEnvironment } from './models';
