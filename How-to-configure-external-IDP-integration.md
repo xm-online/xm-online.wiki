@@ -424,9 +424,65 @@ Add record to /etc/hosts
 127.0.0.1       local.xm.dev.com
 ```
 
-2. Run haproxy docker
+### 2. Run haproxy docker
 
 TBD
+
+### 3. Create local.proxy.conf.js file
+
+Create file local.proxy.conf.js in the root of xm-webapp folder
+```js 
+const PROXY_CONFIG = [
+    {
+        context: ['/xm-api', '/oauth2'],
+        pathRewrite: {
+            ['^/xm-api']: '',
+        },
+        target: "https://xm.dev.com",
+        secure: false,
+        changeOrigin: true,
+        logLevel: "debug",
+        followRedirects: false,
+        bypass: (req, res, proxyOptions) => {
+            req.headers.Host = req.hostname
+        }
+    },
+];
+
+module.exports = PROXY_CONFIG;
+```
+
+Where **target** - host of XM backend
+
+### 4. Create environment.idp.ts file
+
+Create file **environment.idp.ts** by following path: **xm-webapp/src/environments**
+```js 
+import * as npmPackage from '.././../package.json';
+import { IEnvironment } from './models';
+
+export const environment: IEnvironment = {
+    environment: 'idp',
+    notFoundUrl: '/accessdenied',
+    serverApiUrl: '/xm-api',
+    version: npmPackage.version,
+    release: npmPackage.release,
+    production: false,
+    idpClientKey: 'DEV_IDP_XM_UI',
+    idpServerApiUrl: 'https://local.xm.dev.com',
+};
+
+```
+Where:
+* **idpClientKey** - client key that will be used for development (TBD do we realy need this)
+* **idpServerApiUrl** - local development host
+
+### 4. Known issues with self signed certificates and browser access to local development host
+
+TBD
+
+
+
 
 # Useful links
 * [RFC 7636: Proof Key for Code Exchange](https://oauth.net/2/pkce/)
