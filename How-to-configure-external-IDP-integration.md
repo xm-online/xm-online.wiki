@@ -479,7 +479,14 @@ Where:
 
 ### 4. Known issues with self signed certificates and browser access to local development host
 
-TBD
+**Chrome and NET::ERR_CERT_AUTHORITY_INVALID**
+
+... The local.xm.dev.com website uses the HSTS mechanism ...
+
+How to fix:
+* Opne in chrome next page: **chrome://net-internals/#hsts**
+* Scroll down to "**Delete domain security**" policies section and delete domain: xm.dev.com (without "**local**" sub domain)
+* Reload https://local.xm.dev.com page and click Details -> Proceed
 
 
 
