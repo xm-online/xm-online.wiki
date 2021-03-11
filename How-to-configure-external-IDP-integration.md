@@ -12,6 +12,7 @@
     * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
     * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
 * [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
+* [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
 
 # General overview
 General IDP flow described in the next diagram:
@@ -410,6 +411,8 @@ scope:
   - profile
   - email
 ```
+
+# How to setup local xm-webapp with IDP support
 
 
 # Useful links
