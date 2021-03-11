@@ -11,7 +11,7 @@
     * [Auth0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#auth0)
     * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
     * [Google OAuth 2.0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#google-oauth-20)
-* [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
+* [How to setup local xm-webapp with IDP support](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#how-to-setup-local-xm-webapp-with-idp-support)
 * [Useful links](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#useful-links)
 
 # General overview
