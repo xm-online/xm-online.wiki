@@ -490,6 +490,18 @@ How to fix:
 * Reload https://local.xm.dev.com page and click Details -> Proceed
 
 
+4.2 **Chrome and some request that was blocked as insecure**
+
+How to fix:
+* Open site settings: To the left of the web address, click the icon you see: Lock , Info , or Dangerous. Click Site settings.
+* Change a permission setting: **Incecure content: Allow**
+
+### 5. Run web-app with idp-dev profile
+
+```
+npm run dev-idp
+```
+
 
 
 # Useful links
