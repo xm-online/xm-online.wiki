@@ -426,7 +426,11 @@ Add record to /etc/hosts
 
 ### 2. Run haproxy docker
 
-TBD
+```
+git clone https://gitlab.jbs.com.ua/jbs/haproxy.git
+docker build -t gcr.jbs.com.ua/jbs/haproxy .
+docker run -ti --net host --rm gcr.jbs.com.ua/jbs/haproxy 
+```
 
 ### 3. Create local.proxy.conf.js file
 
