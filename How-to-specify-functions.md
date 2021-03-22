@@ -119,7 +119,7 @@ Configuration example:
 ## Function input validation
 You can validate function input by json schema.
 To apply this validation you should specify inputSpec of function and enable validateFunctionInput.
-Example^
+Example:
 ```
       functions:
         - key: MY-FUNCTION
