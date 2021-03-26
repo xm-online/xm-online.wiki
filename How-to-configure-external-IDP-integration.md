@@ -478,7 +478,7 @@ export const environment: IEnvironment = {
 
 ```
 Where:
-* **idpClientKey** - client key that will be used for development (TBD do we realy need this)
+* **idpClientKey** - client key that will be used for development 
 * **idpServerApiUrl** - local development host
 
 ### 4. Known issues with self signed certificates and browser access to local development host
