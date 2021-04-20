@@ -1,5 +1,26 @@
 # How to manage dashboards
 ## Dashboards
+### Dashboard storage configuration
+To enable storage configuration you need to override environment for property application.storage.store-configuration-enabled:
+```
+APPLICATION_STORAGE_STORE_CONFIGURATION_ENABLED=true
+```
+and create configuration file for xm-ms-dashboard according to name pattern:
+```
+/config/tenants/{tenantName}/dashboard/dashboardspec.yml
+```
+The dashboard storage configuration file starts with the `---` and then contains configuration elements:
+
+```yaml
+---
+dashboardStoreType: MSCONFG
+```
+* `dashboardStoreType` - dashboard storage type. Possible values:
+  * `MSCONFG` - store dashboards in the ms-config-repository
+  * `RDBMS` - store dashboards in the relational database
+
+You can change the type of dashboards storage by changing it in the configuration file.
+
 ### Adding new dashboards
 To create a new dashboard:
 `POST http://localhost:4200/dashboard/api/dashboards/` with JSON in the body.
