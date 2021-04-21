@@ -5,7 +5,7 @@ To enable storage configuration you need to override environment for property ap
 ```
 APPLICATION_STORAGE_STORE_CONFIGURATION_ENABLED=true
 ```
-and create configuration file for xm-ms-dashboard according to name pattern:
+and create configuration file (**IN ALL TENANTS**) for xm-ms-dashboard according to name pattern:
 ```
 /config/tenants/{tenantName}/dashboard/dashboardspec.yml
 ```
