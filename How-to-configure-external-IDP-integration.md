@@ -151,6 +151,7 @@ IDP user should be mapped to XM user. This can be done by specifying simple mapp
 ```yml
 security:
   defaultUserRole: ROLE_USER
+  defaultClientSecret: ******
   idp:
     defaultIdpClaimMapping:
       userIdentityAttribute: email
@@ -163,6 +164,9 @@ security:
 * `userIdentityType` - XM login type
 * `firstNameAttribute` - claim name that respond for user first name
 * `lastNameAttribute` - claim name that respond for user last name
+
+**!!!Attention!!!**
+defaultClientSecret - should be defined
 
 ### xm-uaa LEP's for user mapping
 
