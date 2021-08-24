@@ -7,6 +7,7 @@
          * [idp-config-private.yml](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-config-privateyml)
     * [xm-webapp configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-webapp-configuration)
     * [xm-uaa configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#xm-uaa-configuration)
+    * [nginx configuration](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#nginx-configuration)
 * [IDP configuration example](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#idp-configuration-example)
     * [Auth0](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#auth0)
     * [Keycloak](https://github.com/xm-online/xm-online/wiki/How-to-configure-external-IDP-integration#keycloak)
@@ -279,6 +280,24 @@ log.info("User identity for role mapping:{}", userIdentity)
 
 return lepContext.lep.proceed(lepContext.lep.getMethodArgValues())
 ```
+
+
+## Nginx configuration
+
+Add next pathes to nginx configuration:
+
+```
+- path: /oauth2/authorization
+  backend:
+    serviceName: gate-app
+    servicePort: 8080
+
+- path: /login/oauth2
+  backend:
+    serviceName: gate-app
+    servicePort: 8080
+```
+
 
 # IDP configuration example
 
