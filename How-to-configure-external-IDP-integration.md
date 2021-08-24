@@ -169,6 +169,9 @@ security:
 **!!!Attention!!!**
 defaultClientSecret - should be defined
 
+
+Also default client **internal** should be created with role ROLE_ANONYMOUS (with permission that allow new user registration)
+
 ### xm-uaa LEP's for user mapping
 
 Extanded user mapping can be done in the next LEP's in xm-uaa microservice. All IDP related LEP's should be saved with the next path: 
