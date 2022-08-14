@@ -20,7 +20,7 @@ API `/api/profile/webapp/settings-private.yml`, `/api/profile/webapp/settings-pu
 
 ## Two ways to specify default value of env variable.
 
-1. Provided by StrSubstitutor bash syntax `:-`. Using `${environment.undefined_variable:-default value}`
+1. Provided by StrSubstitutor bash syntax `:-`. Using `${environment.undefined_variable:-defaultValue}`
  [details](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/text/StrSubstitutor.html)
 
 2.Put default value of environment variable to `/config/tenants/{tenantName}/tenant-profile.yml`.
