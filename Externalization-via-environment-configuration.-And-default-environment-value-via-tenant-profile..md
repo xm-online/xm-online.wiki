@@ -12,7 +12,7 @@ application:
 3. Api on ms-config `/api/private/config_map` will return value after env variable substitution.
 That's mean microservice on refresh will receive configs and leps with substituted value.
 
-4 API `/api/config/**` and `/api/profile/**` return original value without substitution.
+4. API `/api/config/**` and `/api/profile/**` return original value without substitution.
 
 5. UI externalization
 API `/api/profile/webapp/settings-private.yml`, `/api/profile/webapp/settings-public.yml` and `/api/profile/webapp/public/**` by default return original value, but can return processed value. To request processed value you need to add to `?processed=true` to query params.
@@ -23,7 +23,7 @@ API `/api/profile/webapp/settings-private.yml`, `/api/profile/webapp/settings-pu
 1. Provided by StrSubstitutor bash syntax `:-`. Using `${environment.undefined_variable:-defaultValue}`
  [details](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/text/StrSubstitutor.html)
 
-2.Put default value of environment variable to `/config/tenants/{tenantName}/tenant-profile.yml`.
+2. Put default value of environment variable to `/config/tenants/{tenantName}/tenant-profile.yml`.
 
 Example:
 ```
@@ -36,4 +36,26 @@ Variable can be overrided by environment variable with same name (in this case i
 
 ### Examples of externalization
 
+Origin:
+```
+Some text,
+and in this text ${variable}
+but substituted will be only ${environment.variable}
+because that started with environment.
+${environment.variableThatNotDefined}
+${environment.variableThatNotDefinedWithDefault:-DEFAULT_VALUE}
+${environment.variableThatDefined}
+${environment.variableFromFile}
+```
 
+Processed:
+```
+Some text,
+and in this text ${variable}
+but substituted will be only ENV_VALUE
+because that started with environment.
+${environment.variableThatNotDefined}
+DEFAULT_VALUE
+ENV_DEF_VALUE
+VALUE_FROM_FILE
+```
