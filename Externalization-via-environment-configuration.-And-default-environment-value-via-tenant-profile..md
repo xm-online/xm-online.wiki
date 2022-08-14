@@ -48,6 +48,12 @@ ${environment.variableThatDefined}
 ${environment.variableFromFile}
 ```
 
+System envs: 
+```
+SET variableThatDefined=ENV_DEF_VALUE
+SET variable=ENV_VALUE
+```
+
 Processed:
 ```
 Some text,
