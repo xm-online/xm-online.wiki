@@ -14,7 +14,7 @@ That's mean microservice on refresh will receive configs and leps with substitut
 
 4. API `/api/config/**` and `/api/profile/**` return original value without substitution.
 
-5. UI externalization
+5. UI externalization.  
 API `/api/profile/webapp/settings-private.yml`, `/api/profile/webapp/settings-public.yml` and `/api/profile/webapp/public/**` by default return original value, but can return processed value. To request processed value you need to add to `?processed=true` to query params.
 
 
