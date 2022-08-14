@@ -1,9 +1,11 @@
-Check that xm-ms-config has version version=2.0.22 or higher in gradle.properties
+Check that xm-ms-config has version version=2.0.24 or higher in gradle.properties
+
+## Enable feature
 
 1. Enable externalization on environment.
 ```
 application:
-    env-config-externalization-enabled: false
+    env-config-externalization-enabled: true
 ```
 2. [EnvConfigExternalization](https://github.com/xm-online/xm-ms-config/blob/master/src/main/java/com/icthh/xm/ms/configuration/service/processors/EnvConfigExternalization.java) will substitute value to memory representation.
 
@@ -15,5 +17,23 @@ That's mean microservice on refresh will receive configs and leps with substitut
 5. UI externalization
 API `/api/profile/webapp/settings-private.yml`, `/api/profile/webapp/settings-public.yml` and `/api/profile/webapp/public/**` by default return original value, but can return processed value. To request processed value you need to add to `?processed=true` to query params.
 
+
+## Two ways to specify default value of env variable.
+
+1. Provided by StrSubstitutor bash syntax `:-`. Using `${environment.undefined_variable:-default value}`
+ [details](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/text/StrSubstitutor.html)
+
+2.Put default value of environment variable to `/config/tenants/{tenantName}/tenant-profile.yml`.
+
+Example:
+```
+---
+environment:
+  variableFromFile: VALUE_FROM_FILE
+```
+
+Variable can be overrided by environment variable with same name (in this case it's `variableFromFile`).
+
+### Examples of externalization
 
 
