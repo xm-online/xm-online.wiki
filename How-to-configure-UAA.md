@@ -7,7 +7,20 @@ The UAA configuration file starts with the `---` and then contains different con
 ...
 ...
 ```
+## Security
 
+* `security` - a container for UAA security settings.
+  * `defaultUserRole` - default user role in the system.
+  * `passwordExpirationPeriod` - number of days after which the password will be inactive.
+  * `maxPasswordAttempts` - the maximum number of times a user can try to enter an incorrect password.
+  
+### Example
+```yaml
+security:
+    defaultUserRole: ROLE_USER
+    passwordExpirationPeriod: 30
+    maxPasswordAttempts: 3
+```
 ## LDAP integration configuration
 
 * `ldap` - a container for UAA integration configuration with Domain Controller over LDAP.
