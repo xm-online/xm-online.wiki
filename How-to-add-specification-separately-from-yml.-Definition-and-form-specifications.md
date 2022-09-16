@@ -1,15 +1,15 @@
 Check that xm-ms-entity has version version=2.2.29 or higher in gradle.properties
 # General information
-Separation from the general spec allows the user to build their jsonSpec and jsonForm in parts using definitions and forms.
+Separation from the general spec allows the user to build jsonSpec and jsonForm in parts using definitions and forms.
 
-The user has the option of loading data from external json file and writing inline  in the definition/form blocks.
+The user has the option of loading data from external json file and writing inline in the definition/form blocks.
 
 The general structure of definitions and forms has 3 fields:
 * `key` - Unique key-name
 * `ref` - reference to external json file from entity folder.
 * `value` - inline value
 
-**Notes**: external files must be located in the following path:
+**Notes**: external files must be located by the following path:
 
 For the definitions:
 `config/tenants/{tenantName}/entity/xmentityspec/definitions/{filename}`
@@ -33,8 +33,8 @@ types:
 definitions:
 ```
 
-2. Fill in definition block.
-User has some approaches how to initialize definitions:
+2. Fill out the definition block.
+User has several approaches to initialize definitions:
 * Create only reference to external json file.
 ```
 definitions:
@@ -52,7 +52,7 @@ definitions:
 ```
 * Use both options.
 
-**Notes**: If the value exists, then it takes precedence over the reference and will be used instead of the reference. 
+**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference. 
 ```
 definitions:
  - key: key
@@ -63,7 +63,7 @@ definitions:
      }
 ```
 
-2. Create reference inside spec to the definitions.
+3. Create reference inside spec to the definitions.
 
 If you want to add definition you should add `"$ref"` and have `xmEntityDefinition` keyword.
 
@@ -83,8 +83,8 @@ types:
 forms:
 ```
 
-2. Fill in form block.
-User has some approaches how to initialize forms:
+2. Fill out the form block.
+User has several approaches to initialize forms:
 * Create only reference to external json file.
 ```
 forms:
@@ -102,7 +102,7 @@ forms:
 ```
 * Use both options.
 
-**Notes**: If the value exists, then it takes precedence over the reference and will be used instead of the reference. 
+**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference. 
 ```
 forms:
  - key: key
@@ -112,7 +112,7 @@ forms:
         "key": "value"
      }
 ```
-2. Create reference inside form to the forms.
+3. Create reference inside form to the forms.
 
 If you want to add form you should add `"$ref"` and have `xmEntityForm` keyword.
 
@@ -230,18 +230,18 @@ forms:
 ```
 
 **Output:**
-As a result, user can send next entities and it will be processed:
+As a result, the user can submit the following entities and they will be processed successfully:
 Product entity:
 ```
 {
-  "name": "",
+  "name": "username",
   "price": {
     "amount": 123,
     "unit": "USD"
   },
   "personalData": {
-    "fistName": "",
-    "lastName": "",
+    "fistName": "User",
+    "lastName": "Login",
     "city": "string",
     "street": "string",
     "buildingNumber": 123
@@ -251,9 +251,9 @@ Product entity:
 User entity:
 ```
 {
- "login": "",
- "fistName": "",
- "lastName": "",
+ "login": "userLogin",
+ "fistName": "User",
+ "lastName": "Login",
  "city": "string",
  "street": "string",
  "buildingNumber": 123
