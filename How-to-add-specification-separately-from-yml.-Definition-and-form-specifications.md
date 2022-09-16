@@ -22,7 +22,7 @@ Definitions:
 When injecting a definition we must use `$ref` and have the `xmEntityDefinition` keyword. Thanks to the keyword, the `xmEntityDefinition` field will be added to the end of jsonSpec and thanks to the json format and $ref support we will refer to the object we created at the end of the spec.
 
 Forms:
-When embedding a form we must use `$ref` and have the `xmEntityForm` keyword. With forms a different approach is taken, instead of the `$ref: #/xmEntityForm` object, a value will be supplied that will be taken from value or from an external json file. If an array is defined in a file, separate json objects will be created.
+When embedding a form we must use `$ref` and have the `xmEntityForm` keyword. With forms a different approach is taken, instead of the `$ref: #/xmEntityForm` object, a value will be supplied that will be taken from value or from an external json file. If an array is defined in a file, it will be extracted and separate json objects will be created.
 
 # Configuration
 ## How to create definition
@@ -121,74 +121,117 @@ _Example_: `"$ref": #/xmEntityForm/{key}`
 **Input:**
 ```
 types:
- - key: Price
+ - key: Product
     dataSpec: |
-        {
-          "type": "object",
-          "properties": {
-            "name": "string",
-            "price": {"$ref": "#/xmEntityDefinition/price"},
-            "personalData": {"$ref": "#/xmEntityDefinition/personalData"}
+      {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"},
+          "price": {
+            "$ref": "#/xmEntityDefinition/price"
+          },
+          "personalData": {
+            "$ref": "#/xmEntityDefinition/personalData"}
+        }
+      }
+    dataForm: |
+      {
+        "form": [
+          {
+            "key": "name",
+            "type": "string"},
+          {
+            "$ref": "#/xmEntityForm/price"
+          },
+          {
+            "$ref": "#/xmEntityForm/personalData"
           }
-        }
-    dataForm: | 
-        {
-          "form": [
-            {"key": "name"},
-            {"$ref": "#/xmEntityForm/price"},
-            {"$ref": "#/xmEntityForm/personalData"}
-          ]
-        }
+        ]
+      }
+
+  - key: User
+    dataSpec: |
+      {
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string"}
+        },
+        "$ref": "#/xmEntityDefinition/personalData"
+      }
+    dataForm: |
+      {
+        "form": [
+          {
+            "key": "login",
+            "type": "string"},
+          {
+            "$ref": "#/xmEntityForm/price"
+          },
+          {
+            "$ref": "#/xmEntityForm/personalData"
+          }
+        ]
+      }
 
 definitions:
- - key: price
-   value: |
-    {
-       "amount": {"type" : "number"},
-       "unit": enum: [USD, EUR]
-    }
- - key: address
-   value: |
-    {
-       "city": {"type" : "string"},
-       "street": {"type" : "string"},
-       "buildingNumber": {"type" : "number"}
-    }
- - key: personalData
-   value: |
-    {
-       "firstName": {"type" : "string"},
-       "lastName": {"type" : "string"},
-       "$ref": "#/xmEntityDefinition/address"
-    }
+  - key: price
+    value: |
+      {
+         "type": "object",
+         "properties": {
+               "amount": {"type" : "number"},
+               "unit": {
+                  "type": "string",
+                  "enum": ["USD", "EUR"]
+               }
+          }
+      }
+  - key: address
+    value: |
+      {
+         "city": {"type" : "string"},
+         "street": {"type" : "string"},
+         "buildingNumber": {"type" : "number"}
+      }
+  - key: personalData
+    value: |
+      {
+         "type": "object",
+         "properties": {
+               "firstName": {"type" : "string"},
+               "lastName": {"type" : "string"}
+          },
+         "$ref": "#/xmEntityDefinition/address"
+      }
 
-forms: 
- - key: price
-   value: |
-    {
-       "key": "price"
-       "amountKey": "amount",
-       "unitKey": enum: [USD, EUR]
-    }
- - key: address
-   value: |
-    {
-       "cityKey": "city"
-       "streetKey": "street",
-       "buildingNumberKey": "buildingNumber"
-    }
- - key: personalData
-   value: |
-    {
-       "key": "personalData",
-       "firstNameKey": "firstName",
-       "lastNameKey": "lastName",
-       "$ref": "#/xmEntityForm/address"
-    }
+forms:
+  - key: price
+    value: |
+      [
+         {"key": "price.amount", "type": "number"},
+         {"key": "price.unitKey"}
+      ]
+  - key: address
+    value: |
+      [
+         {"key": "address.city", "type": "string"},
+         {"key": "address.street", "type": "string"},
+         {"key": "address.buildingNumber", "type": "string"}
+      ]
+  - key: personalData
+    value: |
+      [
+         {"key": "personalData.firstName", "type": "string"},
+         {"key": "personalData.lastName", "type": "string"},
+         {"$ref": "#/xmEntityForm/address"}
+      ]
 ```
 
 **Output:**
-As a result, user can send next entity and it will be processed:
+As a result, user can send next entities and it will be processed:
+Product entity:
 ```
 {
   "name": "",
@@ -203,5 +246,16 @@ As a result, user can send next entity and it will be processed:
     "street": "string",
     "buildingNumber": 123
   }
+}
+```
+User entity:
+```
+{
+ "login": "",
+ "fistName": "",
+ "lastName": "",
+ "city": "string",
+ "street": "string",
+ "buildingNumber": 123
 }
 ```
