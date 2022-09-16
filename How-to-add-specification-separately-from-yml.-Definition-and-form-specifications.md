@@ -230,7 +230,8 @@ forms:
 ```
 
 **Output:**
-As a result, the user can submit the following entities and they will be processed successfully:
+As a result, the user can send the following entities and they will be processed successfully:
+
 Product entity:
 ```
 {
