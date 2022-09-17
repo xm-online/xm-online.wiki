@@ -1,4 +1,4 @@
-Check that xm-ms-entity has version version=2.2.30 or higher in gradle.properties
+Check that xm-ms-entity has version version=2.2.29 or higher in gradle.properties
 # General information
 Separation from the general spec allows the user to build jsonSpec and jsonForm in parts using definitions and forms.
 
@@ -126,7 +126,7 @@ _Example_: `{ "$ref": #/xmEntityForm/{key}, "key": "objectField" }`
 **Input:**
 ```
 types:
- - key: Product
+  - key: Product
     dataSpec: |
       {
         "type": "object",
