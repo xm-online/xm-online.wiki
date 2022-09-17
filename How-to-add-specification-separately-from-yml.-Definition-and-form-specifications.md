@@ -147,7 +147,8 @@ types:
         "form": [
           {
             "key": "name",
-            "type": "string"},
+            "type": "string"
+          },
           {
             "key": "price",
             "$ref": "#/xmEntityForm/price"
