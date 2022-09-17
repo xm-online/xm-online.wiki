@@ -18,7 +18,7 @@ For the forms:
 `config/tenants/{tenantName}/entity/xmentityspec/forms/{filename}`
 
 # How it works?
-Definitions: 
+Definitions:
 When injecting a definition we must use `$ref` and have the `xmEntityDefinition` keyword. Thanks to the keyword, the `xmEntityDefinition` field will be added to the end of jsonSpec and thanks to the json format and $ref support we will refer to the object we created at the end of the spec.
 
 Forms:
@@ -34,7 +34,7 @@ definitions:
 ```
 
 2. Fill out the definition block.
-User has several approaches to initialize definitions:
+   User has several approaches to initialize definitions:
 * Create only reference to external json file.
 ```
 definitions:
@@ -52,7 +52,7 @@ definitions:
 ```
 * Use both options.
 
-**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference. 
+**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference.
 ```
 definitions:
  - key: key
@@ -67,13 +67,13 @@ definitions:
 
 If you want to add definition you should add `"$ref"` and have `xmEntityDefinition` keyword.
 
-_Example_: `"$ref": #/xmEntityDefinition/{key}` 
+_Example_: `"$ref": #/xmEntityDefinition/{key}`
 
 User can add reference to the nested class as well.
 In case of a reference to a nested class, the full json content will still be added.
 
-_Example_: `"$ref": #/xmEntityDefinition/{key}/{className}` 
- 
+_Example_: `"$ref": #/xmEntityDefinition/{key}/{className}`
+
 ## How to create form
 
 1. Add forms block to the: `xmentityspec.yml`
@@ -84,7 +84,7 @@ forms:
 ```
 
 2. Fill out the form block.
-User has several approaches to initialize forms:
+   User has several approaches to initialize forms:
 * Create only reference to external json file.
 ```
 forms:
@@ -102,7 +102,7 @@ forms:
 ```
 * Use both options.
 
-**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference. 
+**Notes**: If the value exists then it takes precedence over the reference and will be used instead of the reference.
 ```
 forms:
  - key: key
@@ -116,8 +116,13 @@ forms:
 
 If you want to add form you should add `"$ref"` and have `xmEntityForm` keyword.
 
-_Example_: `"$ref": #/xmEntityForm/{key}`
-## Example
+_Example_: `{ "$ref": #/xmEntityForm/{key} }`
+
+If you want to add form for sub object, you need to specify object field name in key field.
+
+_Example_: `{ "$ref": #/xmEntityForm/{key}, "key": "objectField" }`
+
+## Full example
 **Input:**
 ```
 types:
@@ -127,12 +132,14 @@ types:
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"},
+            "type": "string"
+          },
           "price": {
             "$ref": "#/xmEntityDefinition/price"
           },
           "personalData": {
-            "$ref": "#/xmEntityDefinition/personalData"}
+            "$ref": "#/xmEntityDefinition/personalData"
+          }
         }
       }
     dataForm: |
@@ -142,9 +149,11 @@ types:
             "key": "name",
             "type": "string"},
           {
+            "key": "price",
             "$ref": "#/xmEntityForm/price"
           },
           {
+            "key": "personalData",
             "$ref": "#/xmEntityForm/personalData"
           }
         ]
@@ -156,7 +165,8 @@ types:
         "type": "object",
         "properties": {
           "login": {
-            "type": "string"}
+            "type": "string"
+          }
         },
         "$ref": "#/xmEntityDefinition/personalData"
       }
@@ -165,9 +175,7 @@ types:
         "form": [
           {
             "key": "login",
-            "type": "string"},
-          {
-            "$ref": "#/xmEntityForm/price"
+            "type": "string"
           },
           {
             "$ref": "#/xmEntityForm/personalData"
@@ -179,31 +187,34 @@ definitions:
   - key: price
     value: |
       {
-         "type": "object",
-         "properties": {
-               "amount": {"type" : "number"},
-               "unit": {
-                  "type": "string",
-                  "enum": ["USD", "EUR"]
-               }
+        "type": "object",
+        "properties": {
+          "amount": {"type" : "number"},
+          "unit": {
+            "type": "string",
+            "enum": ["USD", "EUR"]
           }
+        }
       }
   - key: address
     value: |
       {
-         "city": {"type" : "string"},
-         "street": {"type" : "string"},
-         "buildingNumber": {"type" : "number"}
+        "type": "object",
+        "properties": {
+          "city": {"type" : "string"},
+          "street": {"type" : "string"},
+          "buildingNumber": {"type" : "number"}
+        }
       }
   - key: personalData
     value: |
       {
-         "type": "object",
-         "properties": {
-               "firstName": {"type" : "string"},
-               "lastName": {"type" : "string"}
-          },
-         "$ref": "#/xmEntityDefinition/address"
+        "type": "object",
+        "properties": {
+          "firstName": {"type" : "string"},
+          "lastName": {"type" : "string"}
+        },
+        "$ref": "#/xmEntityDefinition/address"
       }
 
 forms:
@@ -216,15 +227,15 @@ forms:
   - key: address
     value: |
       [
-         {"key": "address.city", "type": "string"},
-         {"key": "address.street", "type": "string"},
-         {"key": "address.buildingNumber", "type": "string"}
+         {"key": "city", "type": "string"},
+         {"key": "street", "type": "string"},
+         {"key": "buildingNumber", "type": "string"}
       ]
   - key: personalData
     value: |
       [
-         {"key": "personalData.firstName", "type": "string"},
-         {"key": "personalData.lastName", "type": "string"},
+         {"key": "firstName", "type": "string"},
+         {"key": "lastName", "type": "string"},
          {"$ref": "#/xmEntityForm/address"}
       ]
 ```
