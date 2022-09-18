@@ -150,11 +150,9 @@ types:
             "type": "string"
           },
           {
-            "key": "price",
             "$ref": "#/xmEntityForm/price"
           },
           {
-            "key": "personalData",
             "$ref": "#/xmEntityForm/personalData"
           }
         ]
@@ -190,10 +188,15 @@ definitions:
       {
         "type": "object",
         "properties": {
-          "amount": {"type" : "number"},
+          "amount": {
+            "type": "number"
+          },
           "unit": {
             "type": "string",
-            "enum": ["USD", "EUR"]
+            "enum": [
+              "USD",
+              "EUR"
+            ]
           }
         }
       }
@@ -202,9 +205,15 @@ definitions:
       {
         "type": "object",
         "properties": {
-          "city": {"type" : "string"},
-          "street": {"type" : "string"},
-          "buildingNumber": {"type" : "number"}
+          "city": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "buildingNumber": {
+            "type": "number"
+          }
         }
       }
   - key: personalData
@@ -212,8 +221,12 @@ definitions:
       {
         "type": "object",
         "properties": {
-          "firstName": {"type" : "string"},
-          "lastName": {"type" : "string"}
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          }
         },
         "$ref": "#/xmEntityDefinition/address"
       }
@@ -222,22 +235,44 @@ forms:
   - key: price
     value: |
       [
-         {"key": "price.amount", "type": "number"},
-         {"key": "price.unitKey"}
+        {
+          "key": "price.amount",
+          "type": "number"
+        },
+        {
+          "key": "price.unitKey"
+        }
       ]
   - key: address
     value: |
       [
-         {"key": "city", "type": "string"},
-         {"key": "street", "type": "string"},
-         {"key": "buildingNumber", "type": "string"}
+        {
+          "key": "city",
+          "type": "string"
+        },
+        {
+          "key": "street",
+          "type": "string"
+        },
+        {
+          "key": "buildingNumber",
+          "type": "string"
+        }
       ]
   - key: personalData
     value: |
       [
-         {"key": "firstName", "type": "string"},
-         {"key": "lastName", "type": "string"},
-         {"$ref": "#/xmEntityForm/address"}
+        {
+          "key": "firstName",
+          "type": "string"
+        },
+        {
+          "key": "lastName",
+          "type": "string"
+        },
+        {
+          "$ref": "#/xmEntityForm/address"
+        }
       ]
 ```
 
