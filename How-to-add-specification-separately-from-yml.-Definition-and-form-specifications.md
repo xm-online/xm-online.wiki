@@ -238,11 +238,11 @@ forms:
     value: |
       [
         {
-          "key": "price.amount",
+          "key": "amount",
           "type": "number"
         },
         {
-          "key": "price.unitKey"
+          "key": "unitKey"
         }
       ]
   - key: address
