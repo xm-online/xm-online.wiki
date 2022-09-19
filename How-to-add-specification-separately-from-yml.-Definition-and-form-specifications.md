@@ -150,9 +150,11 @@ types:
             "type": "string"
           },
           {
+            "key": "price",
             "$ref": "#/xmEntityForm/price"
           },
           {
+            "key": "personalData",
             "$ref": "#/xmEntityForm/personalData"
           }
         ]
