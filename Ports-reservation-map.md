@@ -10,6 +10,7 @@
 | 8085 | Microservice for Balances, Payments and Financial operations | [xm-ms-balance](https://github.com/xm-online/xm-ms-balance) |
 | 8086 | Microservice for Scheduler | [xm-ms-scheduler](https://github.com/xm-online/xm-ms-scheduler) |
 | 8087 | Microservice for One Time Passwords |[xm-ms-otp](https://github.com/xm-online/xm-ms-otp)
+| 83XX | Reserved internal microservices
 | 8701 | Microservice for Communication Management API | [tmf-ms-communication](https://github.com/xm-online/tmf-ms-communication) |
 | 8702 | Microservice for Account Management API | [tmf-ms-account](https://github.com/xm-online/tmf-ms-account) |
 | 8703 | Microservice for Prepay Balance Management API | tmf-ms-balance |
