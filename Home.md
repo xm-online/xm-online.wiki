@@ -28,6 +28,7 @@
 * [Securing JWT](https://github.com/xm-online/xm-online/wiki/Securing-JWT)
 * [Dynamic permissions](https://github.com/xm-online/xm-online/wiki/Dynamic-permissions)
 * [Dynamic kafka consumers](https://github.com/xm-online/xm-online/wiki/Dynamic-kafka-consumers)
+* [Domain events](https://github.com/xm-online/xm-online/wiki/Domain-events)
 
 ## Development and Contribution
 * [Playbook for Front-end developers](https://github.com/xm-online/xm-online/wiki/Playbook-for-Front-end-developers)
