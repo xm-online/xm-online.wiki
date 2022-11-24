@@ -5,7 +5,7 @@ implementation "com.icthh.xm.commons:xm-commons-domain-event:{version}"
 ```
 2. This lib uses **xm-commons-migration-db** so make sure you have this file in your **resources** folder:
 ```
-META-INF/services/org.hibernate.boot.spi.SessionFactoryBuilderFactory
+/META-INF/services/org.hibernate.boot.spi.SessionFactoryBuilderFactory
 ```
 and this file contains following line:
 ```
