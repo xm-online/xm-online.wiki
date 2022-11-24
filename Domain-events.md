@@ -50,8 +50,20 @@ domainEvent will be prefilled with next fields:
 ```
 DomainEvent domainEvent = domainEventFactory.withTransaction().build();
 ```
-domain event will be prefilled with all mentioned above fields and txId. **withTransaction()** factory will retrieve current transaction id from database and insert it into txId field. Additional database query will be executed. If creating multiple domain events for the same transaction, query will be run only once, next build calls will set cached transaction id. 
-4. More examples of domainEventFactory usage:
+domain event will be prefilled with all mentioned above fields and txId. **withTransaction()** factory will retrieve current transaction id from database and insert it into txId field. Additional database query will be executed. If creating multiple domain events for the same transaction, query will be run only once, next build calls will set cached transaction id.<br/><br/>
+4. More examples of domainEventFactory usage:<br/>
+build domain event with minimum fields (msName, tenant, eventDate, clientId, userKey are already inserted):
+```
+        DomainEvent event = domainEventFactory
+            .build();
+
+        assertEquals(MS_NAME, event.getMsName());
+        assertEquals(TENANT_KEY, event.getTenant());
+        assertNotNull(event.getEventDate());
+        assertEquals(CLIENT_ID, event.getClientId());
+        assertEquals(USER_KEY, event.getUserKey());
+```
+build domain event with operation, aggregateId and aggregateType (msName, tenant, eventDate, clientId, userKey are already inserted):
 ```
         DomainEvent event = domainEventFactory
             .build(CREATE, "aggregateId", "aggregateType");
@@ -66,6 +78,7 @@ domain event will be prefilled with all mentioned above fields and txId. **withT
         assertEquals("aggregateId", event.getAggregateId());
         assertEquals(CREATE.name(), event.getOperation());
 ```
+get lombok builder and set custom fields that we need (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field)<br/>(msName, tenant, eventDate, clientId, userKey, txId are already inserted):
 ```
         DomainEvent event = domainEventFactory
             .withTransaction()
@@ -85,6 +98,7 @@ domain event will be prefilled with all mentioned above fields and txId. **withT
         assertEquals("aggregateId", event.getAggregateId());
         assertEquals("aggregateType", event.getAggregateType());
 ```
+build domain event with operation, aggregateId and aggregateType (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field)<br/>(msName, tenant, eventDate, clientId, userKey are already inserted):
 ```
         DomainEvent event = domainEventFactory
             .withTransaction()
@@ -122,7 +136,7 @@ domain event will be prefilled with all mentioned above fields and txId. **withT
 ```
 eventPublisher.publish("DB", domainEvent);
 ```
-where "DB" is source enabled in your **domain-events.yml** file__
+where "DB" is source enabled in your **domain-events.yml** file<br/>
 you can use **com.icthh.xm.commons.domain.event.domain.enums.DefaultDomainEventSource** enum if you use default sources:
 ```
 eventPublisher.publish(DB, domainEvent);
