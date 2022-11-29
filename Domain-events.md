@@ -22,14 +22,14 @@ enabled: true
 sources:
   DB:
     enabled: true
-    transport: OutboxTransport
+    transport: outboxTransport
 ```
 where
 * enabled - is domain-events feature enabled, if enabled liquibase script will be run to create outbox table
 * sources - all listed configurations for each source will be supported
 * DB - example name of the domain event source (database)
 * enabled (under sources) - is this source enabled
-* transport - name of transport implementation that will be used for the source, should be name of existing class in **com.icthh.xm.commons.domain.event.service.impl** package
+* transport - name of spring bean (implementation of Transport interface) that will be used for the source
   
 # Usage
 ## Creating DomainEvent
