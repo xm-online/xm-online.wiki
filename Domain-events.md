@@ -1,4 +1,5 @@
 # Configuration
+### Default configuration
 1. Add next dependency to **gradle.build** file of your microservice
 ```
 implementation "com.icthh.xm.commons:xm-commons-domain-event:{version}"
@@ -25,12 +26,20 @@ sources:
     transport: outboxTransport
 ```
 where
-* enabled - is domain-events feature enabled, if enabled liquibase script will be run to create outbox table
+* enabled - is domain-events feature enabled, if enabled initialization will be started
 * sources - all listed configurations for each source will be supported
 * DB - example name of the domain event source (database)
 * enabled (under sources) - is this source enabled
 * transport - name of spring bean (implementation of Transport interface) that will be used for the source
-  
+
+### Outbox  
+To use outbox extension (store domain events in database table), you need to add next dependency to **gradle.build** file of your microservice
+```
+implementation "com.icthh.xm.commons:xm-commons-domain-event-outbox:{version}"
+```
+With it you will be able to use **outboxTransport** implementation of transport, build domain events with prefilled current database transaction id, use OutboxTransportService to manage outbox table, etc...
+
+
 # Usage
 ## Creating DomainEvent
 #### Create with DomainEventFactory:
@@ -46,7 +55,13 @@ domainEvent will be prefilled with next fields:
 * clientId - client id from jwt Access Token
 * userKey - user key from jwt Access Token
 
-3. You can build domainEvent with id of the current database transaction:
+3. You can build domainEvent with id of the current database transaction:<br/>
+To make this feature supported, you need to add next dependency to **gradle.build** file of your microservice:
+```
+implementation "com.icthh.xm.commons:xm-commons-domain-event-db:{version}"
+```
+Or any dependency that extends **xm-commons-domain-event-db** (for example **xm-commons-domain-event-outbox**).<br/>
+Usage example:
 ```
 DomainEvent domainEvent = domainEventFactory.withTransaction().build();
 ```
@@ -78,7 +93,7 @@ build domain event with operation, aggregateId and aggregateType (msName, tenant
         assertEquals("aggregateId", event.getAggregateId());
         assertEquals(CREATE.name(), event.getOperation());
 ```
-get lombok builder and set custom fields that we need (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field)<br/>(msName, tenant, eventDate, clientId, userKey, txId are already inserted):
+get lombok builder and set custom fields that we need (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field, to use it you need **xm-commons-domain-event-db** dependency)<br/>(msName, tenant, eventDate, clientId, userKey, txId are already inserted):
 ```
         DomainEvent event = domainEventFactory
             .withTransaction()
@@ -98,7 +113,7 @@ get lombok builder and set custom fields that we need (in this case withTransact
         assertEquals("aggregateId", event.getAggregateId());
         assertEquals("aggregateType", event.getAggregateType());
 ```
-build domain event with operation, aggregateId and aggregateType (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field)<br/>(msName, tenant, eventDate, clientId, userKey are already inserted):
+build domain event with operation, aggregateId and aggregateType (in this case withTransaction() is used, so current transaction id will be retrieved from database and inserted into txId field, to use it you need **xm-commons-domain-event-db** dependency)<br/>(msName, tenant, eventDate, clientId, userKey are already inserted):
 ```
         DomainEvent event = domainEventFactory
             .withTransaction()
