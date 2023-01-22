@@ -95,3 +95,71 @@ Example of import email template specification by key:
 </@bodyContent.body>
 ```
 _**Notes:**_ you must use `/` before template key in imports for the correct import.
+
+## Get template details
+API that provides the ability to get template details by templateKey and langKey.
+### URL structure:
+`https://host/communication/api/templates/<TEMPLATE_KEY>/<LANG_KEY>`
+### Response structure
+The response has following structure:
+* `subjectTemplate` - subject of existing template. Can be overridden by custom-email-specification.
+* `emailFrom` - sender of existing template. Can be overridden by custom-email-specification.
+* `content` - content of existing template.
+* `langs` - array of lang keys which support current template.
+* `templatePath` - the path where the current template is located. Consists of: `<tenant>/<relativePath>/<langKey>`
+### Curl example
+```
+curl --location --request GET 'https://host/communication/api/templates/base/en' `
+ --header <TOKEN>
+```
+### Response example
+```
+{
+    "subjectTemplate": "Custom base subject ",
+    "emailFrom": "Custom base email",
+    "content": "\n<#macro body>\n    <!doctype html>\n    <html>\n    <body>\n    <p>This is body content start</p>\n    <#nested>\n    <p>This is body content end</p>\n    </body>\n    </html>\n</#macro>",
+    "langs": [
+        "en",
+        "uk"
+    ],
+    "templatePath": "XM/base/en"
+}
+```
+
+## Render template
+API that provides the ability to render any templates with email specification imports.
+### URL structure
+`https://host/communication/api/templates/render`
+### Request structure
+The request has following structure:
+* `content` - freemarker content to render.
+* `model` - template variables object.
+* `langKey` - language key.
+* `templatePath` - template path to resolve imports from email specification.
+### Response structure
+The response has following structure:
+* `content` - rendered content. 
+### Curl example
+```
+curl --location --request POST 'https://host/communication/api/templates/render'
+--header <TOKEN>
+--header 'Content-Type: application/json' \
+--data-raw '{
+"content": "<#import '\''/baseKey'\'' as bodyContent><@bodyContent.body>  <p> Dear ${user.firstName} ${user.lastName}</p>  <p>This is base main content </p>  </@bodyContent.body> ",
+    "model": {
+        "user": {
+            "firstName": "Name",
+            "lastName": "Surname"
+        }
+        
+    },
+    "lang": "en",
+    "templatePath": "XM/base/en"
+```
+### Response example
+
+```
+{
+    "content": "<html>\n    <body>\n    <p>This is body content start</p>\n  <p> Dear Name Surname</p>  <p>This is base main content </p>  <p>This is body content end</p>\n    </body>\n    </html>\n "
+}
+```
