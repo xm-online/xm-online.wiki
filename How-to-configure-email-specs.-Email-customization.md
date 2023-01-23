@@ -120,7 +120,7 @@ kafkaQueueParams:
   retriesCount: 3
   backOffPeriod: 10000
   deadLetterQueue: kafka-test-queue-dead-queue
-  isolationLevel: read_committed
+  isolationLevel: uncommitted
 ```
 ### Sending email messages to kafka
 The queue name must have: `%s` instead of the tenant name, which will be replaced by the tenant name during processing.
@@ -130,9 +130,50 @@ For example: `application.communication.kafka-communication-queue = communicatio
 If you need to send email messages in the microservice in kafka, please follow these steps:
 1. Update `xm-commons` version up to 2.2.26
 2. Create or override using environment variables application property: `application.communication.kafka-communication-queue`
-3. Use `CommunicationService` from xm-commons to send messages to the kafka
+3. Create and fill in `CommunicationMessage` with your email details
+4. Use `CommunicationService` from xm-commons to send messages to the kafka
 
 _**Note:**_ if you don't have application property `application.communication.kafka-communication-queue` the messages will be sent to the default queue: `communication_<TENANT_NAME>_queue`
+
+#### Example of sending email message to the kafka
+In this example we will use default kafka queue.
+
+```java
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.icthh.xm.commons.messaging.communication.CommunicationMessage;
+import com.icthh.xm.commons.messaging.communication.CommunicationMessageBuilder;
+import com.icthh.xm.commons.messaging.communication.service.CommunicationService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+@Component
+@RequiredArgsConstructor
+public class CommunicationSenderExample {
+
+    private final CommunicationService communicationService;
+    private final ObjectMapper objectMapper;
+
+    public void sendCommunicationEvent() {
+        CommunicationMessage communicationMessage = new CommunicationMessage();
+        communicationMessage.setCharacteristic(new ArrayList<>());
+        communicationMessage.setSubject("subject");
+        communicationMessage.setType("Email");
+        communicationMessage = new CommunicationMessageBuilder(communicationMessage, objectMapper)
+            .addSenderId("sender@email.com")
+            .addReceiverEmail("receiver@email.com")
+            .addLanguage("en")
+            .addTemplateName("templateName")
+            .addTemplateModel(new HashMap<>())
+            .build();
+
+        communicationService.sendEmailEvent(communicationMessage);
+    }
+}
+
+```
 
 #### Sending email message to kafka using xm-uaa
 Check that xm-uaa has version version=2.2.32 or higher in gradle.properties
