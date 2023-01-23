@@ -2,7 +2,7 @@ Check that xm-ms-config has version version=2.0.24 or higher in gradle.propertie
 
 ## Enable feature
 
-1. (DON'T NEED after 2.0.32) Enable externalization on environment.
+1. (DON'T DO THIS after 2.0.32) Enable externalization on environment.
 ```
 application:
     env-config-externalization-enabled: true
