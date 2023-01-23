@@ -96,6 +96,58 @@ Example of import email template specification by key:
 ```
 _**Notes:**_ you must use `/` before template key in imports for the correct import.
 
+## How to send emails via kafka
+### Configuration
+To receive and send messages via kafka you should enable feature inside tmf-ms-communication microservice in `application.yml`: 
+
+`application.topicSpec.enabled = true`
+
+Alternatively, it can be overridden using environment variables.
+
+This allows you to listen to a `topic-spec.yml` file that contains kafka properties and create kafka consumers.
+#### Topic spec structure
+The topic specification has the following structure:
+* `kafkaQueueParams`:
+* * `retriesCount` - number of attempts to retry kafka
+  * `backOffPeriod` - allowed back off period
+  * `deadLetterQueue` - the name of the queue where failed messages will be placed
+  * `isolationLevel` - isolation level
+  * `maxPollInterval` - max poll interval
+#### Topic specification example
+```
+---
+kafkaQueueParams:
+  retriesCount: 3
+  backOffPeriod: 10000
+  deadLetterQueue: kafka-test-queue-dead-queue
+  isolationLevel: read_committed
+```
+### Sending email messages to kafka
+The queue name must have: `%s` instead of the tenant name, which will be replaced by the tenant name during processing.
+
+For example: `application.communication.kafka-communication-queue = communication_%s_queue`
+
+If you need to send email messages in the microservice in kafka, please follow these steps:
+1. Update `xm-commons` version up to 2.2.26
+2. Create or override using environment variables application property: `application.communication.kafka-communication-queue`
+3. Use `CommunicationService` from xm-commons to send messages to the kafka
+
+_**Note:**_ if you don't have application property `application.communication.kafka-communication-queue` the messages will be sent to the default queue: `communication_<TENANT_NAME>_queue`
+
+#### Sending email message to kafka using xm-uaa
+Check that xm-uaa has version version=2.2.32 or higher in gradle.properties
+
+Currently xm-uaa allows you to send emails over a communication by first sending them to kafka.
+
+To enable this feature you have to change in application properties or override it using environment variables: `application.communication.enabled = true`
+
+After this change, all emails will be sent from communication but you still have to set `application.communication.kafka-communication-queue` property if you have your custom queue.
+
+### Receiving email messages from kafka
+To receive messages from kafka you have to override using environment variable property if you don't use default communication kafka queue: `email-queue-name-template`. For example: `email-queue-name-template = custom_%s_kafka_queue`
+
+Otherwise, you will be able to receive messages from default kafka queue: `communication_<TENANT_NAME>_queue`.
+
 ## Get template details
 API that provides the ability to get template details by templateKey and langKey.
 ### URL structure:
