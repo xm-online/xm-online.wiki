@@ -120,7 +120,7 @@ kafkaQueueParams:
   retriesCount: 3
   backOffPeriod: 10000
   deadLetterQueue: kafka-test-queue-dead-queue
-  isolationLevel: uncommitted
+  isolationLevel: read_uncommitted
 ```
 ### Sending email messages to kafka
 The queue name must have: `%s` instead of the tenant name, which will be replaced by the tenant name during processing.
