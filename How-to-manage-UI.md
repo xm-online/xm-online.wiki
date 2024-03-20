@@ -238,6 +238,7 @@ notifications:
       * `swal.error` - sweet alert with error message.
       * `swal.warning` - sweet alert with wrarning message.
       * `validation` - validation error in the form.
+      * `redirect` - navigate by redirectUrl.
       * `ignore` - ignore response.
     * `validationField` - if type validation it’s field to be invalid.
     * `validationFieldsExtractor` - if response contains many invalid fileds this item contains JavaScript function which should return the data in the format `{fieldPath: {type:”...”, value: “...”}}`
@@ -249,7 +250,8 @@ notifications:
         * `MESSAGE_OBJECT`
       * `value` - output message value. If type `*PATH` then value should contain path to the field (like `field.internalField.internalInternalField`. If type `*OBJECT` then value should contain internationalization object (like `{en: 'Eng text', ru: 'Rus text', 'uk': 'Ukr text'}`)
     * `condition` - item contains JavaScript function which should return boolean value as result.
-    * `redirectUrl` - optional parameter with URL redirect for `swal.*` types only
+    * `requestPathPattern` - optional parameter, regexp pattern to match request path
+    * `redirectUrl` - optional parameter with URL redirect, for `redirect` and `swal.*` types only
 
 Example:
 ```yaml
