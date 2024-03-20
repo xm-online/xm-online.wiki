@@ -276,6 +276,10 @@ responseConfig:
              value: 'ext-tenant.errors.error.order.already.exist'
         condition: '{return rc.request.url !== 'uaa/api/account';}'
         redirectUrl: '/'
+      - type: 'redirect'
+        requestPathPattern: 'entity/api/functions/*'
+        redirectUrl: '/dashboard/test'
+        status: 400
 ```
 ### Search configuration
 
