@@ -124,3 +124,18 @@ In this case
 when use make PUT for /v1/orders/{orderId}, then UPDATE_ORDER will be invoked.
 <br>
 When use make DELETE for /v1/orders/{orderId}, then DELETE_ORDER will be invoked.
+
+
+### Configure UI for swagger
+
+Add create dashboard and add widget @xm-ngx/administration/docs
+Put next configuration:
+
+```json
+{
+  "swaggerResources": [{
+    "location": "entity/api/functions/api-docs",
+    "swaggerVersion": "3.0.3"
+  }]
+}
+```
