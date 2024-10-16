@@ -105,6 +105,81 @@ social:
         phoneNumber: 
         langKey: locale    
 ```
+
+## OTP registration and authorization configuration
+
+Update uaa.uml to configure otp send interval time and communication
+
+### Example
+```yaml
+security:
+  # ...
+  otpThrottlingTimeIntervalInSeconds: 30
+communication:
+  enabled: true
+  notifications:
+    auth-otp:
+      channels:
+        sms:
+          key: MSISDN_NOTIFICATION
+          templateName: authOtpEmail
+          type: Twilio
+        email:
+          key: EMAIL_NOTIFICATION
+          templateName: authOtpEmail
+          titleKey: email.auth.otp.title
+          type: TemplatedEmail
+    tfa-otp:
+      channels:
+        email:
+          key: NOTIFICATION
+          templateName: tfaOtpEmail
+          titleKey: email.tfa.otp.title
+          type: TemplatedEmail
+```
+
+* `otpThrottlingTimeIntervalInSeconds` - otp code send time interval in seconds. Default value is 30s, if missing
+* `communication` - [ms-communication](https://github.com/xm-online/tmf-ms-communication) will be used for message sending if enabled
+  * `auth-otp` - OTP authorization process notifications name
+    * `notifications` - notification messages list
+      * `channels` - channels to send notification by 
+        * `email` - see [OtpChannelType](https://github.com/xm-online/xm-uaa/blob/master/src/main/java/com/icthh/xm/uaa/domain/OtpChannelType.java)
+          * `key` - key to [ms-communication](https://github.com/xm-online/tmf-ms-communication) channels configuration
+          * `templateName` - message template name
+          * `titleKey` - used for email message to build message subject
+          * `type` - communication message type
+
+If using [ms-communication](https://github.com/xm-online/tmf-ms-communication) for message sending:
+
+- configure your topic-spec.yml for kafka communication
+- (Optional) create notification message template for EMAIL by path: `/config/tenants/{tenantKey}/communication/emails/**/{langKey}.ftl`
+- (Optional) create notification message template for MSISDN by path: `/config/tenants/{tenantKey}/communication/msisdn/{langKey}/{templateName}.txt`
+- configure communication.yml
+
+### Example
+```yaml
+---
+channels:
+  twilio:
+    - key: MSISDN_NOTIFICATION
+      accountSid: ###
+      authToken: ###
+      senderPhoneNumber: ###
+```
+
+* `channels` - messaging channels implemented in [ms-communication](https://github.com/xm-online/tmf-ms-communication)
+  * `twilio` - see [MessageType](https://github.com/xm-online/tmf-ms-communication/blob/master/src/main/java/com/icthh/xm/tmf/ms/communication/domain/MessageType.java) for possible values 
+    * `key` - notification key to configure channels for
+    * `accountSid` - twilio sid
+    * `authToken` - twilio auth token
+    * `senderPhoneNumber` - twilio phone number
+
+If communication is disabled you can configure message sending by:
+
+- creating a lep for MSISDN channel [UserMessagingService](https://github.com/xm-online/xm-uaa/blob/master/src/main/java/com/icthh/xm/uaa/service/messaging/UserMessagingService.java)
+- update spring.mail configuration in application properties for EMAIL channel
+
+
 ## Public Settings configuration
 
 * `publicSettings` - a container for public settings.
