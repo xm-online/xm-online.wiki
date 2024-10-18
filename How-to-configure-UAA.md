@@ -108,20 +108,22 @@ social:
 
 ## OTP registration and authorization configuration
 
-Update uaa.uml to configure otp send interval time and communication
+* Add `ACCOUNT.AUTHORIZE` & `ACCOUNT.OTP.SEND` permissions to `ROLE_ANONYMOUS`
+* Update uaa.uml to configure otp send interval time and communication
 
 ### Example
 ```yaml
 security:
   # ...
   otpThrottlingTimeIntervalInSeconds: 30
+  otpThrottlingLifeTimeInSeconds: 60
 communication:
   enabled: true
   notifications:
     auth-otp:
       channels:
         sms:
-          key: MSISDN_NOTIFICATION
+          key: SMS_NOTIFICATION
           templateName: authOtpEmail
           type: Twilio
         email:
@@ -139,6 +141,7 @@ communication:
 ```
 
 * `otpThrottlingTimeIntervalInSeconds` - otp code send time interval in seconds. Default value is 30s, if missing
+* `otpThrottlingLifeTimeInSeconds` - otp code expiration time in seconds. Default value is 60s, if missing
 * `communication` - [ms-communication](https://github.com/xm-online/tmf-ms-communication) will be used for message sending if enabled
   * `auth-otp` - OTP authorization process notifications name
     * `notifications` - notification messages list
@@ -153,7 +156,7 @@ If using [ms-communication](https://github.com/xm-online/tmf-ms-communication) f
 
 - configure your topic-spec.yml for kafka communication
 - (Optional) create notification message template for EMAIL by path: `/config/tenants/{tenantKey}/communication/emails/**/{langKey}.ftl`
-- (Optional) create notification message template for MSISDN by path: `/config/tenants/{tenantKey}/communication/msisdn/{langKey}/{templateName}.txt`
+- (Optional) create notification message template for TWILIO by path: `/config/tenants/{tenantKey}/communication/twilio/{templateName}/{langKey}.ftl`
 - configure communication.yml
 
 ### Example
@@ -161,7 +164,7 @@ If using [ms-communication](https://github.com/xm-online/tmf-ms-communication) f
 ---
 channels:
   twilio:
-    - key: MSISDN_NOTIFICATION
+    - key: SMS_NOTIFICATION
       accountSid: ###
       authToken: ###
       senderPhoneNumber: ###
