@@ -1,6 +1,6 @@
 ## Introduction
 
-From version 3.0.4 available api that allow to store save ui operation data in database.
+From version 3.0.4 available api that allow to store ui operation data in database.
 
 ## Data model
 
